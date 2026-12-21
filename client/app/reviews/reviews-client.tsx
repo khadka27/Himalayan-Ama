@@ -2,21 +2,18 @@
 
 import type React from "react"
 import { useState, useEffect } from "react"
-import { motion } from "framer-motion"
 import { Footer } from "@/components/layout/footer"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Star, Filter, Sparkles, Loader2, Plus, MessageSquare, Home, ExternalLink, CheckCircle2 } from "lucide-react"
+import { Star, Loader2, ExternalLink } from "lucide-react"
 import axiosInstance from "@/services/axios-instance"
 import { toast } from "sonner"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { Header } from "@/components/layout/header"
 import Hero from "@/components/hero"
+import { Reveal } from "@/components/ui/reveal"
 import { useApp } from "@/context/AppContext"
+import { googleReviews } from "@/lib/google-reviews"
 
 interface Flat {
   _id: string
@@ -35,14 +32,6 @@ interface Review {
   createdAt?: string
 }
 
-interface FeaturedGoogleReview {
-  id: string
-  name: string
-  rating: number
-  dateText: string
-  reviewText: string
-  googleUrl: string
-}
 
 export default function ReviewsPageClient() {
   const { flats } = useApp()
@@ -54,65 +43,6 @@ export default function ReviewsPageClient() {
   const [dynamicReviews, setDynamicReviews] = useState<Review[]>([])
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  // Featured Google Reviews provided by client
-  const googleReviews: FeaturedGoogleReview[] = [
-    {
-      id: "g1",
-      name: "Krishna Thapa",
-      rating: 5,
-      dateText: "Google Review · 3 months ago",
-      reviewText: "Straight from the trekking and we're dead until 10am with pindrop silence. Complimentary breakfast to understand our situation by Shyam, felt a motherly home away from the home. It's small paradise and this has magnets as we extended our staying.",
-      googleUrl: "https://share.google/AaVqVqlYDoqvyYMzv",
-    },
-    {
-      id: "g2",
-      name: "Khangsar Tenzin Sangpo",
-      rating: 5,
-      dateText: "Google Review · 3 months ago",
-      reviewText: "Spent totally 1 week with full of silence and peaceful. Very supportive host. Walking distance for lakeside. Hiking to Sarangkot. Fresh Veg from the Garden. Self practice yoga. Well equipped kitchen",
-      googleUrl: "https://share.google/UX1ss7d09ZLaWJ2lx",
-    },
-    {
-      id: "g3",
-      name: "Aarsang",
-      rating: 5,
-      dateText: "Google Review · 3 months ago",
-      reviewText: "I along with my family absolutely enjoyed a week here. It's just 5km away from the lakeside and yet small paradise with Yogic energy and people around. We were invited for their sound healing as gesture of pure love/care which we are still resonating. Susmita is always there to cook for you whenever you're bored to cook. The sound of the birds and trees scenarios are unmatched to anything around. The host Shyam and Pema are pure gem",
-      googleUrl: "https://share.google/TNtJsc5YDCG2QqLNt",
-    },
-    {
-      id: "g4",
-      name: "Ngawang Tsering",
-      rating: 5,
-      dateText: "Google Review · 2 months ago",
-      reviewText: "Small paradise is located in the hills of Khapaudi village. Surrounded by paddy fields, smell of fruits trees and songs of the birds/insects where Host Mr. SHYAM is Always there to assist and taking care of you. The apartment is tidy with well maintained equipped. Susmita is 24/7 to look around. Well valued of the money you paid.",
-      googleUrl: "https://share.google/Atko6ohWyjEcW9HUa",
-    },
-    {
-      id: "g5",
-      name: "Jampa Lekdhen",
-      rating: 5,
-      dateText: "Google Review · 10 months ago",
-      reviewText: "Seeing the Phewalake throughout the day and listening to music of birds/insects have been very nostalgic. Complimentary lunch and access to yoga hall. Freshly picked mint and holy basil tea. I'll certainly comeback.",
-      googleUrl: "https://share.google/2GVbgzo9nybnpjT1N",
-    },
-    {
-      id: "g6",
-      name: "Denisha Gurung",
-      rating: 5,
-      dateText: "Google Review · 10 months ago",
-      reviewText: "Lovely place with so much nature to offering. Listening to those insect and birds singing were so soothing. We're offered the dinner at first night with big smile. Very tranquility throughout the day and night. A lot spot for short hiking.",
-      googleUrl: "https://share.google/2ugo6EGTF9B1r8aXm",
-    },
-    {
-      id: "g7",
-      name: "Tsering Norbu",
-      rating: 5,
-      dateText: "Google Review · a year ago",
-      reviewText: "Very tranquil and spiritual place to be. The Host Shyam and his teams were all the time assisting as well as making you FEEL like a home. Spent 5nights. I wish; I could stay longer. Freshly picked vegetables from the garden.",
-      googleUrl: "https://share.google/6yMR9FhJGsJ1c6NGr",
-    },
-  ]
 
   // Form state
   const [formData, setFormData] = useState({
@@ -220,290 +150,180 @@ export default function ReviewsPageClient() {
     })
   }
 
+  const Stars = ({ n, size = "h-4 w-4" }: { n: number; size?: string }) => (
+    <span className="flex items-center gap-0.5" aria-label={`${n} out of 5 stars`}>
+      {[...Array(5)].map((_, i) => (
+        <Star key={i} aria-hidden className={`${size} ${i < n ? "fill-amber-400 text-amber-400" : "fill-slate-200 text-slate-200"}`} />
+      ))}
+    </span>
+  )
+
+  const chip = (active: boolean) =>
+    `inline-flex h-10 shrink-0 items-center gap-1.5 rounded-md border px-4 text-sm font-medium transition-colors ${
+      active ? "border-ink bg-ink text-white" : "border-ink/15 text-ink-2 hover:border-ink/35 hover:text-ink"
+    }`
+
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-paper">
       <Header />
 
-      {/* Hero */}
       <Hero
-        title="Guest Reviews & Experiences at Himalayan Ama"
-        description="See what travelers say about their stay at Himalayan Ama and their experience of a comfortable, home-like stay in Lakeside, Pokhara."
-        image="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=2070&auto=format&fit=crop"
+        title="Guest reviews"
+        description="What travelers say about their stay at Himalayan Ama: a comfortable, home-like apartment in Lakeside, Pokhara."
       />
 
-      {/* Main H1 Title Header */}
-      <section className="py-16 bg-white border-b border-slate-100">
-        <div className="container mx-auto px-6 max-w-4xl text-center space-y-4">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-4 py-2 rounded-full border border-blue-100 inline-block">
-            Verified Feedback
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight leading-tight">
-            Guest Reviews & Experiences at <span className="text-blue-600">Himalayan Ama</span>
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 font-medium leading-relaxed max-w-3xl mx-auto">
-            See what travelers say about their stay at Himalayan Ama and their experience of a comfortable, home-like stay in Lakeside, Pokhara.
-          </p>
+      {/* Filters */}
+      <section className="border-b border-hairline">
+        <div className="container-page flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
+          <div className="-mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group" aria-label="Filter by rating">
+            <button type="button" onClick={() => setSelectedRating(null)} aria-pressed={selectedRating === null} className={chip(selectedRating === null)}>
+              All <span className="tabular opacity-70">{googleReviews.length + dynamicReviews.length}</span>
+            </button>
+            {[5, 4, 3].map((val) => (
+              <button key={val} type="button" onClick={() => setSelectedRating(val)} aria-pressed={selectedRating === val} className={chip(selectedRating === val)}>
+                {val} stars
+              </button>
+            ))}
+          </div>
+          <button type="button" onClick={() => setIsModalOpen(true)} className="btn-primary">
+            Write a review
+          </button>
         </div>
       </section>
 
-      {/* Filters Bar */}
-      <section className="bg-white/80 backdrop-blur-md py-6 shadow-sm border-b border-gray-100 sticky top-0 z-30">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3 text-gray-500 font-bold uppercase tracking-widest text-xs">
-              <Filter className="h-4 w-4 text-blue-600" />
-              <span>Filter By Rating</span>
-            </div>
-            <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-hide">
-              <Button
-                size="sm"
-                onClick={() => setSelectedRating(null)}
-                className={`rounded-xl px-6 py-5 font-bold transition-all ${selectedRating === null
-                  ? "bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-100"
-                  : "text-gray-500 hover:bg-gray-100"
-                  }`}
-                variant={selectedRating === null ? "default" : "ghost"}
-              >
-                All Stories ({googleReviews.length + dynamicReviews.length})
-              </Button>
-              {[5, 4, 3].map((val) => (
-                <Button
-                  key={val}
-                  size="sm"
-                  onClick={() => setSelectedRating(val)}
-                  variant={selectedRating === val ? "default" : "ghost"}
-                  className={`rounded-xl px-6 py-5 font-bold transition-all whitespace-nowrap ${selectedRating === val
-                    ? "bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-100"
-                    : "text-gray-500 hover:bg-gray-100"
-                    }`}
-                >
-                  <Star className={`mr-2 h-4 w-4 ${selectedRating === val ? 'fill-white' : 'fill-blue-400 text-blue-400'}`} />
-                  {val} Stars
-                </Button>
-              ))}
-            </div>
+      {/* Google reviews */}
+      <section className="py-14 md:py-20">
+        <div className="container-page">
+          <h2 className="h-section">From Google</h2>
+          <Reveal as="ul" stagger className="mt-10 grid grid-cols-1 gap-x-10 md:grid-cols-2">
+            {filteredGoogleReviews.map((review) => (
+              <li key={review.id} className="flex flex-col border-t border-hairline py-8">
+                <Stars n={review.rating} />
+                <blockquote className="mt-4 grow font-serif text-xl leading-snug text-ink">
+                  &ldquo;{review.reviewText}&rdquo;
+                </blockquote>
+                <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[15px]">
+                  <p>
+                    <span className="font-medium text-ink">{review.name}</span>
+                    <span className="text-ink-3"> · {review.dateText}</span>
+                  </p>
+                  <a href={review.googleUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-ink-2 hover:text-accent-700">
+                    Read on Google <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </li>
+            ))}
+          </Reveal>
+          {filteredGoogleReviews.length === 0 && (
+            <p className="mt-8 border-t border-hairline pt-8 text-ink-2">No reviews with that rating yet.</p>
+          )}
+        </div>
+      </section>
 
-            <Button
-              onClick={() => setIsModalOpen(true)}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl px-6 py-5 shadow-lg shadow-blue-200 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
-            >
-              <Plus className="h-5 w-5" />
-              Write a Review
-            </Button>
+      {/* Guest stories submitted on the site */}
+      {filteredDynamicReviews.length > 0 && (
+        <section className="border-t border-hairline bg-paper-2 py-14 md:py-20">
+          <div className="container-page">
+            <h2 className="h-section">From our guests</h2>
+            <Reveal as="ul" stagger className="mt-10 grid grid-cols-1 gap-x-10 md:grid-cols-2">
+              {filteredDynamicReviews.map((review) => (
+                <li key={review._id} className="flex flex-col border-t border-hairline py-8">
+                  <Stars n={review.rating} />
+                  <blockquote className="mt-4 grow font-serif text-xl leading-snug text-ink">
+                    &ldquo;{review.review || ""}&rdquo;
+                  </blockquote>
+                  <p className="mt-6 text-[15px]">
+                    <span className="font-medium text-ink">{review.userName}</span>
+                    <span className="text-ink-3">
+                      {review.flat?.flatName ? ` · stayed in ${review.flat.flatName}` : ""} · {formatDate(review.createdAt)}
+                    </span>
+                  </p>
+                </li>
+              ))}
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* Ask */}
+      <section className="border-t border-hairline py-14 md:py-20">
+        <div className="container-page grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <h2 className="h-section">Stayed with us?</h2>
+            <p className="mt-4 text-lg leading-relaxed text-ink-2">
+              Trekkers resting up, families, solo travelers and long-stay guests all write different stories. Add yours,
+              it helps the next traveler decide.
+            </p>
+          </div>
+          <div className="lg:col-span-4 lg:text-right">
+            <button type="button" onClick={() => setIsModalOpen(true)} className="btn-primary h-12 px-6 text-[15px]">
+              Share your experience
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Reviews Grid */}
-      <section className="py-24">
-        <div className="container mx-auto px-6 space-y-16">
-
-          {/* Verified Google Reviews */}
-          <div className="space-y-8">
-            <div className="flex items-center gap-3">
-              <div className="h-3 w-3 rounded-full bg-emerald-500" />
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">Verified Google Reviews</h2>
-            </div>
-
-            <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
-              {filteredGoogleReviews.map((review, index) => (
-                <motion.div
-                  key={review.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.08 }}
-                >
-                  <Card className="p-8 h-full bg-white border border-gray-100 shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[36px] group flex flex-col justify-between">
-                    <div className="space-y-6">
-                      <div className="flex items-start gap-4">
-                        <div className="h-16 w-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-2xl ring-4 ring-blue-50/50 shadow-inner group-hover:scale-105 transition-transform">
-                          {review.name.charAt(0)}
-                        </div>
-                        <div className="space-y-1">
-                          <h3 className="font-bold text-xl text-gray-900 group-hover:text-blue-600 transition-colors uppercase tracking-tight">
-                            {review.name}
-                          </h3>
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-100">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                            Verified Google Review
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-1">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} className={`h-4 w-4 ${i < review.rating ? "fill-yellow-400 text-yellow-400" : "fill-gray-100 text-gray-100"}`} />
-                          ))}
-                        </div>
-                        <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">{review.dateText}</span>
-                      </div>
-
-                      <p className="text-base leading-relaxed text-gray-600 font-medium italic grow">
-                        &quot;{review.reviewText}&quot;
-                      </p>
-                    </div>
-
-                    <div className="pt-6 mt-6 border-t border-slate-100">
-                      <a
-                        href={review.googleUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-xs font-bold text-blue-600 hover:text-blue-700 hover:underline transition-all"
-                      >
-                        <span>View Original Review on Google</span>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    </div>
-                  </Card>
-                </motion.div>
-              ))}
-            </div>
+      {/* Review modal */}
+      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+        <DialogContent className="max-h-[92vh] overflow-y-auto p-6 sm:max-w-xl sm:p-8">
+          <div>
+            <DialogTitle className="font-serif text-3xl font-medium tracking-[-0.02em]">Share your experience</DialogTitle>
+            <p className="mt-1 text-ink-2">Your feedback helps us look after the next guest better.</p>
           </div>
 
-          {/* Dynamic Platform Reviews (If Any) */}
-          {filteredDynamicReviews.length > 0 && (
-            <div className="space-y-8 pt-10 border-t border-slate-200">
-              <div className="flex items-center gap-3">
-                <div className="h-3 w-3 rounded-full bg-blue-600" />
-                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">Himalayan Ama Guest Stories</h2>
+          <form onSubmit={handleSubmit} className="mt-2 space-y-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="rv-name" className="label">Name</Label>
+                <input id="rv-name" name="name" autoComplete="name" value={formData.name} onChange={handleChange} className="field" required />
               </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="rv-email" className="label">Email</Label>
+                <input id="rv-email" name="email" type="email" autoComplete="email" value={formData.email} onChange={handleChange} className="field" required />
+              </div>
+            </div>
 
-              <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-3">
-                {filteredDynamicReviews.map((review, index) => (
-                  <motion.div
-                    key={review._id}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.08 }}
+            <div className="space-y-1.5">
+              <Label htmlFor="rv-flat" className="label">Which apartment?</Label>
+              <Select name="service" value={formData.service} onValueChange={(value) => setFormData({ ...formData, service: value })} required>
+                <SelectTrigger id="rv-flat" className="field !h-11 w-full justify-between">
+                  <SelectValue placeholder="Choose where you stayed" />
+                </SelectTrigger>
+                <SelectContent>
+                  {allFlats.map((flat: { id: string; title: string }) => (
+                    <SelectItem key={flat.id} value={flat.id}>{flat.title}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+
+            <fieldset className="space-y-1.5">
+              <legend className="label">Rating</legend>
+              <div className="flex items-center gap-1">
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <button
+                    key={star}
+                    type="button"
+                    onClick={() => setRating(star)}
+                    aria-label={`${star} star${star > 1 ? "s" : ""}`}
+                    aria-pressed={star <= userRating}
+                    className="flex h-11 w-11 items-center justify-center rounded-md hover:bg-paper-2"
                   >
-                    <Card className="p-8 h-full bg-white border border-gray-100 shadow-xl hover:shadow-2xl transition-all duration-500 rounded-[36px] group flex flex-col justify-between">
-                      <div className="space-y-6">
-                        <div className="flex items-start gap-4">
-                          <div className="h-16 w-16 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-2xl ring-4 ring-blue-50/50 shadow-inner group-hover:scale-105 transition-transform">
-                            {review.userName.charAt(0)}
-                          </div>
-                          <div>
-                            <h3 className="font-bold text-xl text-gray-900 group-hover:text-blue-600 transition-colors uppercase tracking-tight">{review.userName}</h3>
-                            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">{formatDate(review.createdAt)}</p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-1.5">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} className={`h-4 w-4 ${i < review.rating ? "fill-yellow-400 text-yellow-400" : "fill-gray-100 text-gray-100"}`} />
-                          ))}
-                        </div>
-
-                        {review.flat?.flatName && (
-                          <div>
-                            <span className="inline-flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-2 text-xs font-bold text-blue-600 border border-blue-50">
-                              <Home className="h-3.5 w-3.5" />
-                              {review.flat.flatName}
-                            </span>
-                          </div>
-                        )}
-
-                        <p className="text-base leading-relaxed text-gray-600 font-medium italic grow">
-                          &quot;{review.review || ""}&quot;
-                        </p>
-                      </div>
-                    </Card>
-                  </motion.div>
+                    <Star className={`h-7 w-7 ${star <= userRating ? "fill-amber-400 text-amber-400" : "fill-slate-200 text-slate-200"}`} />
+                  </button>
                 ))}
               </div>
+            </fieldset>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="rv-text" className="label">Your review</Label>
+              <textarea id="rv-text" name="review" rows={5} value={formData.review} onChange={handleChange} placeholder="What did you like? What could be better?" className="field h-auto resize-y py-3" required />
             </div>
-          )}
 
-        </div>
-      </section>
-
-      {/* H2 Section: Experiences Shared by Real Travelers */}
-      <section className="py-20 bg-blue-600 text-white border-t border-blue-500">
-        <div className="container mx-auto px-6 max-w-4xl text-center space-y-6">
-          <span className="text-xs font-bold uppercase tracking-widest text-blue-200 bg-white/10 px-4 py-2 rounded-full inline-block backdrop-blur-md">
-            Memories in Pokhara
-          </span>
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
-            Experiences Shared by Real Travelers
-          </h2>
-          <p className="text-lg md:text-xl text-blue-100 font-medium leading-relaxed max-w-3xl mx-auto">
-            From trekkers looking for peaceful rest to families, solo travelers, and guests staying longer in Pokhara, every visit brings a different story. Read more verified guest experiences and discover what staying at Himalayan Aama can feel like.
-          </p>
-          <div className="pt-4">
-            <Button
-              onClick={() => setIsModalOpen(true)}
-              className="bg-white text-blue-600 hover:bg-blue-50 font-bold text-lg h-16 px-10 rounded-2xl shadow-xl transition-all hover:scale-105"
-            >
-              Share Your Own Experience
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Review Modal */}
-      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="max-w-2xl w-[95vw] p-0 border-none bg-transparent shadow-none overflow-hidden">
-          <Card className="p-10 shadow-2xl bg-white rounded-[40px] border-none">
-            <div className="space-y-8">
-              <div className="text-center space-y-2">
-                <div className="h-14 w-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-4">
-                  <Star className="h-7 w-7 fill-blue-600" />
-                </div>
-                <DialogTitle className="text-3xl font-bold text-gray-900 tracking-tight">Share Your Experience</DialogTitle>
-                <p className="text-gray-500 font-medium">Your feedback helps us provide better Nepalese hospitality.</p>
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-gray-400">Your Full Name</Label>
-                    <Input name="name" value={formData.name} onChange={handleChange} placeholder="Your Name" className="h-14 rounded-2xl bg-gray-50 border-none focus:bg-white focus:ring-4 focus:ring-blue-100 transition-all font-medium" required />
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-gray-400">Email Address</Label>
-                    <Input name="email" type="email" value={formData.email} onChange={handleChange} placeholder="example@gmail.com" className="h-14 rounded-2xl bg-gray-50 border-none focus:bg-white focus:ring-4 focus:ring-blue-100 transition-all font-medium" required />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase tracking-widest text-gray-400">Which Apartment?</Label>
-                  <Select name="service" value={formData.service} onValueChange={(value) => setFormData({ ...formData, service: value })} required>
-                    <SelectTrigger className="w-full h-14 rounded-2xl bg-gray-50 border-none focus:bg-white focus:ring-4 focus:ring-blue-100 transition-all font-medium">
-                      <SelectValue placeholder="Select your stay" />
-                    </SelectTrigger>
-                    <SelectContent className="rounded-2xl border-none shadow-2xl">
-                      {allFlats.map((flat: { id: string; title: string }) => (
-                        <SelectItem key={flat.id} value={flat.id} className="rounded-xl py-3 font-medium">{flat.title}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="space-y-4">
-                  <Label className="text-xs font-bold uppercase tracking-widest text-gray-400">Overall Rating</Label>
-                  <div className="flex items-center justify-center gap-4 p-8 bg-blue-50 rounded-3xl">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <button key={star} type="button" onClick={() => setRating(star)} className="transition-transform active:scale-90">
-                        <Star className={`h-10 w-10 ${star <= userRating ? "fill-yellow-400 text-yellow-400" : "fill-blue-100 text-blue-100"}`} />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label className="text-xs font-bold uppercase tracking-widest text-gray-400">Your Story</Label>
-                  <Textarea name="review" value={formData.review} onChange={handleChange} placeholder="Tell us about the highlights of your stay..." className="min-h-[150px] rounded-2xl bg-gray-50 border-none focus:bg-white focus:ring-4 focus:ring-blue-100 transition-all font-medium p-6" required />
-                </div>
-
-                <Button type="submit" disabled={isSubmitting} className="w-full h-16 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-xl shadow-blue-100 transition-all text-lg">
-                  {isSubmitting ? <Loader2 className="animate-spin" /> : "Publish Review"}
-                </Button>
-              </form>
-            </div>
-          </Card>
+            <button type="submit" disabled={isSubmitting} className="btn-primary h-12 w-full text-[15px]">
+              {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Publishing</> : "Publish review"}
+            </button>
+          </form>
         </DialogContent>
       </Dialog>
 

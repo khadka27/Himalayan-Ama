@@ -4,12 +4,12 @@ import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { Card } from "@/components/ui/card"
 import Hero from "@/components/hero"
-import { CalendarX, Clock, RefreshCw, Mail, Phone, MapPin, AlertCircle, Sparkles, CheckCircle2, ShieldAlert } from "lucide-react"
+import { CalendarX, Clock, RefreshCw, Mail, Phone, MapPin, AlertCircle, CheckCircle2, ShieldAlert } from "lucide-react"
 import Link from "next/link"
 
 export default function CancellationPolicyClient() {
     return (
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen bg-paper">
             <Header />
 
             {/* Hero */}
@@ -17,49 +17,42 @@ export default function CancellationPolicyClient() {
                 badge="Booking Flexibility"
                 title="Cancellation & Refund Policy"
                 description="Transparent, simple, and flexible booking cancellation guidelines for your stay at Himalayan Aama."
-                image="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop"
             />
 
             {/* H1 Title & Intro */}
-            <section className="py-16 bg-white border-b border-slate-100">
-                <div className="container mx-auto px-6 max-w-4xl text-center space-y-6">
+            <section className="py-16 bg-paper">
+                <div className="container-page max-w-3xl space-y-5">
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight leading-tight">
-                        Flexible & Transparent <span className="text-blue-600">Booking Terms</span>
+            Flexible & Transparent Booking Terms
                     </h2>
-                    <p className="text-xl text-gray-600 leading-relaxed font-medium text-left pt-4">
+                    <p className="text-xl text-ink-2 leading-relaxed">
                         At Himalayan Aama, we aim to make booking a self-catering 1BHK apartment in Lakeside, Pokhara simple, flexible, and transparent. Our cancellation and refund policy ensures guests can plan their stay confidently while reflecting the manual booking request system on our website.
                     </p>
                 </div>
             </section>
 
             {/* Sections */}
-            <section className="py-20 bg-slate-50">
-                <div className="container mx-auto px-6 max-w-5xl space-y-12">
+            <section className="pb-20 bg-paper">
+                <div className="container-page max-w-3xl">
 
                     {/* Booking Requests (H2) */}
-                    <Card className="p-8 md:p-12 rounded-[36px] bg-white border border-gray-100 shadow-xl space-y-4">
-                        <div className="flex items-center gap-4 border-b border-slate-100 pb-6">
-                            <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                                <CalendarX className="h-6 w-6" />
-                            </div>
-                            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">Booking Requests</h2>
+                    <section className="border-t border-hairline py-10 space-y-4">
+                        <div>
+                            <h2 className="font-serif text-2xl font-medium sm:text-3xl">Booking Requests</h2>
                         </div>
                         <p className="text-gray-600 text-lg leading-relaxed font-medium">
                             All bookings are handled via booking request forms on our website. Guests select dates, submit their details, and our admin reviews and confirms availability. Since online payment is not collected upfront, cancellations are primarily about adjusting confirmed bookings.
                         </p>
-                    </Card>
+                    </section>
 
                     {/* Cancellation Policy (H2) */}
-                    <Card className="p-8 md:p-12 rounded-[36px] bg-white border border-gray-100 shadow-xl space-y-8">
-                        <div className="flex items-center gap-4 border-b border-slate-100 pb-6">
-                            <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                                <CalendarX className="h-6 w-6" />
-                            </div>
-                            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">Cancellation Policy</h2>
+                    <section className="border-t border-hairline py-10 space-y-8">
+                        <div>
+                            <h2 className="font-serif text-2xl font-medium sm:text-3xl">Cancellation Policy</h2>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div className="bg-emerald-50/70 p-6 rounded-2xl border border-emerald-100 space-y-3">
+                            <div className="bg-emerald-50/70 p-6 rounded-md border border-emerald-100 space-y-3">
                                 <div className="h-10 w-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold">
                                     7+
                                 </div>
@@ -69,7 +62,7 @@ export default function CancellationPolicyClient() {
                                 </p>
                             </div>
 
-                            <div className="bg-blue-50/70 p-6 rounded-2xl border border-blue-100 space-y-3">
+                            <div className="bg-blue-50/70 p-6 rounded-md border border-hairline space-y-3">
                                 <div className="h-10 w-10 rounded-xl bg-blue-500 text-white flex items-center justify-center font-bold">
                                     3-6
                                 </div>
@@ -79,7 +72,7 @@ export default function CancellationPolicyClient() {
                                 </p>
                             </div>
 
-                            <div className="bg-amber-50/70 p-6 rounded-2xl border border-amber-100 space-y-3">
+                            <div className="bg-amber-50/70 p-6 rounded-md border border-amber-100 space-y-3">
                                 <div className="h-10 w-10 rounded-xl bg-amber-500 text-white flex items-center justify-center font-bold">
                                     &lt;3
                                 </div>
@@ -90,39 +83,33 @@ export default function CancellationPolicyClient() {
                             </div>
                         </div>
 
-                        <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-start gap-4">
+                        <div className="bg-slate-50 p-6 rounded-md border border-slate-100 flex items-start gap-4">
                             <AlertCircle className="h-6 w-6 text-blue-600 shrink-0 mt-0.5" />
                             <p className="text-sm text-gray-700 font-medium leading-relaxed">
                                 <strong>Note:</strong> If guests have already made any advance payment or deposit (optional, per arrangement), refunds are processed manually according to the above schedule.
                             </p>
                         </div>
-                    </Card>
+                    </section>
 
                     {/* How to Cancel (H2) & Refund Process (H2) */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <Card className="p-8 md:p-10 rounded-[32px] bg-white border border-gray-100 shadow-xl space-y-6">
+                    <div>
+                        <section className="border-t border-hairline py-10 space-y-6">
                             <div className="flex items-center gap-4 border-b border-slate-100 pb-4">
-                                <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                                    <Clock className="h-6 w-6" />
-                                </div>
-                                <h2 className="text-2xl font-bold text-gray-900 tracking-tight">How to Cancel</h2>
+                                <h2 className="font-serif text-2xl font-medium sm:text-3xl">How to Cancel</h2>
                             </div>
                             <p className="text-gray-600 font-medium text-base">
                                 To cancel a booking request or confirmed stay:
                             </p>
                             <ol className="space-y-3 text-base text-gray-700 font-medium list-decimal pl-5">
-                                <li>Contact us at <a href="mailto:info@himalayanAama.com" className="text-blue-600 font-bold underline">info@himalayanAama.com</a> or via phone/WhatsApp.</li>
+                                <li>Contact us at <a href="mailto:info@himalayanama.com" className="text-blue-600 font-bold underline">info@himalayanama.com</a> or via phone/WhatsApp.</li>
                                 <li>Provide your booking ID, name, and check-in dates.</li>
                                 <li>Our team will confirm the cancellation and update the calendar in the admin portal.</li>
                             </ol>
-                        </Card>
+                        </section>
 
-                        <Card className="p-8 md:p-10 rounded-[32px] bg-white border border-gray-100 shadow-xl space-y-6">
+                        <section className="border-t border-hairline py-10 space-y-6">
                             <div className="flex items-center gap-4 border-b border-slate-100 pb-4">
-                                <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                                    <RefreshCw className="h-6 w-6" />
-                                </div>
-                                <h2 className="text-2xl font-bold text-gray-900 tracking-tight">Refund Process</h2>
+                                <h2 className="font-serif text-2xl font-medium sm:text-3xl">Refund Process</h2>
                             </div>
                             <div className="space-y-3 text-base text-gray-600 font-medium leading-relaxed">
                                 <p>
@@ -132,67 +119,64 @@ export default function CancellationPolicyClient() {
                                     Any bank or transaction processing time may vary depending on your payment provider.
                                 </p>
                             </div>
-                        </Card>
+                        </section>
                     </div>
 
                     {/* Changes to Booking (H2) */}
-                    <Card className="p-8 md:p-12 rounded-[36px] bg-white border border-gray-100 shadow-xl space-y-4">
+                    <section className="border-t border-hairline py-10 space-y-4">
                         <div className="flex items-center gap-4 border-b border-slate-100 pb-4">
-                            <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                                <CheckCircle2 className="h-6 w-6" />
-                            </div>
-                            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">Changes to Booking</h2>
+                            <h2 className="font-serif text-2xl font-medium sm:text-3xl">Changes to Booking</h2>
                         </div>
                         <p className="text-gray-600 text-lg leading-relaxed font-medium">
                             If you wish to modify your booking dates, contact us as soon as possible. Modifications are subject to availability, and the admin will update the booking status in the portal.
                         </p>
-                    </Card>
+                    </section>
 
                     {/* Contact for Assistance (H2) */}
-                    <Card className="p-10 md:p-12 rounded-[36px] bg-gradient-to-br from-blue-600 to-blue-800 text-white shadow-2xl space-y-8">
+                    <section className="mt-6 rounded-md bg-paper-2 p-6 sm:p-8 space-y-8">
                         <div className="space-y-2">
                             <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Contact for Assistance</h2>
-                            <p className="text-blue-100 text-lg font-medium">
+                            <p className="text-ink-2 text-lg font-medium">
                                 For any questions or concerns regarding cancellations, refunds, or booking changes:
                             </p>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-                            <div className="flex items-center gap-4 bg-white/10 p-5 rounded-2xl backdrop-blur-md">
-                                <Mail className="h-6 w-6 text-blue-200 shrink-0" />
+                            <div className="flex items-center gap-4 border border-hairline bg-paper p-4 rounded-md">
+                                <Mail className="h-6 w-6 text-ink-3 shrink-0" />
                                 <div>
-                                    <span className="text-[10px] font-bold uppercase tracking-widest text-blue-200 block">Email</span>
-                                    <a href="mailto:info@himalayanAama.com" className="font-bold text-white hover:underline text-sm">
-                                        info@himalayanAama.com
+                                    <span className="text-xs text-ink-3 block">Email</span>
+                                    <a href="mailto:info@himalayanama.com" className="font-medium text-ink hover:text-accent-700 text-sm">
+                                        info@himalayanama.com
                                     </a>
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-4 bg-white/10 p-5 rounded-2xl backdrop-blur-md">
-                                <Phone className="h-6 w-6 text-blue-200 shrink-0" />
+                            <div className="flex items-center gap-4 border border-hairline bg-paper p-4 rounded-md">
+                                <Phone className="h-6 w-6 text-ink-3 shrink-0" />
                                 <div>
-                                    <span className="text-[10px] font-bold uppercase tracking-widest text-blue-200 block">Phone</span>
-                                    <a href="tel:+9779816685279" className="font-bold text-white hover:underline text-sm">
+                                    <span className="text-xs text-ink-3 block">Phone</span>
+                                    <a href="tel:+9779816685279" className="font-medium text-ink hover:text-accent-700 text-sm">
                                         +977 9816685279
                                     </a>
                                 </div>
                             </div>
 
-                            <div className="flex items-center gap-4 bg-white/10 p-5 rounded-2xl backdrop-blur-md">
-                                <MapPin className="h-6 w-6 text-blue-200 shrink-0" />
+                            <div className="flex items-center gap-4 border border-hairline bg-paper p-4 rounded-md">
+                                <MapPin className="h-6 w-6 text-ink-3 shrink-0" />
                                 <div>
-                                    <span className="text-[10px] font-bold uppercase tracking-widest text-blue-200 block">Address</span>
-                                    <span className="font-bold text-white text-sm">Street No. 16, Lakeside, Pokhara</span>
+                                    <span className="text-xs text-ink-3 block">Address</span>
+                                    <span className="font-medium text-ink text-sm">Street No. 16, Lakeside, Pokhara</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="pt-4 border-t border-white/10 text-center">
-                            <p className="text-blue-100 text-sm font-medium italic">
+                        <div className="pt-4 border-t border-hairline text-center">
+                            <p className="text-ink-2 text-sm font-medium italic">
                                 At Himalayan Aama, we are committed to providing a stress-free, BBQ-friendly self-catering stay in Pokhara, giving our guests peace of mind and the flexibility they need when planning their trip.
                             </p>
                         </div>
-                    </Card>
+                    </section>
 
                 </div>
             </section>

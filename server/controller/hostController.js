@@ -6,7 +6,7 @@ exports.getAllHosts = async (req, res) => {
         return res.status(200).json({ success: true, hosts: hosts || [] });
     } catch (err) {
         console.error("Error in getAllHosts controller:", err.message);
-        return res.status(500).json({ success: false, message: `Error while fetching hosts: ${err.message}` });
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." });
     }
 };
 
@@ -16,7 +16,7 @@ exports.getActiveHosts = async (req, res) => {
         return res.status(200).json({ success: true, hosts: hosts || [] });
     } catch (err) {
         console.error("Error in getActiveHosts controller:", err.message);
-        return res.status(500).json({ success: false, message: `Error while fetching active hosts: ${err.message}` });
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." });
     }
 };
 
@@ -29,7 +29,7 @@ exports.getHost = async (req, res) => {
         return res.status(200).json({ success: true, host });
     } catch (err) {
         console.error("Error in getHost controller:", err.message);
-        return res.status(500).json({ success: false, message: `Error while fetching host: ${err.message}` });
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." });
     }
 };
 
@@ -50,7 +50,7 @@ exports.addHost = async (req, res) => {
         return res.status(400).json(result);
     } catch (err) {
         console.error("Error in addHost controller:", err.message);
-        return res.status(500).json({ success: false, message: `Error while adding host: ${err.message}` });
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." });
     }
 };
 
@@ -66,7 +66,7 @@ exports.updateHost = async (req, res) => {
         return res.status(404).json(result);
     } catch (err) {
         console.error("Error in updateHost controller:", err.message);
-        return res.status(500).json({ success: false, message: `Error while updating host: ${err.message}` });
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." });
     }
 };
 
@@ -79,7 +79,7 @@ exports.deleteHost = async (req, res) => {
         return res.status(404).json(result);
     } catch (err) {
         console.error("Error in deleteHost controller:", err.message);
-        return res.status(500).json({ success: false, message: `Error while deleting host: ${err.message}` });
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." });
     }
 };
 
@@ -94,6 +94,6 @@ exports.updateHostStatus = async (req, res) => {
         return res.status(404).json(result);
     } catch (err) {
         console.error("Error in updateHostStatus controller:", err.message);
-        return res.status(500).json({ success: false, message: `Error while updating host status: ${err.message}` });
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." });
     }
 };

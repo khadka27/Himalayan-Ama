@@ -1,6 +1,6 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Marcellus, Karla, Playfair_Display, Lexend } from "next/font/google"; // Updated import
+import { Newsreader, Archivo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Providers from "./provider";
@@ -8,26 +8,18 @@ import { AppProvider } from "@/context/AppContext";
 import { OfferBanner } from "@/components/offer-banner";
 import { FloatingActions } from "@/components/layout/floating-actions";
 
-const headingFont = Marcellus({
+// Display: an editorial serif with optical sizing. Body/UI: a sturdy grotesque.
+const headingFont = Newsreader({
   subsets: ["latin"],
   variable: "--font-heading",
-  weight: "400",
-});
-
-const bodyFont = Karla({
-  subsets: ["latin"],
-  variable: "--font-body",
-});
-
-const serifFont = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-serif",
+  style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
 });
 
-const playfulFont = Lexend({
+const bodyFont = Archivo({
   subsets: ["latin"],
-  variable: "--font-playful",
+  variable: "--font-body",
   display: "swap",
 });
 
@@ -114,8 +106,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      {/* Browser extensions (e.g. ColorZilla's cz-shortcut-listen) inject attributes on <body>
+          before React hydrates. This only ignores attribute diffs on <body> itself, not its children. */}
       <body
-        className={`${bodyFont.variable} ${headingFont.variable} ${serifFont.variable} ${playfulFont.variable} antialiased`}
+        className={`${bodyFont.variable} ${headingFont.variable} antialiased`}
+        suppressHydrationWarning
       >
         <Providers>
           <AppProvider>

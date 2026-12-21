@@ -8,7 +8,7 @@ exports.getAllBlogs = async (req, res) => {
         return res.status(200).json({ success: true, blogs: blogs || [] })
     } catch (err) {
         console.log(err.message);
-        return res.status(500).json({ success: false, message: `Error while fetching all blogs: ${err.message}` })
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." })
     }
 }
 
@@ -18,21 +18,23 @@ exports.getPublishedBlogs = async (req, res) => {
         return res.status(200).json({ success: true, blogs: blogs || [] })
     } catch (err) {
         console.log(err.message);
-        return res.status(500).json({ success: false, message: `Error while fetching published blogs: ${err.message}` })
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." })
     }
 }
 
 exports.getBlog = async (req, res) => {
     try {
-        const blog = await blogServices.getBlog(req.query.slug);
-        if (!blog) {
+        const slug = typeof req.query.slug === "string" ? req.query.slug.slice(0, 200) : "";
+        const blog = slug ? await blogServices.getBlog(slug) : null;
+        // Drafts are only visible to signed-in staff.
+        if (!blog || (!blog.isActive && !req.user)) {
             return res.status(404).json({ success: false, message: "Blog not found" })
         }
 
         return res.status(200).json({ success: true, blog })
     } catch (err) {
         console.log(err.message);
-        return res.status(500).json({ success: false, message: `Error while fetching blog: ${err.message}` })
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." })
     }
 }
 
@@ -79,7 +81,7 @@ exports.addBlog = async (req, res) => {
         return res.status(404).json(result || { success: false, message: "Blog not added" })
     } catch (err) {
         console.log(err.message);
-        return res.status(500).json({ success: false, message: `Error while adding blog: ${err.message}` })
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." })
     }
 }
 
@@ -103,7 +105,7 @@ exports.updateBlog = async (req, res) => {
         return res.status(404).json(result || { success: false, message: "Blog not updated" })
     } catch (err) {
         console.log(err.message);
-        return res.status(500).json({ success: false, message: `Error while updating blog: ${err.message}` })
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." })
     }
 }
 
@@ -117,6 +119,6 @@ exports.updateBlogStatus = async (req, res) => {
         return res.status(404).json(result || { success: false, message: "Status not updated" })
     } catch (err) {
         console.log(err.message);
-        return res.status(500).json({ success: false, message: `Error while updating status: ${err.message}` })
+        return res.status(500).json({ success: false, message: "Something went wrong. Please try again." })
     }
 }

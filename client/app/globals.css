@@ -2,116 +2,158 @@
 
 @custom-variant dark (&:is(.dark *));
 
-* {
+/*
+ * Himalayan Ama design system
+ * ---------------------------------------------------------------
+ * Paper white, cool ink, one accent: Himalayan Ama blue.
+ * Newsreader (display serif) + Archivo (UI/body).
+ * Small radii, hairline borders, a short elevation ramp.
+ *
+ * NOTE: the `blue-*` utilities used across the codebase are remapped
+ * to the accent ramp below, and `gray/slate-400/500` are darkened so
+ * secondary text passes WCAG AA. Prefer `accent-*` / `ink-*` in new code.
+ */
+
+html {
   scroll-behavior: smooth;
 }
 
-/* Custom Scrollbar */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--paper-2);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
+  background: oklch(0.8 0.006 255);
+  border-radius: 0;
+  border: 2px solid var(--paper-2);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: oklch(0.65 0.006 255);
 }
 
 :root {
-  /* Fresh Light Blue Theme Design System */
-  --background: oklch(0.99 0.005 230);
-  --foreground: oklch(0.2 0.02 230);
+  /* Paper + ink */
+  --paper: oklch(1 0 0);
+  --paper-2: oklch(0.972 0.004 255);
+  --ink: oklch(0.2 0.008 255);
+  --ink-2: oklch(0.38 0.008 255);
+  --ink-3: oklch(0.48 0.008 255);
+  --hairline: oklch(0.2 0.008 255 / 0.12);
 
-  /* Light Blues (Sky/Azure Palette) */
-  --blue-50: oklch(0.97 0.015 230);
-  --blue-100: oklch(0.94 0.03 230);
-  --blue-200: oklch(0.89 0.06 230);
-  --blue-300: oklch(0.83 0.1 230);
-  --blue-400: oklch(0.74 0.14 235);
-  --blue-500: oklch(0.65 0.18 240);
-  /* Fresh Primary Blue */
-  --blue-600: oklch(0.58 0.18 245);
-  /* Hover Blue */
-  --blue-700: oklch(0.5 0.16 250);
-  --blue-800: oklch(0.42 0.12 255);
-  --blue-900: oklch(0.35 0.08 260);
+  /* Night: warm dark stone (wood smoke, slate roofs) for dark sections.
+     Deliberately not navy: navy + bright blue reads as a generic SaaS template. */
+  --night: oklch(0.235 0.012 60);
+  --night-2: oklch(0.285 0.014 60);
+  --night-line: oklch(1 0 0 / 0.12);
 
-  /* Neutrals */
-  --slate-50: oklch(0.98 0.005 230);
-  --slate-900: oklch(0.18 0.02 230);
+  /* Accent ramp: Himalayan Ama blue (company colour) */
+  --accent-50: oklch(0.97 0.016 245);
+  --accent-100: oklch(0.932 0.036 245);
+  --accent-200: oklch(0.87 0.068 246);
+  --accent-300: oklch(0.79 0.11 248);
+  --accent-400: oklch(0.68 0.15 250);
+  --accent-500: oklch(0.585 0.18 252);
+  --accent-600: oklch(0.51 0.185 256);
+  --accent-700: oklch(0.445 0.165 258);
+  --accent-800: oklch(0.375 0.13 259);
+  --accent-900: oklch(0.3 0.09 260);
 
-  /* System colors */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.02 230);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.02 230);
-  --primary: oklch(0.65 0.18 240);
+  --background: var(--paper);
+  --foreground: var(--ink);
+
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent-600);
   --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.94 0.03 230);
-  --secondary-foreground: oklch(0.2 0.02 230);
-  --muted: oklch(0.96 0.01 230);
-  --muted-foreground: oklch(0.5 0.05 230);
-  --accent: oklch(0.89 0.06 230);
-  --accent-foreground: oklch(0.2 0.02 230);
-  --destructive: oklch(0.58 0.25 27);
+  --secondary: var(--paper-2);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-2);
+  --muted-foreground: var(--ink-3);
+  --accent: var(--accent-50);
+  --accent-foreground: var(--accent-800);
+  --destructive: oklch(0.52 0.19 28);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.92 0.02 230);
-  --input: oklch(0.96 0.01 230);
-  --ring: oklch(0.65 0.18 240);
-  --chart-1: oklch(0.65 0.18 240);
-  --chart-2: oklch(0.74 0.14 235);
-  --radius: 1.25rem;
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.2 0.02 230);
-  --sidebar-primary: oklch(0.65 0.18 240);
+  --border: oklch(0.9 0.005 255);
+  --input: oklch(0.86 0.006 255);
+  --ring: var(--accent-500);
+  --chart-1: var(--accent-600);
+  --chart-2: var(--accent-300);
+  --radius: 0.375rem;
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--accent-600);
   --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.96 0.01 230);
-  --sidebar-accent-foreground: oklch(0.2 0.02 230);
-  --sidebar-border: oklch(0.92 0.02 230);
-  --sidebar-ring: oklch(0.65 0.18 240);
+  --sidebar-accent: var(--paper-2);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--accent-500);
 }
 
 .dark {
-  --background: oklch(0.15 0.02 230);
-  --foreground: oklch(0.97 0.005 230);
-  --card: oklch(0.2 0.03 230);
-  --card-foreground: oklch(0.97 0.005 230);
-  --popover: oklch(0.2 0.03 230);
-  --popover-foreground: oklch(0.97 0.005 230);
-  --primary: oklch(0.7 0.14 235);
-  --primary-foreground: oklch(0.15 0.02 230);
-  --secondary: oklch(0.25 0.04 230);
-  --secondary-foreground: oklch(0.97 0.005 230);
-  --muted: oklch(0.25 0.04 230);
-  --muted-foreground: oklch(0.7 0.03 230);
-  --accent: oklch(0.3 0.08 230);
-  --accent-foreground: oklch(0.97 0.005 230);
-  --destructive: oklch(0.65 0.2 27);
+  --paper: oklch(0.17 0.006 255);
+  --paper-2: oklch(0.21 0.006 255);
+  --ink: oklch(0.95 0.004 255);
+  --ink-2: oklch(0.82 0.005 255);
+  --ink-3: oklch(0.72 0.005 255);
+  --hairline: oklch(0.95 0.004 255 / 0.14);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-2);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-2);
+  --popover-foreground: var(--ink);
+  --primary: var(--accent-300);
+  --primary-foreground: var(--accent-900);
+  --secondary: oklch(0.25 0.006 255);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.25 0.006 255);
+  --muted-foreground: var(--ink-3);
+  --accent: oklch(0.28 0.05 256);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.65 0.18 28);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.25 0.04 230);
-  --input: oklch(0.25 0.04 230);
-  --ring: oklch(0.7 0.14 235);
-  --sidebar: oklch(0.2 0.03 230);
-  --sidebar-foreground: oklch(0.97 0.005 230);
-  --sidebar-primary: oklch(0.7 0.14 235);
-  --sidebar-primary-foreground: oklch(0.15 0.02 230);
-  --sidebar-accent: oklch(0.25 0.04 230);
-  --sidebar-accent-foreground: oklch(0.97 0.005 230);
-  --sidebar-border: oklch(0.25 0.04 230);
-  --sidebar-ring: oklch(0.7 0.14 235);
+  --border: oklch(0.3 0.006 255);
+  --input: oklch(0.3 0.006 255);
+  --ring: var(--accent-300);
+  --sidebar: var(--paper-2);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--accent-300);
+  --sidebar-primary-foreground: var(--accent-900);
+  --sidebar-accent: oklch(0.25 0.006 255);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: oklch(0.3 0.006 255);
+  --sidebar-ring: var(--accent-300);
 }
 
 @theme inline {
-  --font-sans: var(--font-body), "Inter", ui-sans-serif, system-ui;
-  --font-serif: var(--font-heading), "Playfair Display", ui-serif, Georgia;
-  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-heading), ui-serif, Georgia, serif;
+  --font-display: var(--font-heading), ui-serif, Georgia, serif;
+  --font-playful: var(--font-heading), ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -131,10 +173,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --radius-sm: calc(var(--radius) - 6px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 8px);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -144,21 +182,111 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Lighter Blue colors */
-  --color-blue-50: var(--blue-50);
-  --color-blue-100: var(--blue-100);
-  --color-blue-200: var(--blue-200);
-  --color-blue-300: var(--blue-300);
-  --color-blue-400: var(--blue-400);
-  --color-blue-500: var(--blue-500);
-  --color-blue-600: var(--blue-600);
-  --color-blue-700: var(--blue-700);
-  --color-blue-800: var(--blue-800);
-  --color-blue-900: var(--blue-900);
+  /* Named tokens for new code */
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-hairline: var(--hairline);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-line: var(--night-line);
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
 
-  /* Slate colors */
-  --color-slate-50: var(--slate-50);
-  --color-slate-900: var(--slate-900);
+  /* Legacy `blue-*`, `sky-*`, `indigo-*`, `purple-*` usage → the accent ramp */
+  --color-blue-50: var(--accent-50);
+  --color-blue-100: var(--accent-100);
+  --color-blue-200: var(--accent-200);
+  --color-blue-300: var(--accent-300);
+  --color-blue-400: var(--accent-400);
+  --color-blue-500: var(--accent-500);
+  --color-blue-600: var(--accent-600);
+  --color-blue-700: var(--accent-700);
+  --color-blue-800: var(--accent-800);
+  --color-blue-900: var(--accent-900);
+  --color-sky-50: var(--accent-50);
+  --color-sky-100: var(--accent-100);
+  --color-sky-500: var(--accent-500);
+  --color-sky-600: var(--accent-600);
+  --color-indigo-50: var(--accent-50);
+  --color-indigo-100: var(--accent-100);
+  --color-indigo-300: var(--accent-300);
+  --color-indigo-500: var(--accent-500);
+  --color-indigo-600: var(--accent-600);
+  --color-indigo-700: var(--accent-700);
+  --color-indigo-900: var(--accent-900);
+  --color-purple-50: var(--accent-50);
+  --color-purple-100: var(--accent-100);
+  --color-purple-500: var(--accent-500);
+  --color-purple-600: var(--accent-600);
+  --color-purple-700: var(--accent-700);
+  --color-violet-50: var(--accent-50);
+  --color-violet-500: var(--accent-500);
+  --color-violet-600: var(--accent-600);
+
+  --color-sage-50: var(--accent-50);
+  --color-sage-100: var(--accent-100);
+  --color-sage-200: var(--accent-200);
+  --color-sage-300: var(--accent-300);
+  --color-sage-400: var(--accent-400);
+  --color-sage-500: var(--accent-500);
+  --color-sage-600: var(--accent-600);
+  --color-sage-700: var(--accent-700);
+  --color-sage-800: var(--accent-800);
+  --color-sage-900: var(--accent-900);
+  --color-sage-950: oklch(0.2 0.05 260);
+
+  /* Neutrals: warm, and readable. 400/500 are darkened to pass AA as text. */
+  --color-slate-50: var(--paper-2);
+  --color-slate-100: oklch(0.945 0.004 255);
+  --color-slate-200: oklch(0.9 0.005 255);
+  --color-slate-300: oklch(0.82 0.006 255);
+  --color-slate-400: oklch(0.55 0.007 255);
+  --color-slate-500: oklch(0.48 0.008 255);
+  --color-slate-600: var(--ink-2);
+  --color-slate-700: oklch(0.32 0.008 255);
+  --color-slate-800: oklch(0.26 0.008 255);
+  --color-slate-900: var(--ink);
+  --color-slate-950: oklch(0.15 0.006 255);
+  --color-gray-50: var(--paper-2);
+  --color-gray-100: oklch(0.945 0.004 255);
+  --color-gray-200: oklch(0.9 0.005 255);
+  --color-gray-300: oklch(0.82 0.006 255);
+  --color-gray-400: oklch(0.55 0.007 255);
+  --color-gray-500: oklch(0.48 0.008 255);
+  --color-gray-600: var(--ink-2);
+  --color-gray-700: oklch(0.32 0.008 255);
+  --color-gray-800: oklch(0.26 0.008 255);
+  --color-gray-900: var(--ink);
+
+  /* One radius system: small and deliberate. */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
+  --radius-4xl: 14px;
+
+  /* Short elevation ramp. Separation comes from hairlines first. */
+  --shadow-xs: 0 1px 0 oklch(0.2 0.008 255 / 0.04);
+  --shadow-sm: 0 1px 2px oklch(0.2 0.008 255 / 0.06);
+  --shadow: 0 1px 2px oklch(0.2 0.008 255 / 0.06);
+  --shadow-md: 0 2px 6px -1px oklch(0.2 0.008 255 / 0.08);
+  --shadow-lg: 0 6px 16px -6px oklch(0.2 0.008 255 / 0.12);
+  --shadow-xl: 0 10px 24px -10px oklch(0.2 0.008 255 / 0.16);
+  --shadow-2xl: 0 18px 40px -16px oklch(0.2 0.008 255 / 0.22);
 }
 
 @layer base {
@@ -167,23 +295,89 @@
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-blue-100 selection:text-blue-900;
+    @apply bg-background text-foreground antialiased selection:bg-accent-100 selection:text-accent-900;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    font-feature-settings: "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  /* Prices, dates and stats line up. */
+  .tabular,
+  [data-price] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-500);
+    outline-offset: 2px;
   }
 }
 
-body {
-  font-family: var(--font-sans);
-  line-height: 1.6;
-}
+/* ---------- Shared component classes (define once, reuse) ---------- */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-serif);
-  @apply tracking-tight font-bold text-slate-900;
+  /* Primary action. One per view. */
+  .btn-primary {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-md bg-accent-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-accent-700 active:bg-accent-800 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  /* Secondary action: hairline, no fill. */
+  .btn-quiet {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-md border border-ink/20 bg-transparent px-5 text-sm font-semibold text-ink transition-colors hover:border-ink/40 hover:bg-paper-2 active:bg-slate-100 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  /* Text link with an underline that reads as a link. */
+  .link {
+    @apply font-medium text-accent-700 underline decoration-accent-300 decoration-1 underline-offset-4 transition-colors hover:decoration-accent-700;
+  }
+
+  /* Hairline frame for images and panels. */
+  .frame {
+    @apply overflow-hidden rounded-md border border-hairline bg-paper;
+  }
+
+  .field {
+    @apply h-11 w-full rounded-md border border-input bg-paper px-3.5 text-[15px] text-ink placeholder:text-slate-500 transition-colors focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-100;
+  }
+
+  .label {
+    @apply text-sm font-medium text-ink-2;
+  }
+
+  /* Section heading: serif, left-aligned, no eyebrow. */
+  .h-section {
+    @apply font-serif text-3xl font-medium leading-[1.1] tracking-[-0.02em] text-ink sm:text-4xl lg:text-[2.75rem];
+  }
+
+  /* White action on dark or photo backgrounds. */
+  .btn-light {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-md bg-white px-5 text-sm font-semibold text-ink transition-colors hover:bg-accent-50 active:bg-accent-100 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  /* Small uppercase-free metadata line used on cards and headers. */
+  .meta {
+    @apply text-sm text-ink-3;
+  }
+
+  .rule {
+    @apply h-px w-full bg-hairline;
+  }
 }
 
 @theme inline {

@@ -1,126 +1,134 @@
 "use client"
 
-import axiosInstance from "@/services/axios-instance"
 import type React from "react"
-
 import { useState } from "react"
-import { toast } from "sonner"
-import { useRouter } from "next/navigation";
+import Image from "next/image"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
 import Cookies from "js-cookie"
+import { toast } from "sonner"
+import { ArrowLeft, Eye, EyeOff, Loader2 } from "lucide-react"
 
+import axiosInstance from "@/services/axios-instance"
 
 export default function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false)
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [loading, setLoading] = useState(false)
-  const router = useRouter();
-
-
+  const [error, setError] = useState<string | null>(null)
+  const router = useRouter()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    setError(null)
     try {
-      setLoading(true);
-      const { data } = await axiosInstance.post("/api/v1/auth/login", {
-        email,
-        password
-      });
+      setLoading(true)
+      const { data } = await axiosInstance.post("/api/v1/auth/login", { email, password })
 
       if (data.success || data.status) {
-        if (data.token) {
-          Cookies.set("auth_token", data.token, { expires: 30 })
-        }
-        toast.success(data.message || "Logged in")
-        router.push("/admin/dashboard");
+        if (data.token) Cookies.set("auth_token", data.token, { expires: 7, sameSite: "strict", secure: window.location.protocol === "https:" })
+        toast.success("Welcome back")
+        router.push("/admin/dashboard")
       } else {
-        toast.info(data.message || "Error, please try again");
-        setEmail("");
-        setPassword("");
+        // Keep the email; only clear the password.
+        setPassword("")
+        setError(data.message || "That email and password don't match.")
       }
     } catch (err) {
-      const error = err as Error;
-      toast.error(error.message);
+      setError((err as Error).message || "Couldn't reach the server. Is it running?")
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-slate-200 flex items-center justify-center p-4">
-      {/* Decorative background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 right-10 w-72 h-72 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
-        <div className="absolute bottom-20 left-10 w-72 h-72 bg-slate-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30"></div>
-      </div>
+    <div className="grid min-h-screen grid-cols-1 bg-paper lg:grid-cols-2">
+      {/* Form */}
+      <div className="flex flex-col px-6 py-8 sm:px-12">
+        <Link href="/" className="inline-flex items-center gap-1.5 self-start text-sm text-ink-2 hover:text-ink">
+          <ArrowLeft className="h-4 w-4" /> Back to website
+        </Link>
 
-      {/* Login card */}
-      <div className="relative w-full max-w-md">
-        <div className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 md:p-12 border border-white/50">
-          {/* Logo/Branding */}
-          <div className="text-center mb-10">
-            <h1 className="font-serif text-3xl md:text-4xl text-slate-900 mb-2 font-bold tracking-tight">Himalayan Ama</h1>
-            <p className="text-slate-500 font-medium uppercase tracking-widest text-xs">Admin Portal</p>
-          </div>
+        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
+          <p className="font-serif text-2xl font-medium text-ink">Himalayan Ama</p>
+          <h1 className="mt-8 font-serif text-4xl font-medium tracking-[-0.02em] text-ink">Sign in</h1>
+          <p className="mt-2 text-[15px] text-ink-2">Manage bookings, apartments and the website.</p>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Email field */}
-            <div className="space-y-2">
-              <label htmlFor="email" className="block text-xs font-bold uppercase tracking-widest text-slate-500">
-                Email Address
-              </label>
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
+            <div className="space-y-1.5">
+              <label htmlFor="email" className="label">Email</label>
               <input
                 id="email"
                 type="email"
-                placeholder="admin@himalayanama.com"
+                autoComplete="username"
+                required
+                autoFocus
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
-                required
+                className="field"
               />
             </div>
 
-            {/* Password field */}
-            <div className="space-y-2">
-              <label htmlFor="password" className="block text-xs font-bold uppercase tracking-widest text-slate-500">
-                Password
-              </label>
+            <div className="space-y-1.5">
+              <label htmlFor="password" className="label">Password</label>
               <div className="relative">
                 <input
                   id="password"
                   type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all font-medium"
-                  required
+                  className="field pr-11"
                 />
                 <button
                   type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-md text-ink-3 hover:bg-paper-2 hover:text-ink"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                 >
-                  <span className="text-xs font-bold uppercase">Show</span>
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
               </div>
             </div>
 
-            {/* Submit button */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-500/20 transition-all mt-4 disabled:opacity-50 disabled:cursor-not-allowed text-sm uppercase tracking-widest"
-            >
-              {loading ? "Signing in..." : "Sign In"}
+            {error && (
+              <p role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-800">
+                {error}
+              </p>
+            )}
+
+            <button type="submit" disabled={loading || !email || !password} className="btn-primary h-12 w-full text-[15px]">
+              {loading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" /> Signing in
+                </>
+              ) : (
+                "Sign in"
+              )}
             </button>
           </form>
-
-          {/* Footer */}
-          <div className="mt-8 pt-6 border-t border-sage-200 text-center text-xs text-sage-600">
-            <p>Protected Admin Area. Unauthorized access is prohibited.</p>
-          </div>
         </div>
+
+        <p className="text-center text-xs text-ink-3">Staff only. Ask the owner if you need an account.</p>
+      </div>
+
+      {/* Photo */}
+      <div className="relative hidden bg-night lg:block">
+        <Image
+          src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1600&auto=format&fit=crop"
+          alt=""
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover opacity-90"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-night/85 to-transparent" />
+        <p className="absolute bottom-10 left-10 right-10 font-serif text-3xl leading-snug !text-white">
+          &ldquo;Felt a motherly home away from the home.&rdquo;
+          <span className="mt-3 block font-sans text-sm text-white/70">A guest, on Google</span>
+        </p>
       </div>
     </div>
   )

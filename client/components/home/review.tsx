@@ -147,7 +147,7 @@ export function MarqueeDemo() {
       initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
-      className="relative flex w-full flex-col items-center justify-center overflow-hidden gap-6 py-12 bg-gradient-to-b from-sage-50/50 to-white dark:from-sage-950 dark:to-background"
+      className="relative flex w-full flex-col items-center justify-center overflow-hidden gap-6 py-12 bg-paper"
     >
 
       <>

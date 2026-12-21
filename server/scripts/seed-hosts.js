@@ -27,30 +27,35 @@ const hostsData = [
     }
 ];
 
-async function seedHosts() {
-    try {
-        console.log("Connecting to MongoDB for Host Seeding...");
-        await mongoose.connect(MONGO_URI);
-        console.log("Connected successfully.");
-
-        for (const hostItem of hostsData) {
-            const existingHost = await Host.findOne({ hostName: hostItem.hostName });
-            if (existingHost) {
-                Object.assign(existingHost, hostItem);
-                await existingHost.save();
-                console.log(`Updated Host: "${hostItem.hostName}"`);
-            } else {
-                await Host.create(hostItem);
-                console.log(`Created Host: "${hostItem.hostName}"`);
-            }
+/** Upsert hosts by name. Assumes an open mongoose connection. */
+async function upsertHosts() {
+    for (const hostItem of hostsData) {
+        const existingHost = await Host.findOne({ hostName: hostItem.hostName });
+        if (existingHost) {
+            Object.assign(existingHost, hostItem);
+            await existingHost.save();
+            console.log(`  updated host: "${hostItem.hostName}"`);
+        } else {
+            await Host.create(hostItem);
+            console.log(`  created host: "${hostItem.hostName}"`);
         }
-
-        console.log("Host Seeding Completed Successfully!");
-        process.exit(0);
-    } catch (err) {
-        console.error("Error seeding hosts:", err);
-        process.exit(1);
     }
 }
 
-seedHosts();
+module.exports = { hostsData, upsertHosts };
+
+// Standalone: `npm run seed:hosts`
+if (require.main === module) {
+    (async () => {
+        try {
+            await mongoose.connect(MONGO_URI);
+            await upsertHosts();
+            console.log("Host seeding completed.");
+            await mongoose.disconnect();
+            process.exit(0);
+        } catch (err) {
+            console.error("Error seeding hosts:", err);
+            process.exit(1);
+        }
+    })();
+}

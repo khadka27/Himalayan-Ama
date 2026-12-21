@@ -65,7 +65,7 @@ function SortableItem({ id, index, section, onUpdate, onRemove }: SortableItemPr
   }
 
   return (
-    <div ref={setNodeRef} style={style} className="bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-4 shadow-sm group">
+    <div ref={setNodeRef} style={style} className="bg-slate-50 border border-slate-200 rounded-lg p-6 mb-4 group">
       <div className="flex items-start gap-4">
         <button
           type="button"
@@ -81,13 +81,13 @@ function SortableItem({ id, index, section, onUpdate, onRemove }: SortableItemPr
             placeholder={`Section Heading ${index + 1}`}
             value={section.heading}
             onChange={(e) => onUpdate(index, "heading", e.target.value)}
-            className="w-full px-4 py-3 border border-slate-100 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-50 font-bold text-slate-800"
+            className="w-full px-4 py-3 border border-hairline rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-50 font-semibold text-slate-800"
           />
           <textarea
             placeholder={`Detailed paragraph for this section...`}
             value={section.paragraph}
             onChange={(e) => onUpdate(index, "paragraph", e.target.value)}
-            className="w-full px-4 py-3 border border-slate-100 rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-50 min-h-[120px] text-slate-600 font-medium leading-relaxed"
+            className="w-full px-4 py-3 border border-hairline rounded-xl focus:outline-none focus:ring-4 focus:ring-blue-50 min-h-[120px] text-slate-600 font-medium leading-relaxed"
           />
         </div>
         <button
@@ -348,43 +348,39 @@ export function Blogs() {
     <div className="space-y-8 pb-20">
       {isLoading && <Loading color="rgba(0, 0, 0, 0.3)" />}
 
-      <div className="flex justify-between items-center bg-white p-8 rounded-[40px] shadow-sm border border-slate-50">
+      <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-8">
         <div>
-          <h2 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-            <FileText className="text-blue-500" />
-            Editorial Hub
-          </h2>
-          <p className="text-slate-400 font-medium text-sm mt-1">Curate and publish stories that inspire your community.</p>
+          <h1 className="font-serif text-3xl font-medium tracking-[-0.02em] text-ink">Journal</h1>
+          <p className="mt-1 text-[15px] text-ink-2">Articles published in the Journal.</p>
         </div>
         <button
           onClick={() => {
             setEditingBlog(null)
             setShowForm(true)
           }}
-          className="bg-slate-900 hover:bg-black text-white font-bold h-12 px-6 rounded-2xl shadow-xl shadow-slate-100 transition-all flex items-center gap-2"
+          className="btn-primary"
         >
-          <Plus size={20} />
-          Launch Story
+          <Plus className="h-4 w-4" /> New article
         </button>
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 w-screen h-screen min-h-screen bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-[100] p-4 sm:p-6 overflow-y-auto">
-          <div className="bg-white rounded-[40px] w-full max-w-5xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col animate-in zoom-in duration-300">
-            <div className="px-10 py-8 border-b border-slate-50 flex justify-between items-center bg-slate-50/30">
-              <h3 className="text-xl font-bold text-slate-900 leading-none">
+        <div className="fixed inset-0 w-screen h-screen min-h-screen bg-slate-900/60 flex items-center justify-center z-[100] p-4 sm:p-6 overflow-y-auto">
+          <div className="bg-paper rounded-lg w-full max-w-5xl max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+            <div className="px-6 py-6 border-b border-hairline flex justify-between items-center bg-paper-2">
+              <h3 className="text-xl font-semibold text-slate-900 leading-none">
                 {editingBlog ? "Refine Story" : "New Editorial"}
               </h3>
-              <button onClick={resetForm} className="h-10 w-10 bg-white shadow-sm border border-slate-100 flex items-center justify-center rounded-xl hover:bg-slate-50 transition-colors">
+              <button onClick={resetForm} className="h-10 w-10 bg-paper border border-hairline flex items-center justify-center rounded-xl hover:bg-slate-50 transition-colors">
                 <X size={20} className="text-slate-400" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-10 space-y-10 custom-scrollbar">
+            <div className="flex-1 overflow-y-auto p-6 space-y-10 custom-scrollbar">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-6">
                   <div className="space-y-2">
-                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Article Headline</label>
+                    <label className="label">Article Headline</label>
                     <div className="relative">
                       <input
                         type="text"
@@ -393,33 +389,33 @@ export function Blogs() {
                         onChange={(e) => {
                           setFormData({ ...formData, title: e.target.value, slug: generateSlug(e.target.value) })
                         }}
-                        className="w-full h-14 px-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-bold text-slate-800 transition-all"
+                        className="field"
                       />
-                      <Layout size={18} className="absolute right-5 top-4 text-slate-300" />
+                      
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Author Name</label>
+                      <label className="label">Author Name</label>
                       <div className="relative">
                         <input
                           type="text"
                           placeholder="Author Name"
                           value={formData.author}
                           onChange={(e) => setFormData({ ...formData, author: e.target.value })}
-                          className="w-full h-14 px-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-bold text-slate-800 transition-all pl-12"
+                          className="field pl-11"
                           required
                         />
                         <User size={18} className="absolute left-4 top-4 text-slate-300" />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Genre</label>
+                      <label className="label">Genre</label>
                       <select
                         value={formData.category}
                         onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                        className="w-full h-14 px-4 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-bold text-slate-800 transition-all cursor-pointer appearance-none"
+                        className="field cursor-pointer"
                       >
                         {categories.map(c => (
                           <option key={c} value={c}>{c}</option>
@@ -430,19 +426,19 @@ export function Blogs() {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Cover Art</label>
-                  <div className="relative h-[126px] rounded-[32px] overflow-hidden bg-slate-50 border-2 border-dashed border-slate-100 flex flex-col items-center justify-center group cursor-pointer hover:bg-slate-100 transition-all">
+                  <label className="label">Cover Art</label>
+                  <div className="relative h-[126px] rounded-lg overflow-hidden bg-slate-50 border-2 border-dashed border-hairline flex flex-col items-center justify-center group cursor-pointer hover:bg-slate-100 transition-all">
                     {imagePreview ? (
                       <>
                         <img src={imagePreview} className="absolute inset-0 w-full h-full object-cover" alt="Preview" />
-                        <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <div className="absolute inset-0 bg-slate-900/40 transition-opacity flex items-center justify-center">
                           <Plus className="text-white" />
                         </div>
                       </>
                     ) : (
                       <div className="text-center p-6">
                         <Plus className="h-6 w-6 text-slate-300 mx-auto mb-1" />
-                        <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest text-center">Visual Asset</p>
+                        <p className="text-xs font-semibold text-slate-400 text-center">Visual Asset</p>
                       </div>
                     )}
                     <input type="file" accept="image/*" onChange={handleImageChange} className="absolute inset-0 opacity-0 cursor-pointer" />
@@ -452,42 +448,42 @@ export function Blogs() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Publish Date</label>
+                  <label className="label">Publish Date</label>
                   <input
                     type="date"
                     value={formData.publishDate}
                     onChange={(e) => setFormData({ ...formData, publishDate: e.target.value })}
-                    className="w-full h-14 px-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-bold text-slate-800 transition-all"
+                    className="field"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">URL Identifier (Slug)</label>
+                  <label className="label">URL Identifier (Slug)</label>
                   <input
                     type="text"
                     value={formData.slug}
                     readOnly
-                    className="w-full h-14 px-5 bg-slate-100/50 border-none rounded-2xl font-bold text-slate-400 transition-all"
+                    className="field bg-paper-2 text-ink-3"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Brief Overview</label>
+                <label className="label">Brief Overview</label>
                 <textarea
                   placeholder="The essence of your story..."
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-5 py-4 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 min-h-[80px] font-medium text-slate-600 transition-all"
+                  className="field h-auto py-3 min-h-28"
                 />
               </div>
 
               <div className="space-y-6">
                 <div className="flex justify-between items-center px-1">
-                  <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Narrative Flow</label>
+                  <label className="label">Narrative Flow</label>
                   <button
                     type="button"
                     onClick={handleAddContentSection}
-                    className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-bold text-[10px] uppercase tracking-widest"
+                    className="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-semibold text-xs"
                   >
                     <Plus size={14} /> Add Block
                   </button>
@@ -512,33 +508,33 @@ export function Blogs() {
                 </DndContext>
 
                 {formData.content.length === 0 && (
-                  <div className="text-center py-12 bg-slate-50/50 rounded-[40px] border border-dashed border-slate-100">
-                    <p className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">No narrative blocks added</p>
+                  <div className="text-center py-12 bg-paper-2 rounded-lg border border-dashed border-hairline">
+                    <p className="text-xs font-semibold text-slate-300">No narrative blocks added</p>
                   </div>
                 )}
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Epilogue</label>
+                <label className="label">Epilogue</label>
                 <textarea
                   placeholder="Final reflections..."
                   value={formData.conclusion}
                   onChange={(e) => setFormData({ ...formData, conclusion: e.target.value })}
-                  className="w-full px-5 py-4 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 min-h-[100px] font-medium text-slate-600 transition-all"
+                  className="field h-auto py-3 min-h-28"
                 />
               </div>
             </div>
 
-            <div className="px-10 py-8 border-t border-slate-50 flex gap-4 bg-slate-50/30">
+            <div className="px-6 py-6 border-t border-hairline flex gap-4 bg-paper-2">
               <button
                 onClick={handleSaveBlog}
-                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold h-14 rounded-2xl shadow-xl shadow-blue-100 transition-all active:scale-95"
+                className="btn-primary flex-1"
               >
                 {editingBlog ? "Synchronize" : "Go Live"}
               </button>
               <button
                 onClick={resetForm}
-                className="px-10 h-14 rounded-2xl font-bold bg-white border border-slate-100 text-slate-400 hover:bg-slate-50 transition-all"
+                className="px-6 h-11 rounded-lg font-semibold bg-paper border border-hairline text-slate-400 hover:bg-slate-50 transition-all"
               >
                 Discard
               </button>
@@ -547,23 +543,23 @@ export function Blogs() {
         </div>
       )}
 
-      <div className="bg-white rounded-[40px] border border-slate-100 shadow-xl shadow-slate-200/50 overflow-hidden">
+      <div className="bg-paper rounded-lg border border-hairline overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-slate-50/30 border-b border-slate-50">
-                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Storytelling</th>
-                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Temporal</th>
-                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Presence</th>
-                <th className="px-10 py-5 text-right text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Actions</th>
+              <tr className="bg-paper-2 border-b border-hairline">
+                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Storytelling</th>
+                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Temporal</th>
+                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Presence</th>
+                <th className="px-5 py-3 text-right text-xs font-medium text-ink-3">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-hairline">
               {blogs.map((blog) => (
                 <tr key={blog._id} className="hover:bg-slate-50/20 transition-colors group">
-                  <td className="px-10 py-6">
+                  <td className="px-5 py-4">
                     <div className="flex items-center gap-5">
-                      <div className="w-14 h-14 rounded-2xl overflow-hidden relative border border-slate-50 shadow-sm flex-shrink-0 bg-slate-100">
+                      <div className="w-14 h-11 rounded-lg overflow-hidden relative border border-hairline flex-shrink-0 bg-slate-100">
                         <img
                           src={blog.bannerImageURI?.startsWith("http") ? blog.bannerImageURI : `${BACKEND}/images/${blog.bannerImageURI}`}
                           className="object-cover w-full h-full"
@@ -571,43 +567,43 @@ export function Blogs() {
                         />
                       </div>
                       <div>
-                        <p className="text-base font-bold text-slate-900 leading-tight mb-1">{blog.title}</p>
+                        <p className="text-base font-semibold text-slate-900 leading-tight mb-1">{blog.title}</p>
                         <div className="flex items-center gap-2">
-                          <span className="text-[9px] font-bold text-blue-500 bg-blue-50 px-2 py-0.5 rounded-md uppercase tracking-wider">{blog.category}</span>
-                          <span className="text-[9px] font-bold text-slate-400 uppercase tracking-widest">{blog.author || "Guest"}</span>
+                          <span className="text-xs font-semibold text-blue-500 bg-blue-50 px-2 py-0.5 rounded-md">{blog.category}</span>
+                          <span className="text-xs font-semibold text-slate-400">{blog.author || "Guest"}</span>
                         </div>
                       </div>
                     </div>
                   </td>
-                  <td className="px-10 py-6">
-                    <div className="flex items-center gap-2 text-xs font-bold text-slate-400">
+                  <td className="px-5 py-4">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-400">
                       <Calendar size={14} className="text-slate-200" />
                       {formatDate(blog.publishDate)}
                     </div>
                   </td>
-                  <td className="px-10 py-6">
+                  <td className="px-5 py-4">
                     {blog.isActive ? (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-100 uppercase tracking-widest">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-100">
                         <Eye size={10} /> Published
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-slate-50 text-slate-400 border border-slate-100 uppercase tracking-widest">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-50 text-slate-400 border border-hairline">
                         <EyeOff size={10} /> Archived
                       </span>
                     )}
                   </td>
-                  <td className="px-10 py-6 text-right">
-                    <div className="flex items-center justify-end gap-3 opacity-0 group-hover:opacity-100 transition-all transform translate-x-4 group-hover:translate-x-0">
+                  <td className="px-5 py-4 text-right">
+                    <div className="flex items-center justify-end gap-3 transition-all">
                       <button
                         onClick={() => handleToggleActive(blog._id)}
-                        className={`h-10 w-10 flex items-center justify-center rounded-xl border transition-all bg-white shadow-sm ${blog.isActive ? 'hover:bg-red-500 hover:text-white border-slate-100 text-slate-300' : 'hover:bg-emerald-500 hover:text-white border-emerald-50 text-emerald-500'}`}
+                        className={`h-10 w-10 flex items-center justify-center rounded-xl border transition-all bg-paper ${blog.isActive ? 'hover:bg-red-500 hover:text-white border-hairline text-slate-300' : 'hover:bg-emerald-500 hover:text-white border-emerald-50 text-emerald-500'}`}
                         title={blog.isActive ? "Archive Story" : "Publish Story"}
                       >
                         {blog.isActive ? <EyeOff size={16} /> : <Eye size={16} />}
                       </button>
                       <button
                         onClick={() => handleEditBlog(blog)}
-                        className="h-10 w-10 flex items-center justify-center rounded-xl border border-slate-100 text-slate-300 hover:bg-slate-900 hover:text-white transition-all bg-white shadow-sm"
+                        className="h-10 w-10 flex items-center justify-center rounded-xl border border-hairline text-slate-300 hover:bg-slate-900 hover:text-white transition-all bg-paper"
                         title="Edit Details"
                       >
                         <Edit2 size={16} />
@@ -621,7 +617,7 @@ export function Blogs() {
           {blogs.length === 0 && (
             <div className="py-24 text-center">
               <FileText size={48} className="text-slate-100 mx-auto mb-4" />
-              <p className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">The archives are currently empty</p>
+              <p className="text-xs font-semibold text-slate-300">The archives are currently empty</p>
             </div>
           )}
         </div>

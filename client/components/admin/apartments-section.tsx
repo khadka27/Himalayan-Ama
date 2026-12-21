@@ -228,75 +228,71 @@ export function ApartmentsSection() {
         <div className="space-y-8 pb-20">
             {isLoading && <Loading color="rgba(0, 0, 0, 0.3)" />}
 
-            <div className="flex justify-between items-center bg-white p-8 rounded-[40px] shadow-sm border border-slate-50">
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-8">
                 <div>
-                    <h2 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-                        <Home className="text-indigo-500" />
-                        Property Portfolio
-                    </h2>
-                    <p className="text-slate-400 font-medium text-sm mt-1">Manage your premium listings and residential suites.</p>
+                    <h1 className="font-serif text-3xl font-medium tracking-[-0.02em] text-ink">Apartments</h1>
+                    <p className="mt-1 text-[15px] text-ink-2">Listings, photos and nightly prices shown on the website.</p>
                 </div>
                 <button
                     onClick={() => setShowForm(true)}
-                    className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-12 px-6 rounded-2xl shadow-xl shadow-indigo-100 transition-all flex items-center gap-2 active:scale-95"
+                    className="btn-primary"
                 >
-                    <Plus size={20} /> List Property
+                    <Plus className="h-4 w-4" /> Add apartment
                 </button>
             </div>
 
             {showForm && (
-                <div className="fixed inset-0 w-screen h-screen min-h-screen bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-[100] p-4 sm:p-6 overflow-y-auto">
-                    <div className="bg-white rounded-[32px] sm:rounded-[40px] w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-in zoom-in duration-300 my-auto">
-                        <div className="px-6 sm:px-10 py-5 sm:py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 shrink-0">
-                            <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-none">
+                <div className="fixed inset-0 w-screen h-screen min-h-screen bg-slate-900/60 flex items-center justify-center z-[100] p-4 sm:p-6 overflow-y-auto">
+                    <div className="bg-paper rounded-lg sm:rounded-lg w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl my-auto">
+                        <div className="px-6 sm:px-6 py-5 sm:py-6 border-b border-hairline flex justify-between items-center bg-paper-2 shrink-0">
+                            <h3 className="text-lg sm:text-xl font-semibold text-slate-900 leading-none">
                                 {editingFlat ? "Refine Property" : "New Listing"}
                             </h3>
-                            <button onClick={resetForm} className="h-10 w-10 bg-white shadow-sm border border-slate-100 flex items-center justify-center rounded-xl hover:bg-slate-50 transition-colors">
+                            <button onClick={resetForm} className="h-10 w-10 bg-paper border border-hairline flex items-center justify-center rounded-xl hover:bg-slate-50 transition-colors">
                                 <X size={20} className="text-slate-400" />
                             </button>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-6 overflow-y-auto custom-scrollbar flex-1">
+                        <form onSubmit={handleSubmit} className="p-6 sm:p-6 space-y-6 overflow-y-auto custom-scrollbar flex-1">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Property Name</label>
+                                    <label className="label">Property Name</label>
                                     <div className="relative">
                                         <input
                                             type="text"
                                             value={formData.flatName}
                                             onChange={(e) => setFormData({ ...formData, flatName: e.target.value })}
-                                            className="w-full h-14 px-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-indigo-50 font-bold text-slate-800 transition-all"
+                                            className="field"
                                             placeholder="Emerald Heights Suite"
                                             required
                                         />
-                                        <Home size={18} className="absolute right-5 top-4 text-slate-300" />
+                                        
                                     </div>
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Monthly Rental ($)</label>
+                                    <label className="label">Price per night (Rs.)</label>
                                     <div className="relative">
                                         <input
                                             type="number"
                                             value={formData.price}
                                             onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                                            className="w-full h-14 px-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-indigo-50 font-bold text-slate-800 transition-all"
-                                            placeholder="1200"
+                                            className="field"
+                                            placeholder="3500"
                                             required
                                         />
-                                        <DollarSign size={18} className="absolute right-5 top-4 text-slate-300" />
                                     </div>
                                 </div>
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Location Details</label>
+                                <label className="label">Location Details</label>
                                 <div className="relative">
                                     <input
                                         type="text"
                                         value={formData.location}
                                         onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                                        className="w-full h-14 px-12 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-indigo-50 font-bold text-slate-800 transition-all"
+                                        className="field"
                                         placeholder="Downtown, Kathmandu"
                                         required
                                     />
@@ -305,8 +301,8 @@ export function ApartmentsSection() {
                             </div>
 
                             <div className="space-y-4">
-                                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Gallery</label>
-                                <div className="border-2 border-dashed border-slate-100 rounded-[32px] p-6 text-center bg-slate-50/50 hover:bg-slate-50 transition-colors cursor-pointer relative">
+                                <label className="label">Gallery</label>
+                                <div className="border-2 border-dashed border-hairline rounded-lg p-6 text-center bg-paper-2 hover:bg-slate-50 transition-colors cursor-pointer relative">
                                     <input
                                         type="file"
                                         accept="image/*"
@@ -315,18 +311,18 @@ export function ApartmentsSection() {
                                         className="absolute inset-0 opacity-0 cursor-pointer"
                                     />
                                     <div className="flex flex-col items-center gap-2">
-                                        <div className="w-12 h-12 bg-white rounded-2xl shadow-sm flex items-center justify-center text-slate-400 mb-1">
+                                        <div className="w-12 h-12 bg-paper rounded-lg flex items-center justify-center text-slate-400 mb-1">
                                             <ImageIcon size={24} />
                                         </div>
-                                        <p className="text-sm font-bold text-slate-700">Drop images here or click to browse</p>
-                                        <p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Support JPG, PNG (Max 5MB)</p>
+                                        <p className="text-sm font-semibold text-slate-700">Drop images here or click to browse</p>
+                                        <p className="text-xs text-slate-400 font-semibold">Support JPG, PNG (Max 5MB)</p>
                                     </div>
                                 </div>
 
                                 {imagePreviews.length > 0 && (
                                     <div className="grid grid-cols-4 gap-4">
                                         {imagePreviews.map((preview, index) => (
-                                            <div key={index} className="relative aspect-square group rounded-2xl overflow-hidden border border-slate-100 shadow-sm">
+                                            <div key={index} className="relative aspect-square group rounded-lg overflow-hidden border border-hairline">
                                                 <Image
                                                     src={preview || "/placeholder.svg"}
                                                     alt="Preview"
@@ -336,7 +332,7 @@ export function ApartmentsSection() {
                                                 <button
                                                     type="button"
                                                     onClick={() => removeImage(index)}
-                                                    className="absolute top-2 right-2 h-7 w-7 bg-white/90 backdrop-blur-sm text-red-500 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all shadow-sm cursor-pointer"
+                                                    className="absolute top-2 right-2 h-7 w-7 bg-paper/90 text-red-500 rounded-lg flex items-center justify-center transition-all cursor-pointer"
                                                 >
                                                     <X size={14} />
                                                 </button>
@@ -346,30 +342,30 @@ export function ApartmentsSection() {
                                 )}
                             </div>
 
-                            <div className="sticky bottom-0 bg-white/95 backdrop-blur-md pt-4 pb-4 border-t border-slate-100 -mx-6 sm:-mx-10 px-6 sm:px-10 -mb-6 sm:-mb-10 mt-6 space-y-4 z-20">
+                            <div className="sticky bottom-0 bg-paper/95 pt-4 pb-4 border-t border-hairline -mx-6 sm:-mx-10 px-6 sm:px-6 -mb-6 sm:-mb-10 mt-6 space-y-4 z-20">
                                 <div className="flex items-center gap-3">
                                     <button
                                         type="button"
                                         onClick={() => setFormData(prev => ({ ...prev, isActive: !prev.isActive }))}
-                                        className={`w-12 h-6 rounded-full transition-all relative shrink-0 cursor-pointer ${formData.isActive ? 'bg-indigo-600' : 'bg-slate-300'}`}
+                                        className={`w-12 h-6 rounded-full transition-all relative shrink-0 cursor-pointer ${formData.isActive ? 'bg-accent-600' : 'bg-slate-300'}`}
                                     >
-                                        <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${formData.isActive ? 'left-7' : 'left-1'}`} />
+                                        <div className={`absolute top-1 w-4 h-4 bg-paper rounded-full transition-all ${formData.isActive ? 'left-7' : 'left-1'}`} />
                                     </button>
-                                    <span className="text-sm font-bold text-slate-700">Visible for potential clients</span>
+                                    <span className="text-sm font-semibold text-slate-700">Visible for potential clients</span>
                                 </div>
 
                                 <div className="flex gap-4">
                                     <button
                                         type="submit"
                                         disabled={isLoading}
-                                        className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-13 sm:h-14 rounded-2xl shadow-xl shadow-indigo-100 transition-all active:scale-95 disabled:bg-slate-200 cursor-pointer"
+                                        className="btn-primary flex-1"
                                     >
                                         {isLoading ? "Synchronizing..." : editingFlat ? "Update Listing" : "Publish Listing"}
                                     </button>
                                     <button
                                         type="button"
                                         onClick={resetForm}
-                                        className="h-13 sm:h-14 px-6 sm:px-8 rounded-2xl font-bold bg-slate-100 text-slate-500 hover:bg-slate-200 transition-all cursor-pointer"
+                                        className="h-13 sm:h-11 px-6 sm:px-8 rounded-lg font-semibold bg-slate-100 text-slate-500 hover:bg-slate-200 transition-all cursor-pointer"
                                     >
                                         Cancel
                                     </button>
@@ -380,57 +376,66 @@ export function ApartmentsSection() {
                 </div>
             )}
 
-            <div className="bg-white rounded-[40px] border border-slate-100 shadow-xl shadow-slate-200/50 overflow-hidden">
+            <div className="bg-paper rounded-lg border border-hairline overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full">
                         <thead>
-                            <tr className="bg-slate-50/30 border-b border-slate-50">
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Apartment Name</th>
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Neighborhood</th>
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Pricing</th>
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Visuals</th>
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Status</th>
-                                <th className="px-10 py-5 text-right text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Actions</th>
+                            <tr className="bg-paper-2 border-b border-hairline">
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Apartment</th>
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Location</th>
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Price</th>
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Photos</th>
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Status</th>
+                                <th className="px-5 py-3 text-right text-xs font-medium text-ink-3">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-50">
+                        <tbody className="divide-y divide-hairline">
                             {flats.map((flat) => (
                                 <tr key={flat._id} className="hover:bg-slate-50/20 transition-colors group">
-                                    <td className="px-10 py-6">
+                                    <td className="px-5 py-4">
                                         <div className="flex items-center gap-4">
-                                            <div className="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-500 border border-indigo-100 shadow-sm flex-shrink-0">
-                                                <Home size={18} />
+                                            <div className="relative h-12 w-16 shrink-0 overflow-hidden rounded-md bg-paper-2">
+                                                {flat.imagesUri?.[0] ? (
+                                                    // eslint-disable-next-line @next/next/no-img-element
+                                                    <img
+                                                        src={flat.imagesUri[0].startsWith("http") ? flat.imagesUri[0] : `${BACKEND}/images/${flat.imagesUri[0]}`}
+                                                        alt=""
+                                                        className="h-full w-full object-cover"
+                                                    />
+                                                ) : (
+                                                    <Home size={18} className="m-auto mt-3.5 text-ink-3" />
+                                                )}
                                             </div>
                                             <div>
-                                                <p className="text-base font-bold text-slate-900 tracking-tight leading-tight">{flat.flatName}</p>
-                                                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">Property ID: {flat._id.slice(-6)}</p>
+                                                <p className="text-base font-semibold text-slate-900 leading-tight">{flat.flatName}</p>
+                                                <p className="mt-1 text-xs text-ink-3 tabular">ID {flat._id.slice(-6)}</p>
                                             </div>
                                         </div>
                                     </td>
-                                    <td className="px-10 py-6">
-                                        <div className="flex items-center gap-2 text-sm font-bold text-slate-600">
+                                    <td className="px-5 py-4">
+                                        <div className="flex items-center gap-2 text-sm font-semibold text-slate-600">
                                             <MapPin size={14} className="text-slate-300" />
                                             {flat.location}
                                         </div>
                                     </td>
-                                    <td className="px-10 py-6">
-                                        <div className="flex items-center gap-1">
-                                            <span className="text-base font-black text-slate-900">${flat.price}</span>
-                                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">/mo</span>
+                                    <td className="px-5 py-4">
+                                        <div className="flex items-baseline gap-1 whitespace-nowrap">
+                                            <span className="text-[15px] font-semibold text-ink tabular">Rs. {flat.price.toLocaleString("en-IN")}</span>
+                                            <span className="text-xs text-ink-3">/ night</span>
                                         </div>
                                     </td>
-                                    <td className="px-10 py-6">
+                                    <td className="px-5 py-4">
                                         <div className="flex -space-x-3 overflow-hidden">
                                             {flat.imagesUri.slice(0, 3).map((img, idx) => {
                                                 const src = img.startsWith("http") ? img : `${BACKEND}/images/${img}`;
                                                 return (
-                                                    <div key={idx} className="relative h-10 w-10 rounded-xl border-2 border-white overflow-hidden bg-slate-100 shadow-sm">
+                                                    <div key={idx} className="relative h-10 w-10 rounded-xl border-2 border-white overflow-hidden bg-slate-100">
                                                         <Image src={src} alt="Property" fill className="object-cover" />
                                                     </div>
                                                 )
                                             })}
                                             {flat.imagesUri.length > 3 && (
-                                                <div className="h-10 w-10 rounded-xl border-2 border-white bg-slate-900 flex items-center justify-center text-[10px] font-bold text-white shadow-sm z-10">
+                                                <div className="h-10 w-10 rounded-xl border-2 border-white bg-slate-900 flex items-center justify-center text-xs font-semibold text-white z-10">
                                                     +{flat.imagesUri.length - 3}
                                                 </div>
                                             )}
@@ -441,43 +446,43 @@ export function ApartmentsSection() {
                                             )}
                                         </div>
                                     </td>
-                                    <td className="px-10 py-6">
+                                    <td className="px-5 py-4">
                                         {flat.isActive ? (
-                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-100 uppercase tracking-widest">
+                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-100">
                                                 <Eye size={10} /> Active
                                             </span>
                                         ) : (
-                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-slate-50 text-slate-400 border border-slate-100 uppercase tracking-widest">
+                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-50 text-slate-400 border border-hairline">
                                                 <EyeOff size={10} /> Hidden
                                             </span>
                                         )}
                                     </td>
-                                    <td className="px-10 py-6 text-right">
-                                        <div className="flex items-center justify-end gap-3 opacity-0 group-hover:opacity-100 transition-all transform translate-x-4 group-hover:translate-x-0">
+                                    <td className="px-5 py-4 text-right">
+                                        <div className="flex items-center justify-end gap-3 transition-all">
                                             <button
                                                 onClick={() => handleToggleActive(flat._id, flat.isActive)}
-                                                className={`h-10 w-10 flex items-center justify-center rounded-xl border transition-all shadow-sm bg-white ${flat.isActive ? 'hover:bg-red-500 hover:text-white border-slate-100 text-slate-400' : 'hover:bg-emerald-500 hover:text-white border-emerald-50 text-emerald-500'}`}
+                                                className={`h-10 w-10 flex items-center justify-center rounded-xl border transition-all bg-paper ${flat.isActive ? 'hover:bg-red-500 hover:text-white border-hairline text-slate-400' : 'hover:bg-emerald-500 hover:text-white border-emerald-50 text-emerald-500'}`}
                                                 title={flat.isActive ? "Hide Property" : "Show Property"}
                                             >
                                                 {flat.isActive ? <EyeOff size={18} /> : <Eye size={18} />}
                                             </button>
                                             <button
                                                 onClick={() => setViewingDetailsFlat(flat)}
-                                                className="h-10 w-10 flex items-center justify-center rounded-xl border border-slate-100 text-slate-400 hover:bg-slate-900 hover:text-white transition-all shadow-sm bg-white"
+                                                className="h-10 w-10 flex items-center justify-center rounded-xl border border-hairline text-slate-400 hover:bg-slate-900 hover:text-white transition-all bg-paper"
                                                 title="View Detailed Analytics"
                                             >
                                                 <BarChart3 size={18} />
                                             </button>
                                             <button
                                                 onClick={() => handleEditFlat(flat)}
-                                                className="h-10 w-10 flex items-center justify-center rounded-xl border border-slate-100 text-slate-400 hover:bg-slate-900 hover:text-white transition-all shadow-sm bg-white"
+                                                className="h-10 w-10 flex items-center justify-center rounded-xl border border-hairline text-slate-400 hover:bg-slate-900 hover:text-white transition-all bg-paper"
                                                 title="Edit Listing"
                                             >
                                                 <Edit2 size={18} />
                                             </button>
                                             <button
                                                 onClick={() => handleDeleteFlat(flat._id)}
-                                                className="h-10 w-10 flex items-center justify-center rounded-xl border border-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-sm bg-white"
+                                                className="h-10 w-10 flex items-center justify-center rounded-xl border border-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all bg-paper"
                                                 title="Remove Listing"
                                             >
                                                 <Trash2 size={18} />
@@ -491,8 +496,8 @@ export function ApartmentsSection() {
                     {flats.length === 0 && (
                         <div className="py-24 text-center">
                             <Home size={64} className="text-slate-100 mx-auto mb-4" />
-                            <p className="text-slate-400 font-bold uppercase tracking-widest text-sm">No properties listed yet</p>
-                            <button onClick={() => setShowForm(true)} className="mt-4 text-indigo-500 font-bold text-sm hover:underline">Start your first listing</button>
+                            <p className="text-slate-400 font-semibold text-sm">No properties listed yet</p>
+                            <button onClick={() => setShowForm(true)} className="mt-4 text-accent-500 font-semibold text-sm hover:underline">Start your first listing</button>
                         </div>
                     )}
                 </div>

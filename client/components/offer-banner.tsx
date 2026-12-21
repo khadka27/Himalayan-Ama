@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { X, Sparkles } from "lucide-react"
+import { X } from "lucide-react"
 import { usePathname } from "next/navigation"
 import axiosInstance from "@/services/axios-instance"
 
@@ -90,20 +90,19 @@ export function OfferBanner() {
 
     return (
         <div
-            className="fixed top-0 left-0 right-0 text-center text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] z-[60] transition-all duration-500 shadow-xl flex items-center h-10"
+            className="fixed top-0 left-0 right-0 text-center text-xs md:text-sm font-medium z-[60] flex items-center h-10"
             style={{
                 backgroundColor: bannerData.backgroundColor,
                 color: bannerData.textColor
             }}
         >
             <div className="container mx-auto flex items-center justify-center px-4 gap-4">
-                <Sparkles className="h-3 w-3 md:h-4 md:w-4 animate-pulse shrink-0" />
                 <div className="flex-1 truncate">
                     {bannerData.text}
                 </div>
                 <button
                     onClick={handleClose}
-                    className="h-6 w-6 md:h-8 md:w-8 rounded-lg md:rounded-xl bg-black/10 flex items-center justify-center hover:bg-black/20 transition-all backdrop-blur-md border border-white/10"
+                    className="h-8 w-8 rounded-md flex items-center justify-center hover:bg-black/15 transition-colors shrink-0"
                     aria-label="Close banner"
                 >
                     <X size={14} />

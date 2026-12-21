@@ -3,9 +3,8 @@
 import { useState, useEffect } from "react"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
-import { motion } from "framer-motion"
 import Hero from "@/components/hero"
-import { Card } from "@/components/ui/card"
+import { Reveal } from "@/components/ui/reveal"
 import {
     Wifi,
     Utensils,
@@ -13,7 +12,6 @@ import {
     Refrigerator,
     ChefHat,
     CheckCircle2,
-    Sparkles,
     Check,
     Coffee,
     Loader2,
@@ -46,7 +44,7 @@ import Image from "next/image"
 import axiosInstance from "@/services/axios-instance"
 
 const iconsMap: any = {
-    Wifi, Utensils, Flame, Refrigerator, ChefHat, Sparkles,
+    Wifi, Utensils, Flame, Refrigerator, ChefHat,
     Heart, Wrench, MapPin, Building2, Compass, Shield, ShowerHead, Lock, Trash2, Zap,
     Layout, List, Layers, Activity, Cloud, Sun, Moon
 }
@@ -82,7 +80,7 @@ const detailedServices = [
         category: "SELF-CATERING LIVING",
         title: "Cook, Eat & Stay Your Way",
         description: "Enjoy the flexibility of a self-catering apartment in Pokhara with kitchen facilities that let you prepare meals on your own schedule. Bring your own groceries, prepare breakfast before sightseeing, or cook a simple meal after a long day around Lakeside.",
-        image: "https://images.unsplash.com/photo-1556911220-e152748a7f8b?q=80&w=2070&auto=format&fit=crop",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop",
         icon: "ChefHat",
         features: [
             "Self-catering kitchen",
@@ -121,7 +119,7 @@ const detailedServices = [
         category: "ESSENTIAL APARTMENT SUPPORT",
         title: "Gas Service",
         description: "Guests using the kitchen can receive assistance with gas-related concerns during their stay. This support helps make self-catering easier, especially for travelers staying several days and using the apartment kitchen regularly.",
-        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073&auto=format&fit=crop",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop",
         icon: "Flame",
         features: [
             "Gas service assistance",
@@ -186,7 +184,7 @@ const detailedServices = [
 
 const whatsIncludedList = [
     { title: "Fresh Linens & Towels", desc: "Fresh essentials for a clean and comfortable apartment stay." },
-    { title: "Premium Toiletries", desc: "Useful everyday toiletries to help you settle in more easily." },
+    { title: "Toiletries", desc: "Useful everyday toiletries to help you settle in more easily." },
     { title: "Free Wi-Fi", desc: "Stay connected throughout your visit with complimentary Wi-Fi, useful for browsing, planning your trip, keeping in touch, or working remotely during your stay in Pokhara." },
     { title: "Hot Shower", desc: "Enjoy a hot shower after a day of sightseeing, trekking, or exploring Lakeside. It is a simple comfort that can feel especially welcome after outdoor activities or a long journey." },
     { title: "Coffee, Tea & Sugar", desc: "Simple refreshments you can enjoy whenever you want." },
@@ -244,7 +242,7 @@ export default function ServicesPage() {
                         title: srv.title,
                         description: srv.description,
                         image: imageSrc,
-                        icon: srv.icon || "Sparkles",
+                        icon: srv.icon || "Heart",
                         features: parsedFeatures
                     }
                 })
@@ -257,154 +255,99 @@ export default function ServicesPage() {
         }
     }
 
+    const sentence = (t: string) => (t ? t.charAt(0) + t.slice(1).toLowerCase() : "")
+
     return (
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen bg-paper">
             <Header />
 
-            {/* Hero Section */}
             <Hero
-                badge="Apartment Amenities"
-                title="Services & Amenities in Lakeside Pokhara"
-                description="Comfort that makes you feel at home. Experience apartment-style independence with practical guest support."
+                title="Services and amenities"
+                description="Apartment-style independence with practical guest support, in Lakeside Pokhara."
                 image="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop"
             />
 
-            {/* H1 Title & Intro */}
-            <section className="py-16 bg-white border-b border-slate-100">
-                <div className="container mx-auto px-6 max-w-4xl text-center space-y-6">
-                    <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight leading-tight">
-                        Everything You Need for a <span className="text-blue-600">Comfortable Stay</span>
-                    </h2>
-                    <p className="text-lg md:text-xl text-gray-600 leading-relaxed font-medium text-left pt-2">
-                        At Himalayan Aama, we believe a comfortable stay in Pokhara should give you more than just a place to sleep. It should give you the freedom to live at your own pace, prepare your own meals, relax when you need to, and get support if something in the apartment needs attention.
-                    </p>
-                    <p className="text-lg text-gray-600 leading-relaxed font-medium text-left">
-                        From a self-catering kitchen in Pokhara and BBQ space to a complimentary first-day meal and free yoga hall access, Himalayan Aama combines apartment-style independence with practical guest support in Lakeside Pokhara.
-                    </p>
+            {/* Intro */}
+            <section className="py-16 md:py-24">
+                <div className="container-page grid grid-cols-1 gap-8 lg:grid-cols-12">
+                    <h2 className="h-section lg:col-span-4">More than a place to sleep</h2>
+                    <div className="space-y-5 text-lg leading-relaxed text-ink-2 lg:col-span-8">
+                        <p className="text-xl text-ink">
+                            A stay in Pokhara should let you live at your own pace: cook your own meals, rest when you
+                            need to, and get help quickly if something in the apartment needs attention.
+                        </p>
+                        <p>
+                            A self-catering kitchen, a BBQ space, a complimentary first-day meal and free yoga hall access.
+                            Independence, with support close by.
+                        </p>
+                    </div>
                 </div>
             </section>
 
-            {/* Amenities Cards Grid */}
-            <section className="py-24 bg-slate-50">
-                <div className="container mx-auto px-6 max-w-6xl">
-                    <div className="space-y-28">
-                        {amenities.map((item, index) => {
-                            const Icon = iconsMap[item.icon] || Heart
-                            const imageSrc = item.image || "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop"
+            {/* Amenities */}
+            <section className="border-t border-hairline">
+                <div className="container-page">
+                    {amenities.map((item, index) => {
+                        const imageSrc = item.image || "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop"
+                        const flip = index % 2 === 1
 
-                            return (
-                                <motion.div
-                                    key={index}
-                                    className={`flex flex-col ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 items-center`}
-                                    initial={{ opacity: 0, y: 40 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.7 }}
-                                >
-                                    <div className="flex-1 space-y-6">
-                                        <div className="space-y-3">
-                                            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 text-blue-600 font-bold text-xs uppercase tracking-widest">
-                                                <Icon className="h-4 w-4" />
-                                                <span>{item.category || "Amenity"}</span>
-                                            </span>
-                                            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">{item.title}</h2>
-                                            <p className="text-lg text-gray-600 font-medium leading-relaxed">
-                                                {item.description}
-                                            </p>
-                                        </div>
-
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                                            {item.features?.map((feature: string, idx: number) => (
-                                                <div key={idx} className="flex items-center gap-3 bg-white p-3 rounded-xl border border-slate-200/80 shadow-sm">
-                                                    <div className="h-5 w-5 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
-                                                        <Check className="h-3.5 w-3.5" />
-                                                    </div>
-                                                    <span className="font-bold text-gray-800 text-sm">{feature}</span>
-                                                </div>
+                        return (
+                            <Reveal
+                                as="article"
+                                key={item._id || index}
+                                className="grid grid-cols-1 items-center gap-8 border-b border-hairline py-14 md:py-20 lg:grid-cols-12 lg:gap-12"
+                            >
+                                <div className={`lg:col-span-6 ${flip ? "lg:order-2 lg:col-start-7" : ""}`}>
+                                    <p className="text-sm text-ink-3 tabular">
+                                        {String(index + 1).padStart(2, "0")}
+                                        <span className="mx-2 text-ink/20">/</span>
+                                        {sentence(item.category || "Amenity")}
+                                    </p>
+                                    <h2 className="mt-3 font-serif text-3xl font-medium leading-tight tracking-[-0.02em] sm:text-4xl">{item.title}</h2>
+                                    <p className="mt-4 text-[17px] leading-relaxed text-ink-2">{item.description}</p>
+                                    {item.features?.length > 0 && (
+                                        <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                                            {item.features.map((feature: string, idx: number) => (
+                                                <li key={idx} className="flex gap-2.5 text-[15px] text-ink">
+                                                    <Check className="mt-1 h-4 w-4 shrink-0 text-accent-600" aria-hidden />
+                                                    {feature}
+                                                </li>
                                             ))}
-                                        </div>
-                                    </div>
+                                        </ul>
+                                    )}
+                                </div>
 
-                                    <div className="flex-1 w-full relative">
-                                        <div className="relative h-[350px] md:h-[420px] w-full rounded-[36px] overflow-hidden shadow-xl border-4 border-white group">
-                                            <Image
-                                                src={imageSrc}
-                                                alt={item.title}
-                                                fill
-                                                className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                            />
-                                            <div className="absolute inset-0 bg-blue-600/5 mix-blend-overlay" />
-                                        </div>
+                                <div className={`lg:col-span-5 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
+                                    <div className="frame relative aspect-[4/3]">
+                                        <Image src={imageSrc} alt={item.title} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" loading="lazy" />
                                     </div>
-                                </motion.div>
-                            )
-                        })}
-                    </div>
+                                </div>
+                            </Reveal>
+                        )
+                    })}
                 </div>
             </section>
 
-            {/* Checklist Section: What's Included & What to Bring */}
-            <section className="py-24 bg-white relative overflow-hidden">
-                <div className="container mx-auto px-6 max-w-6xl relative">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                        
-                        {/* What's Included */}
-                        <div className="space-y-8">
-                            <div className="space-y-3">
-                                <div className="flex items-center gap-4">
-                                    <div className="h-12 w-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                                        <CheckCircle2 className="h-6 w-6" />
+            {/* Included / bring */}
+            <section className="bg-paper-2 py-16 md:py-24">
+                <div className="container-page grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
+                    {[
+                        { title: "What's included", lede: "Practical essentials, ready when you arrive.", items: whatsIncludedList },
+                        { title: "What to bring", lede: "A few personal things that make the stay easier.", items: whatsToBringList },
+                    ].map((col) => (
+                        <div key={col.title}>
+                            <h2 className="h-section">{col.title}</h2>
+                            <p className="mt-3 text-lg text-ink-2">{col.lede}</p>
+                            <dl className="mt-8 border-t border-hairline">
+                                {col.items.map((item) => (
+                                    <div key={item.title} className="border-b border-hairline py-4">
+                                        <dt className="font-medium text-ink">{item.title}</dt>
+                                        <dd className="mt-1 text-[15px] leading-relaxed text-ink-2">{item.desc}</dd>
                                     </div>
-                                    <h2 className="text-3xl font-bold text-gray-900 tracking-tight">What’s Included</h2>
-                                </div>
-                                <p className="text-gray-500 font-medium text-base">
-                                    We provide practical essentials to help make your stay in Pokhara comfortable from the moment you arrive.
-                                </p>
-                            </div>
-
-                            <div className="space-y-4">
-                                {whatsIncludedList.map((item, idx) => (
-                                    <Card key={idx} className="p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/50 hover:border-emerald-100 transition-all space-y-1">
-                                        <div className="flex items-center gap-3">
-                                            <Check className="h-5 w-5 text-emerald-600 shrink-0" />
-                                            <h3 className="font-bold text-gray-900 text-lg">{item.title}</h3>
-                                        </div>
-                                        <p className="text-sm text-gray-600 font-medium pl-8 leading-relaxed">{item.desc}</p>
-                                    </Card>
                                 ))}
-                            </div>
+                            </dl>
                         </div>
-
-                        {/* What to Bring */}
-                        <div className="space-y-8">
-                            <div className="space-y-3">
-                                <div className="flex items-center gap-4">
-                                    <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                                        <Coffee className="h-6 w-6" />
-                                    </div>
-                                    <h2 className="text-3xl font-bold text-gray-900 tracking-tight">What to Bring</h2>
-                                </div>
-                                <p className="text-gray-500 font-medium text-base">
-                                    A few personal essentials can make your Lakeside Pokhara accommodation even more comfortable.
-                                </p>
-                            </div>
-
-                            <div className="space-y-4">
-                                {whatsToBringList.map((item, idx) => (
-                                    <Card key={idx} className="p-5 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-blue-50/50 hover:border-blue-100 transition-all space-y-1">
-                                        <div className="flex items-center gap-3">
-                                            <div className="h-5 w-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
-                                                +
-                                            </div>
-                                            <h3 className="font-bold text-gray-900 text-lg">{item.title}</h3>
-                                        </div>
-                                        <p className="text-sm text-gray-600 font-medium pl-8 leading-relaxed">{item.desc}</p>
-                                    </Card>
-                                ))}
-                            </div>
-                        </div>
-
-                    </div>
+                    ))}
                 </div>
             </section>
 

@@ -6,8 +6,10 @@ import { Calendar } from "@/components/ui/calendar"
 import { format, parseISO, isWithinInterval, differenceInDays } from "date-fns"
 import { Home, Calendar as CalendarIcon, DollarSign, History, MapPin, CheckCircle2, XCircle, Clock, Users, ArrowRight } from "lucide-react"
 import axiosInstance from "@/services/axios-instance"
+import Cookies from "js-cookie"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Badge } from "@/components/ui/badge"
+import { StatCard } from "@/components/admin/ui"
 
 interface Flat {
     _id: string
@@ -51,7 +53,9 @@ export function ApartmentDetailsModal({ open, onOpenChange, flat }: ApartmentDet
     const fetchBookings = async () => {
         try {
             setIsLoading(true)
-            const { data } = await axiosInstance.get(`/api/v1/bookings/flat/${flat?._id}`)
+            const { data } = await axiosInstance.get(`/api/v1/bookings/flat/${flat?._id}`, {
+                headers: { Authorization: `Bearer ${Cookies.get("auth_token")}` },
+            })
             if (data.success) {
                 setBookings(data.bookings)
             }
@@ -100,7 +104,7 @@ export function ApartmentDetailsModal({ open, onOpenChange, flat }: ApartmentDet
     }
 
     const modifierClassNames = {
-        booked: "bg-indigo-600 text-white font-bold rounded-full",
+        booked: "bg-accent-600 text-white font-semibold rounded-md",
         pending: "bg-amber-100 text-amber-700 font-medium rounded-full"
     }
 
@@ -116,22 +120,22 @@ export function ApartmentDetailsModal({ open, onOpenChange, flat }: ApartmentDet
     const getStatusBadge = (status: string) => {
         switch (status) {
             case 'confirmed': return (
-                <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-100 uppercase text-[10px] font-bold gap-1.5 px-3 py-1 rounded-full">
+                <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-100 text-xs font-semibold gap-1.5 px-3 py-1 rounded-full">
                     <CheckCircle2 size={10} /> Confirmed
                 </Badge>
             )
             case 'rejected': return (
-                <Badge variant="outline" className="bg-red-50 text-red-700 border-red-100 uppercase text-[10px] font-bold gap-1.5 px-3 py-1 rounded-full">
+                <Badge variant="outline" className="bg-red-50 text-red-700 border-red-100 text-xs font-semibold gap-1.5 px-3 py-1 rounded-full">
                     <XCircle size={10} /> Rejected
                 </Badge>
             )
             case 'overlap': return (
-                <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-100 uppercase text-[10px] font-bold gap-1.5 px-3 py-1 rounded-full">
+                <Badge variant="outline" className="bg-amber-50 text-amber-700 border-amber-100 text-xs font-semibold gap-1.5 px-3 py-1 rounded-full">
                     <Clock size={10} /> Overlap
                 </Badge>
             )
             default: return (
-                <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-100 uppercase text-[10px] font-bold gap-1.5 px-3 py-1 rounded-full">
+                <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-100 text-xs font-semibold gap-1.5 px-3 py-1 rounded-full">
                     <Clock size={10} /> Pending
                 </Badge>
             )
@@ -140,93 +144,41 @@ export function ApartmentDetailsModal({ open, onOpenChange, flat }: ApartmentDet
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-4xl p-0 overflow-hidden border-none rounded-[40px] shadow-2xl h-[85vh] flex flex-col">
-                <DialogHeader className="bg-slate-900 px-10 py-8 text-white flex flex-row justify-between items-center shrink-0 space-y-0 border-b border-white/5">
-                    <div className="flex items-center gap-6">
-                        <div className="w-16 h-16 bg-indigo-500/10 rounded-[24px] flex items-center justify-center text-indigo-400 border border-indigo-500/20 shadow-inner">
-                            <Home size={32} />
-                        </div>
-                        <div className="space-y-1.5">
-                            <DialogTitle className="text-3xl text-white font-black tracking-tighter leading-none">
-                                <span className="text-white">
-                                    {flat.flatName}
-                                </span>
-                            </DialogTitle>
-                            <div className="flex items-center gap-3">
-                                <p className="text-indigo-300/80 text-sm font-bold flex items-center gap-1.5 bg-indigo-500/10 px-3 py-1 rounded-full border border-indigo-500/20">
-                                    <MapPin size={14} /> {flat.location}
-                                </p>
-                                <span className="h-4 w-[1px] bg-slate-700" />
-                                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">Suite Analytics</span>
-                            </div>
-                        </div>
-                    </div>
+            <DialogContent className="sm:max-w-4xl p-0 overflow-hidden border-none rounded-lg shadow-2xl h-[85vh] flex flex-col">
+                <DialogHeader className="shrink-0 space-y-0 border-b border-hairline px-6 py-5 text-left">
+                    <p className="text-sm text-ink-3">Apartment statistics</p>
+                    <DialogTitle className="font-serif text-3xl font-medium tracking-[-0.02em] text-ink">{flat.flatName}</DialogTitle>
+                    <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-ink-2">
+                        <MapPin size={14} className="text-ink-3" /> {flat.location}
+                    </p>
                 </DialogHeader>
 
-                <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-                        {/* Revenue Card */}
-                        <div className="bg-emerald-50 rounded-[32px] p-6 border border-emerald-100">
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="p-2 bg-emerald-500 text-white rounded-xl">
-                                    <DollarSign size={20} />
-                                </div>
-                                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-900/60">Total Revenue</span>
-                            </div>
-                            <div className="space-y-1">
-                                <p className="text-3xl font-black text-emerald-900">Rs. {totalRevenue.toLocaleString()}</p>
-                                <p className="text-xs font-bold text-emerald-600">{verifiedBookings.length} confirmed bookings</p>
-                            </div>
-                        </div>
-
-                        {/* Inventory Card */}
-                        <div className="bg-indigo-50 rounded-[32px] p-6 border border-indigo-100">
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="p-2 bg-indigo-600 text-white rounded-xl">
-                                    <CalendarIcon size={20} />
-                                </div>
-                                <span className="text-[10px] font-black uppercase tracking-widest text-indigo-900/60">Occupancy</span>
-                            </div>
-                            <div className="space-y-1">
-                                <p className="text-3xl font-black text-indigo-900">{bookings.filter(b => b.isVerified).length}</p>
-                                <p className="text-xs font-bold text-indigo-600">Reserved time slots</p>
-                            </div>
-                        </div>
-
-                        {/* Recent Activity Card */}
-                        <div className="bg-slate-50 rounded-[32px] p-6 border border-slate-100">
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="p-2 bg-slate-900 text-white rounded-xl">
-                                    <History size={20} />
-                                </div>
-                                <span className="text-[10px] font-black uppercase tracking-widest text-slate-900/40">Total Requests</span>
-                            </div>
-                            <div className="space-y-1">
-                                <p className="text-3xl font-black text-slate-900">{bookings.length}</p>
-                                <p className="text-xs font-bold text-slate-500">Total inquiry count</p>
-                            </div>
-                        </div>
+                <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
+                    <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                        <StatCard label="Confirmed revenue" value={`Rs. ${totalRevenue.toLocaleString("en-IN")}`} hint={`${verifiedBookings.length} confirmed bookings`} icon={DollarSign} tone="success" />
+                        <StatCard label="Confirmed stays" value={bookings.filter(b => b.isVerified).length} hint="Dates blocked on the calendar" icon={CalendarIcon} tone="accent" />
+                        <StatCard label="All requests" value={bookings.length} hint="Including pending and declined" icon={History} />
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                         {/* Calendar Section */}
                         <div className="lg:col-span-5 space-y-4">
-                            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Availability Calendar</h4>
-                            <div className="bg-white rounded-[32px] border border-slate-100 p-6 shadow-sm">
+                            <h4 className="text-sm font-medium text-ink-2">Availability Calendar</h4>
+                            <div className="bg-paper rounded-lg border border-hairline p-6">
                                 <Calendar
                                     mode="single"
                                     modifiers={modifiers}
                                     modifiersClassNames={modifierClassNames}
-                                    className="w-full flex justify-center"
+                                    className="mx-auto w-full max-w-sm p-0"
                                 />
                                 <div className="mt-6 space-y-3">
                                     <div className="flex items-center gap-2">
-                                        <div className="w-3 h-3 bg-indigo-600 rounded-full" />
-                                        <span className="text-xs font-bold text-slate-600">Confirmed Booking</span>
+                                        <div className="w-3 h-3 bg-accent-600 rounded-sm" />
+                                        <span className="text-sm text-ink-2">Confirmed booking</span>
                                     </div>
                                     <div className="flex items-center gap-2">
                                         <div className="w-3 h-3 bg-amber-100 rounded-full border border-amber-200" />
-                                        <span className="text-xs font-bold text-slate-600">Pending / Overlap</span>
+                                        <span className="text-sm text-ink-2">Pending or overlapping</span>
                                     </div>
                                 </div>
                             </div>
@@ -234,32 +186,32 @@ export function ApartmentDetailsModal({ open, onOpenChange, flat }: ApartmentDet
 
                         {/* Recent History Section */}
                         <div className="lg:col-span-7 space-y-4">
-                            <h4 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 ml-1">Booking History</h4>
-                            <div className="bg-white rounded-[40px] border border-slate-100 overflow-hidden shadow-sm">
+                            <h4 className="text-sm font-medium text-ink-2">Booking History</h4>
+                            <div className="bg-paper rounded-lg border border-hairline overflow-hidden">
                                 <div className="max-h-[500px] overflow-y-auto custom-scrollbar">
                                     {isLoading ? (
-                                        <div className="p-8 space-y-4">
+                                        <div className="p-6 space-y-4">
                                             {[1, 2, 3].map(i => (
-                                                <Skeleton key={i} className="h-20 w-full rounded-2xl" />
+                                                <Skeleton key={i} className="h-20 w-full rounded-lg" />
                                             ))}
                                         </div>
                                     ) : bookings.length === 0 ? (
-                                        <div className="p-12 text-center text-slate-400">
+                                        <div className="p-6 text-center text-slate-400">
                                             <History size={48} className="mx-auto mb-4 opacity-10" />
-                                            <p className="font-bold text-sm uppercase tracking-widest">No history available</p>
+                                            <p className="font-semibold text-sm">No history available</p>
                                         </div>
                                     ) : (
-                                        <div className="divide-y divide-slate-50">
+                                        <div className="divide-y divide-hairline">
                                             {bookings.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()).map(booking => (
-                                                <div key={booking._id} className="p-6 hover:bg-slate-50/50 transition-colors">
+                                                <div key={booking._id} className="p-6 hover:bg-paper-2 transition-colors">
                                                     <div className="flex items-start justify-between mb-3">
                                                         <div className="flex items-center gap-3">
-                                                            <div className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 font-bold uppercase">
+                                                            <div className="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-slate-500 font-semibold">
                                                                 {booking.userName.charAt(0)}
                                                             </div>
                                                             <div>
-                                                                <h5 className="font-bold text-slate-900">{booking.userName}</h5>
-                                                                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                                                                <h5 className="font-semibold text-slate-900">{booking.userName}</h5>
+                                                                <p className="text-xs font-semibold text-slate-400">
                                                                     {booking.email}
                                                                 </p>
                                                             </div>
@@ -267,7 +219,7 @@ export function ApartmentDetailsModal({ open, onOpenChange, flat }: ApartmentDet
                                                         {getStatusBadge(booking.status)}
                                                     </div>
 
-                                                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4 text-[11px] font-bold text-slate-600">
+                                                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-4 text-xs font-semibold text-slate-600">
                                                         <div className="flex items-center gap-2">
                                                             <CalendarIcon size={14} className="text-slate-300" />
                                                             {format(parseISO(booking.startDate), "MMM d")} - {format(parseISO(booking.endDate), "MMM d, yyyy")}
@@ -278,12 +230,12 @@ export function ApartmentDetailsModal({ open, onOpenChange, flat }: ApartmentDet
                                                         </div>
                                                         <div className="flex items-center gap-2">
                                                             <Clock size={14} className="text-slate-300" />
-                                                            {format(parseISO(booking.createdAt), "'Relative:' p")}
+                                                            Requested {format(parseISO(booking.createdAt), "d MMM")}
                                                         </div>
                                                     </div>
 
                                                     {booking.message && (
-                                                        <div className="mt-4 p-3 bg-slate-50 rounded-xl text-[10px] text-slate-500 italic leading-relaxed">
+                                                        <div className="mt-4 p-3 bg-slate-50 rounded-xl text-xs text-slate-500 italic leading-relaxed">
                                                             "{booking.message}"
                                                         </div>
                                                     )}
@@ -297,10 +249,10 @@ export function ApartmentDetailsModal({ open, onOpenChange, flat }: ApartmentDet
                     </div>
                 </div>
 
-                <div className="p-6 bg-slate-50 border-t border-slate-100 flex justify-end shrink-0">
+                <div className="p-6 bg-slate-50 border-t border-hairline flex justify-end shrink-0">
                     <button
                         onClick={() => onOpenChange(false)}
-                        className="px-8 py-3 bg-slate-900 text-white font-bold rounded-2xl hover:bg-slate-800 transition-all active:scale-95"
+                        className="btn-primary"
                     >
                         Close Details
                     </button>

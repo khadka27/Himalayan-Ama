@@ -202,37 +202,42 @@ const journalEntries = [
     }
 ];
 
-async function seedJournal() {
-    try {
-        console.log("Connecting to MongoDB for Journal Seeding...");
-        await mongoose.connect(MONGO_URI);
-        console.log("Connected successfully.");
+/** Upsert journal entries by slug. Assumes an open mongoose connection. */
+async function upsertJournal() {
+    const admin = await User.findOne({ email: "admin@himalayanama.com" });
 
-        const admin = await User.findOne({ email: "admin@himalayanama.com" });
-
-        for (const journalData of journalEntries) {
-            const existingBlog = await Blog.findOne({ slug: journalData.slug });
-            if (existingBlog) {
-                Object.assign(existingBlog, journalData, {
-                    postedBy: admin ? admin._id : existingBlog.postedBy
-                });
-                await existingBlog.save();
-                console.log(`Updated Journal entry: "${journalData.title}"`);
-            } else {
-                await Blog.create({
-                    ...journalData,
-                    postedBy: admin ? admin._id : null
-                });
-                console.log(`Created Journal entry: "${journalData.title}"`);
-            }
+    for (const journalData of journalEntries) {
+        const existingBlog = await Blog.findOne({ slug: journalData.slug });
+        if (existingBlog) {
+            Object.assign(existingBlog, journalData, {
+                postedBy: admin ? admin._id : existingBlog.postedBy
+            });
+            await existingBlog.save();
+            console.log(`  updated journal entry: "${journalData.title}"`);
+        } else {
+            await Blog.create({
+                ...journalData,
+                postedBy: admin ? admin._id : null
+            });
+            console.log(`  created journal entry: "${journalData.title}"`);
         }
-
-        console.log("All Journal Entries Seeded Successfully!");
-        process.exit(0);
-    } catch (err) {
-        console.error("Error seeding journal entries:", err);
-        process.exit(1);
     }
 }
 
-seedJournal();
+module.exports = { journalEntries, upsertJournal };
+
+// Standalone: `npm run seed:journal`
+if (require.main === module) {
+    (async () => {
+        try {
+            await mongoose.connect(MONGO_URI);
+            await upsertJournal();
+            console.log("Journal seeding completed.");
+            await mongoose.disconnect();
+            process.exit(0);
+        } catch (err) {
+            console.error("Error seeding journal entries:", err);
+            process.exit(1);
+        }
+    })();
+}

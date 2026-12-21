@@ -90,7 +90,7 @@ export function VideoSection() {
                         transition={{ duration: 1, ease: "easeOut" }}
                     >
                         <div className="space-y-4">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-600 font-bold text-xs uppercase tracking-widest border border-blue-100">
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 text-blue-600 font-bold text-xs border border-blue-100">
                                 <Sparkles className="h-4 w-4" />
                                 <span>Curated Residences</span>
                             </div>
@@ -112,7 +112,7 @@ export function VideoSection() {
                                 "Modern Amenities",
                             ].map((item, index) => (
                                 <div key={index} className="flex items-center gap-4 group">
-                                    <div className="h-10 w-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-500 border border-blue-100 group-hover:scale-110 transition-transform">
+                                    <div className="h-10 w-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-500 border border-blue-100 transition-transform">
                                         <Check className="h-5 w-5" />
                                     </div>
                                     <span className="text-gray-900 font-bold text-lg">{item}</span>
@@ -122,7 +122,7 @@ export function VideoSection() {
 
                         <div className="pt-6">
                             <Button
-                                className="bg-blue-500 text-white hover:bg-blue-600 transition-all px-12 py-8 text-lg font-bold rounded-[20px] shadow-2xl shadow-blue-100 hover:scale-105 active:scale-95"
+                                className="bg-blue-500 text-white hover:bg-blue-600 transition-all px-12 py-8 text-lg font-bold rounded-2xl shadow-2xl"
                                 onClick={() => router.push("/apartments")}
                             >
                                 <Home className="mr-3 h-5 w-5" />
@@ -143,7 +143,7 @@ export function VideoSection() {
 
                         <div
                             ref={playerRef}
-                            className="group relative w-full h-full rounded-[60px] overflow-hidden shadow-[0_50px_100px_-20px_rgba(30,58,138,0.2)] border-[12px] border-white bg-slate-100"
+                            className="group relative w-full h-full rounded-2xl overflow-hidden shadow-[0_50px_100px_-20px_rgba(30,58,138,0.2)] border-[12px] border-white bg-slate-100"
                             onMouseEnter={() => setShowControls(true)}
                             onMouseLeave={() => isPlaying && setShowControls(false)}
                         >
@@ -170,12 +170,12 @@ export function VideoSection() {
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         exit={{ opacity: 0 }}
-                                        className="absolute inset-0 bg-black/40 backdrop-blur-[2px] flex flex-col justify-between p-10"
+                                        className="absolute inset-0 bg-black/40 flex flex-col justify-between p-10"
                                     >
                                         <div className="flex justify-end">
                                             <button
                                                 onClick={toggleMute}
-                                                className="h-14 w-14 rounded-2xl bg-white/20 backdrop-blur-xl border border-white/30 text-white flex items-center justify-center hover:bg-white/40 transition-all"
+                                                className="h-14 w-14 rounded-2xl bg-white/20 border border-white/30 text-white flex items-center justify-center hover:bg-white/40 transition-all"
                                             >
                                                 {isMuted ? <VolumeX size={24} /> : <Volume2 size={24} />}
                                             </button>
@@ -209,7 +209,7 @@ export function VideoSection() {
                                                 />
                                             </div>
 
-                                            <div className="flex items-center justify-between text-white/70 text-xs font-bold uppercase tracking-widest">
+                                            <div className="flex items-center justify-between text-white/70 text-xs font-bold">
                                                 <span>Cinema View</span>
                                                 <button onClick={handleFullscreen} className="hover:text-white transition-colors">
                                                     <Maximize size={20} />
@@ -223,13 +223,13 @@ export function VideoSection() {
 
                         {/* Floating Badge */}
                         <motion.div
-                            className="absolute -top-10 -right-10 h-32 w-32 bg-white rounded-[40px] shadow-2xl flex items-center justify-center border border-blue-50"
+                            className="absolute -top-10 -right-10 h-32 w-32 bg-white rounded-2xl shadow-2xl flex items-center justify-center border border-blue-50"
                             animate={{ y: [0, -15, 0] }}
                             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                         >
                             <div className="text-center">
                                 <span className="block text-3xl font-bold text-blue-500 leading-none mb-1">Live</span>
-                                <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Tour</span>
+                                <span className="text-[10px] font-bold text-gray-400">Tour</span>
                             </div>
                         </motion.div>
                     </motion.div>

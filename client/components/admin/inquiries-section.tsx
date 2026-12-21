@@ -1,7 +1,9 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { MessageSquare, Phone, Mail, Calendar, Home } from "lucide-react"
+import { ChevronRight, MessageSquare, Phone, Mail } from "lucide-react"
+import { format } from "date-fns"
+import { DetailList, DetailSheet, whatsappHref } from "@/components/admin/ui"
 import { toast } from "sonner"
 import axiosInstance from "@/services/axios-instance"
 import Cookies from "js-cookie"
@@ -20,6 +22,7 @@ interface Inquiry {
 export function InquiriesSection() {
     const [inquiries, setInquiries] = useState<Inquiry[]>([])
     const [isLoading, setIsLoading] = useState<boolean>(false)
+    const [selected, setSelected] = useState<Inquiry | null>(null)
     const TOKEN = Cookies.get("auth_token")
 
     useEffect(() => {
@@ -70,120 +73,64 @@ export function InquiriesSection() {
 
 
     return (
-        <div className="space-y-6 md:space-y-8 max-w-[1600px] mx-auto">
+        <div className="space-y-6">
             {isLoading && <Loading color="rgba(0, 0, 0, 0.3)" />}
-            {/* Stats Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-                <div className="bg-white rounded-2xl border border-slate-100 p-5 md:p-6 shadow-sm hover:shadow-md transition-shadow">
-                    <p className="text-[10px] md:text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Total Inquiries</p>
-                    <div className="flex items-end justify-between">
-                        <div>
-                            <p className="text-2xl md:text-3xl font-bold text-slate-900">{inquiries.length}</p>
-                            <p className="text-[10px] text-slate-400 mt-1">All time messages</p>
-                        </div>
-                        <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-500">
-                            <MessageSquare size={20} />
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Inquiries List Header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
-                    <div className="w-1 h-8 bg-blue-500 rounded-full" />
-                    <h2 className="text-xl md:text-2xl font-bold text-slate-900 font-serif">Recent Feedback</h2>
-                </div>
-                <div className="bg-slate-100/50 px-4 py-1.5 rounded-full border border-slate-200/50">
-                    <span className="text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-widest">{inquiries.length} Total Items</span>
-                </div>
-            </div>
-
             {/* Inquiries Table Card */}
-            <div className="bg-white rounded-3xl border border-slate-100 shadow-xl shadow-slate-200/40 overflow-hidden">
+            <div className="bg-paper rounded-lg border border-hairline overflow-hidden">
+                <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
+                    <h2 className="text-[15px] font-semibold text-ink">All messages</h2>
+                    <span className="text-sm text-ink-3 tabular">{inquiries.length} total</span>
+                </div>
                 {inquiries.length === 0 ? (
                     <div className="text-center py-24 px-6">
-                        <div className="w-20 h-20 bg-slate-50 rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-200">
+                        <div className="w-20 h-20 bg-slate-50 rounded-lg flex items-center justify-center mx-auto mb-6 text-slate-200">
                             <MessageSquare size={40} />
                         </div>
-                        <h3 className="text-lg font-bold text-slate-900 mb-2">No inquiries yet</h3>
+                        <h3 className="text-lg font-semibold text-slate-900 mb-2">No inquiries yet</h3>
                         <p className="text-slate-500 font-medium max-w-xs mx-auto">Once customers send messages from the contact page, they will appear here.</p>
                     </div>
                 ) : (
-                    <div className="overflow-x-auto scrollbar-hide">
-                        <table className="w-full min-w-[1000px] border-collapse">
+                    <div className="overflow-x-auto">
+                        <table className="w-full min-w-[760px]">
                             <thead>
-                                <tr className="bg-slate-50/80">
-                                    <th className="px-8 py-5 text-left text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.15em] border-b border-slate-100">Guest Details</th>
-                                    <th className="px-8 py-5 text-left text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.15em] border-b border-slate-100">Inquiry Link</th>
-                                    <th className="px-8 py-5 text-left text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.15em] border-b border-slate-100 w-1/3">Message</th>
-                                    <th className="px-8 py-5 text-left text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.15em] border-b border-slate-100">Contact Method</th>
-                                    <th className="px-8 py-5 text-left text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.15em] border-b border-slate-100">Received On</th>
-                                    <th className="px-8 py-5 text-right text-[10px] font-extrabold text-slate-400 uppercase tracking-[0.15em] border-b border-slate-100">Actions</th>
+                                <tr className="bg-paper-2">
+                                    <th className="border-b border-hairline px-5 py-3 text-left text-xs font-medium text-ink-3">From</th>
+                                    <th className="border-b border-hairline px-5 py-3 text-left text-xs font-medium text-ink-3">About</th>
+                                    <th className="w-[40%] border-b border-hairline px-5 py-3 text-left text-xs font-medium text-ink-3">Message</th>
+                                    <th className="border-b border-hairline px-5 py-3 text-left text-xs font-medium text-ink-3">Received</th>
+                                    <th className="border-b border-hairline px-5 py-3 text-right text-xs font-medium text-ink-3"><span className="sr-only">Open</span></th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-50">
+                            <tbody className="divide-y divide-hairline">
                                 {inquiries.map((inquiry) => (
-                                    <tr key={inquiry._id} className="hover:bg-blue-50/20 transition-all duration-200 group">
-                                        <td className="px-8 py-6 whitespace-nowrap">
-                                            <div className="flex items-center gap-4">
-                                                <div className="w-11 h-11 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl flex items-center justify-center text-xs font-bold text-blue-600 border border-blue-100 shadow-sm group-hover:scale-105 transition-transform">
-                                                    {getInitials(inquiry.name)}
-                                                </div>
-                                                <div>
-                                                    <p className="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors">{inquiry.name}</p>
-                                                    <a
-                                                        href={`mailto:${inquiry.email}`}
-                                                        className="text-xs font-medium text-slate-400 flex items-center gap-1.5 mt-0.5 hover:text-blue-500 transition-colors"
-                                                    >
-                                                        <Mail size={12} className="opacity-70" /> {inquiry.email}
-                                                    </a>
-                                                </div>
-                                            </div>
+                                    <tr
+                                        key={inquiry._id}
+                                        onClick={() => setSelected(inquiry)}
+                                        className="cursor-pointer transition-colors hover:bg-paper-2"
+                                    >
+                                        <td className="whitespace-nowrap px-5 py-4">
+                                            <p className="text-sm font-medium text-ink">{inquiry.name}</p>
+                                            <p className="text-xs text-ink-3">{inquiry.email}</p>
                                         </td>
-                                        <td className="px-8 py-6 whitespace-nowrap">
-                                            <div className="flex items-center gap-2.5">
-                                                <div className="p-1.5 bg-slate-50 rounded-lg text-slate-400 group-hover:text-blue-500 group-hover:bg-blue-50 transition-colors">
-                                                    <Home size={16} />
-                                                </div>
-                                                <span className="text-sm font-bold text-slate-600">{inquiry.flat}</span>
-                                            </div>
+                                        <td className="px-5 py-4 text-sm text-ink-2">{inquiry.flat.replace("Apartment Inquiry: ", "")}</td>
+                                        <td className="px-5 py-4">
+                                            <p className="line-clamp-2 max-w-md text-sm leading-relaxed text-ink-2">{inquiry.message}</p>
                                         </td>
-                                        <td className="px-8 py-6">
-                                            <div className="relative">
-                                                <p className="text-sm text-slate-600 line-clamp-2 max-w-md font-medium leading-relaxed italic">
-                                                    "{inquiry.message}"
-                                                </p>
-                                                <div className="absolute -left-4 top-0 w-1 h-full bg-slate-100 group-hover:bg-blue-200 rounded-full transition-colors opacity-0 group-hover:opacity-100" />
-                                            </div>
+                                        <td className="whitespace-nowrap px-5 py-4 text-sm text-ink-2 tabular">
+                                            {format(new Date(inquiry.createdAt), "d MMM yyyy")}
+                                            <span className="block text-xs text-ink-3">{format(new Date(inquiry.createdAt), "h:mm a")}</span>
                                         </td>
-                                        <td className="px-8 py-6 whitespace-nowrap">
-                                            {inquiry.phone ? (
-                                                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-50 text-slate-600 rounded-lg border border-slate-100 group-hover:border-blue-100 group-hover:bg-blue-50 group-hover:text-blue-700 transition-all">
-                                                    <Phone size={14} className="opacity-70" />
-                                                    <span className="text-sm font-bold tracking-tight">{inquiry.phone}</span>
-                                                </div>
-                                            ) : (
-                                                <span className="text-[10px] font-bold text-slate-300 uppercase tracking-widest italic">Not provided</span>
-                                            )}
-                                        </td>
-                                        <td className="px-8 py-6 whitespace-nowrap">
-                                            <div className="flex flex-col gap-1">
-                                                <div className="flex items-center gap-2 text-slate-700">
-                                                    <Calendar size={14} className="text-blue-400" />
-                                                    <span className="text-xs font-bold whitespace-nowrap">{formatDate(inquiry.createdAt).split(',')[0]}</span>
-                                                </div>
-                                                <span className="text-[10px] font-bold text-slate-400 uppercase ml-5">{formatDate(inquiry.createdAt).split(',')[1]}</span>
-                                            </div>
-                                        </td>
-                                        <td className="px-8 py-6 whitespace-nowrap text-right">
-                                            <a
-                                                href={`mailto:${inquiry.email}`}
-                                                className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-50 text-slate-400 hover:bg-blue-600 hover:text-white transition-all duration-300 shadow-sm hover:shadow-lg hover:shadow-blue-200"
-                                                title={`Email ${inquiry.name}`}
+                                        <td className="whitespace-nowrap px-5 py-4 text-right">
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation()
+                                                    setSelected(inquiry)
+                                                }}
+                                                className="inline-flex h-9 items-center gap-1.5 rounded-md border border-hairline px-3 text-sm font-medium text-ink hover:bg-paper-2"
                                             >
-                                                <Mail size={18} />
-                                            </a>
+                                                Open <ChevronRight className="h-4 w-4" />
+                                            </button>
                                         </td>
                                     </tr>
                                 ))}
@@ -192,6 +139,51 @@ export function InquiriesSection() {
                     </div>
                 )}
             </div>
+
+            <DetailSheet
+                open={!!selected}
+                onOpenChange={(o) => !o && setSelected(null)}
+                title={selected?.name ?? ""}
+                subtitle={selected ? `Received ${format(new Date(selected.createdAt), "d MMM yyyy, h:mm a")}` : undefined}
+                footer={
+                    selected && (
+                        <>
+                            <a
+                                href={`mailto:${selected.email}?subject=${encodeURIComponent("Re: your message to Himalayan Ama")}&body=${encodeURIComponent(`Hi ${selected.name.split(" ")[0]},\n\n\n\n> ${selected.message.replace(/\n/g, "\n> ")}`)}`}
+                                className="btn-primary"
+                            >
+                                <Mail className="h-4 w-4" /> Reply by email
+                            </a>
+                            {whatsappHref(selected.phone) && (
+                                <a href={whatsappHref(selected.phone, `Hi ${selected.name.split(" ")[0]}, thanks for your message to Himalayan Ama.`)!} target="_blank" rel="noopener noreferrer" className="btn-quiet">
+                                    <MessageSquare className="h-4 w-4" /> WhatsApp
+                                </a>
+                            )}
+                            {selected.phone && (
+                                <a href={`tel:${selected.phone.replace(/\s/g, "")}`} className="btn-quiet">
+                                    <Phone className="h-4 w-4" /> Call
+                                </a>
+                            )}
+                        </>
+                    )
+                }
+            >
+                {selected && (
+                    <div className="space-y-6">
+                        <div>
+                            <p className="mb-2 text-sm font-medium text-ink-2">Message</p>
+                            <p className="whitespace-pre-wrap rounded-lg bg-paper-2 p-4 text-[15px] leading-relaxed text-ink">{selected.message}</p>
+                        </div>
+                        <DetailList
+                            items={[
+                                ["About", selected.flat.replace("Apartment Inquiry: ", "")],
+                                ["Email", <a key="e" href={`mailto:${selected.email}`} className="text-accent-700 hover:underline">{selected.email}</a>],
+                                ["Phone", selected.phone || "Not given"],
+                            ]}
+                        />
+                    </div>
+                )}
+            </DetailSheet>
         </div>
     )
 }

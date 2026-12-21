@@ -1,12 +1,14 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { useParams, useRouter } from "next/navigation"
+import { useParams, useRouter, useSearchParams } from "next/navigation"
+import { useMemo } from "react"
+import { formatStayRange, money, parseStay, stayNights } from "@/lib/stay"
+import { sharedAmenities } from "@/components/flat-card"
+import { googleRating } from "@/lib/google-reviews"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { ArrowLeft, MapPin, Banknote, Home, Share2, Sparkles, ShieldCheck } from "lucide-react"
+import { ArrowLeft, Leaf, MapPin, Share2, ShowerHead, Soup, Star } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { ApartmentBookingModal } from "@/components/apartment-booking-modal"
@@ -33,6 +35,9 @@ export default function ApartmentDetailPage() {
   const slug = params.slug as string
 
   const { flats, offers, isLoadingFlats } = useApp()
+  const searchParams = useSearchParams()
+  const stay = useMemo(() => parseStay(searchParams), [searchParams])
+  const nights = stayNights(stay)
 
   const [flat, setFlat] = useState<Flat | null>(null)
   const [isBookingOpen, setIsBookingOpen] = useState(false)
@@ -98,16 +103,13 @@ export default function ApartmentDetailPage() {
 
   if (!flat) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC]">
+      <div className="min-h-screen bg-paper">
         <Header />
-        <div className="container mx-auto py-32 text-center">
-          <div className="h-20 w-20 rounded-3xl bg-blue-50 text-blue-500 flex items-center justify-center mx-auto mb-6">
-            <Home className="h-10 w-10" />
-          </div>
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Apartment not found</h2>
-          <p className="text-gray-500 font-medium mb-8">This listing may have been moved or removed.</p>
-          <Link href="/apartments">
-            <Button className="bg-blue-500 hover:bg-blue-600 rounded-2xl h-12 px-8 font-bold">Back to Apartments</Button>
+        <div className="container-page pb-24 pt-36">
+          <h1 className="font-serif text-4xl font-medium">We couldn&apos;t find that apartment</h1>
+          <p className="mt-3 text-lg text-ink-2">It may have been renamed or taken off the site.</p>
+          <Link href="/apartments" className="btn-primary mt-8">
+            See all apartments
           </Link>
         </div>
         <Footer />
@@ -126,134 +128,142 @@ export default function ApartmentDetailPage() {
     ? Math.round(flat.price * (1 - activeOffer.discountPercentage / 100))
     : flat.price;
 
+  const handleShare = async () => {
+    const url = window.location.href
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: flat.flatName, url })
+      } else {
+        await navigator.clipboard.writeText(url)
+        toast.success("Link copied")
+      }
+    } catch {
+      /* user cancelled the share sheet */
+    }
+  }
+
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-paper">
       <Header />
 
-      <div className="bg-white/80 backdrop-blur-md pt-28 pb-6 border-b border-gray-100">
-        <div className="container mx-auto px-6 flex items-center justify-between">
-          <Link
-            href="/apartments"
-            className="flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-blue-500 transition-all uppercase tracking-widest"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Explore List
-          </Link>
-          <div className="flex items-center gap-4">
-            <button className="h-10 w-10 rounded-xl bg-gray-50 text-gray-400 flex items-center justify-center hover:bg-blue-50 hover:text-blue-500 transition-all">
-              <Share2 className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
+      <div className="container-page flex items-center justify-between pb-6 pt-24 sm:pt-28">
+        <Link href="/apartments" className="inline-flex items-center gap-1.5 text-sm text-ink-2 hover:text-ink">
+          <ArrowLeft className="h-4 w-4" />
+          All apartments
+        </Link>
+        <button type="button" onClick={handleShare} className="inline-flex h-10 items-center gap-2 rounded-md px-3 text-sm text-ink-2 hover:bg-paper-2 hover:text-ink">
+          <Share2 className="h-4 w-4" />
+          Share
+        </button>
       </div>
 
-      <section className="py-20">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
-
-            <div className="space-y-10">
-              <div className="space-y-6">
-                {activeOffer ? (
-                  <div className="inline-flex items-center gap-2 rounded-xl bg-red-50 px-4 py-2 text-xs font-black text-red-600 shadow-sm border border-red-100 uppercase tracking-widest animate-pulse">
-                    <Sparkles className="h-4 w-4 text-yellow-500 fill-yellow-500" />
-                    Limited Time Special: {activeOffer.discountPercentage}% OFF
-                  </div>
-                ) : (
-                  <div className="inline-flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-2 text-xs font-bold text-blue-600 shadow-sm border border-blue-100 uppercase tracking-widest">
-                    <Sparkles className="h-4 w-4" />
-                    Premium Residence
-                  </div>
-                )}
-
-                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 tracking-tight leading-tight">{flat.flatName}</h1>
-
-                <div className="flex flex-wrap gap-8 items-center text-gray-500 font-bold uppercase tracking-widest text-[10px]">
-                  <div className="flex items-center gap-2">
-                    <MapPin className="h-4 w-4 text-blue-400" />
-                    <span>{flat.location}</span>
-                  </div>
-                </div>
-              </div>
-
-              <Card className="p-10 bg-white border-none shadow-2xl rounded-3xl border border-gray-50">
-                <div className="flex items-center justify-between mb-8">
-                  <div className="space-y-1">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">Daily Rate</span>
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-3xl lg:text-4xl font-black text-gray-900">Rs. {discountedPrice}</span>
-                      {activeOffer && (
-                        <span className="text-sm font-bold text-gray-400 line-through">Rs. {flat.price}</span>
-                      )}
-                      <span className="text-sm font-bold text-gray-400">/ Day</span>
-                    </div>
-                  </div>
-                  <div className="h-14 w-14 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center">
-                    <Banknote className="h-7 w-7" />
-                  </div>
-                </div>
-
-                <div className="space-y-8 prose prose-slate prose-lg max-w-none text-gray-600 leading-relaxed font-medium mb-10">
-                  <p>{flat.description || "Indulge in the perfect blend of modern comfort and Nepalese hospitality. This sanctuary is thoughtfully designed to provide a peaceful living experience in one of Pokhara's most sought-after locations."}</p>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-                  <div className="flex items-center gap-4 p-5 bg-gray-50 rounded-xl">
-                    <ShieldCheck className="h-6 w-6 text-green-500" />
-                    <span className="font-bold text-gray-900 text-sm">Verified Listing</span>
-                  </div>
-                  <div className="flex items-center gap-4 p-5 bg-gray-50 rounded-xl">
-                    <Sparkles className="h-6 w-6 text-blue-500" />
-                    <span className="font-bold text-gray-900 text-sm">Fully Furnished</span>
-                  </div>
-                </div>
-
-                <Button size="lg" className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold h-16 rounded-xl shadow-xl shadow-blue-100 transition-all text-lg" onClick={toggleBooking}>
-                  Book Now
-                </Button>
-              </Card>
+      <section className="pb-20 md:pb-28">
+        <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Gallery */}
+          <div className="lg:col-span-7">
+            <div className="frame relative aspect-[4/3]">
+              <Image
+                src={images[selectedImage]}
+                alt={`${flat.flatName}, photo ${selectedImage + 1} of ${images.length}`}
+                fill
+                sizes="(min-width: 1024px) 60vw, 100vw"
+                className="object-cover"
+                priority
+              />
+              {images.length > 1 && (
+                <span className="absolute bottom-3 right-3 rounded-sm bg-ink/80 px-2 py-1 text-xs text-white tabular">
+                  {selectedImage + 1} / {images.length}
+                </span>
+              )}
             </div>
 
-            <div className="space-y-6 lg:sticky lg:top-40">
-              <div className="relative h-[450px] md:h-[600px] overflow-hidden rounded-3xl shadow-2xl border-4 md:border-8 border-white bg-white group">
-                <Image
-                  src={images[selectedImage]}
-                  alt={flat.flatName}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  priority
-                />
-                <div className="absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-black/20 to-transparent">
-                  <div className="h-1 bg-white/30 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-white transition-all duration-300"
-                      style={{ width: `${((selectedImage + 1) / images.length) * 100}%` }}
-                    />
+            {images.length > 1 && (
+              <div className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-6">
+                {images.map((img, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    aria-label={`Show photo ${index + 1}`}
+                    aria-current={selectedImage === index}
+                    className={`relative aspect-square overflow-hidden rounded-md transition-opacity ${selectedImage === index
+                      ? "ring-2 ring-ink ring-offset-2"
+                      : "opacity-70 hover:opacity-100"
+                      }`}
+                    onClick={() => setSelectedImage(index)}
+                  >
+                    <Image src={img} alt="" fill sizes="120px" className="object-cover" loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Details */}
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <p className="inline-flex items-center gap-1.5 text-[15px] text-ink-2">
+                <MapPin className="h-4 w-4" />
+                {flat.location}
+              </p>
+              <h1 className="mt-3 font-serif text-4xl font-medium leading-[1.05] tracking-[-0.02em] sm:text-5xl">{flat.flatName}</h1>
+              <p className="mt-3 inline-flex items-center gap-1.5 text-[15px] text-ink-2">
+                <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden />
+                <span className="font-medium text-ink tabular">{googleRating.average.toFixed(1)}</span>
+                <Link href="/reviews" className="underline decoration-ink/20 underline-offset-4 hover:decoration-ink">
+                  {googleRating.count} Google reviews
+                </Link>
+              </p>
+
+              <div className="mt-8 rounded-lg border border-hairline p-6 shadow-lg">
+                <p className="flex flex-wrap items-baseline gap-x-2 tabular">
+                  <span className="font-serif text-4xl font-medium">Rs. {discountedPrice.toLocaleString()}</span>
+                  <span className="text-ink-3">per night</span>
+                  {activeOffer && (
+                    <span className="text-ink-3 line-through">Rs. {flat.price.toLocaleString()}</span>
+                  )}
+                </p>
+                {activeOffer && (
+                  <p className="mt-2 text-sm font-medium text-accent-700">
+                    {activeOffer.discountPercentage}% off right now, applied automatically
+                  </p>
+                )}
+                {nights > 0 && (
+                  <div className="mt-5 flex items-center justify-between border-t border-hairline pt-4 text-[15px] tabular">
+                    <span className="text-ink-2">
+                      {formatStayRange(stay)} · {nights} {nights === 1 ? "night" : "nights"}
+                    </span>
+                    <span className="font-semibold text-ink">{money(discountedPrice * nights)}</span>
                   </div>
-                </div>
+                )}
+                <button type="button" className="btn-primary mt-6 h-12 w-full text-[15px]" onClick={toggleBooking}>
+                  {nights > 0 ? "Request these dates" : "Check dates and book"}
+                </button>
+                <p className="mt-3 text-center text-sm text-ink-3">No payment now. We confirm within a day.</p>
+                <p className="mt-2 text-center text-sm text-ink-3">
+                  Questions first?{" "}
+                  <a href="https://wa.me/9779816685279" target="_blank" rel="noopener noreferrer" className="link">
+                    Message us on WhatsApp
+                  </a>
+                </p>
               </div>
 
-              {images.length > 1 && (
-                <div className="flex gap-3 overflow-x-auto pt-6 pb-4 scrollbar-hide px-2">
-                  {images.map((img, index) => (
-                    <button
-                      key={index}
-                      className={`relative h-24 w-24 flex-shrink-0 overflow-hidden rounded-xl transition-all duration-300 ${selectedImage === index
-                        ? "shadow-2xl scale-105 border-4 border-blue-500"
-                        : "opacity-60 grayscale-[50%] hover:opacity-100 hover:grayscale-0"
-                        }`}
-                      onClick={() => setSelectedImage(index)}
-                    >
-                      <Image
-                        src={img}
-                        alt={`${flat.flatName} preview ${index + 1}`}
-                        fill
-                        className="object-cover"
-                        loading="lazy"
-                      />
-                    </button>
+              <div className="mt-10">
+                <h2 className="font-serif text-2xl font-medium">What this place offers</h2>
+                <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3 text-[15px] text-ink">
+                  {[...sharedAmenities, { icon: Leaf, label: "Yoga hall" }, { icon: Soup, label: "First meal free" }, { icon: ShowerHead, label: "Hot shower" }].map(({ icon: Icon, label }) => (
+                    <li key={label} className="flex items-center gap-2.5">
+                      <Icon className="h-5 w-5 text-ink-3" aria-hidden /> {label}
+                    </li>
                   ))}
-                </div>
-              )}
+                </ul>
+              </div>
+
+              <div className="mt-10">
+                <h2 className="font-serif text-2xl font-medium">About this apartment</h2>
+                <p className="mt-3 whitespace-pre-line text-[17px] leading-relaxed text-ink-2">
+                  {flat.description || "A furnished one-bedroom apartment with a full kitchen and access to the shared yard and BBQ. Message us for photos of anything you'd like to see before booking."}
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -265,6 +275,7 @@ export default function ApartmentDetailPage() {
         open={isBookingOpen}
         onOpenChange={setIsBookingOpen}
         flat={flat}
+        initialStay={stay}
       />
     </div>
   )

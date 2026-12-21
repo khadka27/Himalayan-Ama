@@ -1,4 +1,5 @@
 import { Metadata, ResolvingMetadata } from 'next'
+import { Suspense } from 'react'
 import ApartmentDetailClient from './apartment-detail-client'
 import axiosInstance from '@/services/axios-instance'
 import JsonLd from '@/components/seo/json-ld'
@@ -81,7 +82,9 @@ export default async function Page({ params }: Props) {
         <>
             {apartmentSchema && <JsonLd data={apartmentSchema} />}
             <JsonLd data={breadcrumbSchema} />
-            <ApartmentDetailClient />
+            <Suspense>
+                <ApartmentDetailClient />
+            </Suspense>
         </>
     )
 }

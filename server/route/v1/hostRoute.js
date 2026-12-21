@@ -7,15 +7,15 @@ const upload = require("../../util/multer");
 function handleMulter(req, res, next) {
     upload.single("hostImage")(req, res, function (err) {
         if (err) {
-            return res.status(400).json({ success: false, message: err.message });
+            return res.status(400).json({ success: false, message: upload.publicError(err) });
         }
         next();
     });
 }
 
-router.get("/getAllHosts", hostController.getAllHosts);
+router.get("/getAllHosts", authMiddleware, hostController.getAllHosts);
 router.get("/getActiveHosts", hostController.getActiveHosts);
-router.get("/getHost/:id", hostController.getHost);
+router.get("/getHost/:id", authMiddleware, hostController.getHost);
 router.post("/addHost", authMiddleware, handleMulter, hostController.addHost);
 router.put("/updateHost", authMiddleware, handleMulter, hostController.updateHost);
 router.put("/updateHostStatus", authMiddleware, hostController.updateHostStatus);

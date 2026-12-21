@@ -4,7 +4,6 @@ import * as React from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { DayPicker } from "react-day-picker"
 import { cn } from "@/lib/utils"
-import { buttonVariants } from "@/components/ui/button"
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>
 
@@ -19,36 +18,27 @@ function Calendar({
             showOutsideDays={showOutsideDays}
             className={cn("p-3", className)}
             classNames={{
-                months: "flex flex-col sm:flex-row space-y-4 sm:space-x-4 sm:space-y-0",
-                month: "space-y-4",
-                caption: "flex justify-center pt-2 relative items-center mb-4",
-                caption_label: "text-sm font-bold text-slate-900",
-                nav: "flex items-center",
-                button_previous: cn(
-                    buttonVariants({ variant: "outline" }),
-                    "h-8 w-8 bg-transparent p-0 opacity-50 hover:opacity-100 transition-opacity absolute left-1 z-10 rounded-full"
-                ),
-                button_next: cn(
-                    buttonVariants({ variant: "outline" }),
-                    "h-8 w-8 bg-transparent p-0 opacity-50 hover:opacity-100 transition-opacity absolute right-1 z-10 rounded-full"
-                ),
-                month_grid: "w-full border-collapse space-y-1",
+                root: "w-full",
+                months: "relative flex w-full flex-col sm:flex-row gap-4",
+                month: "w-full space-y-3",
+                month_caption: "flex h-9 items-center justify-center px-10",
+                caption_label: "font-serif text-lg font-medium text-ink",
+                nav: "absolute inset-x-0 top-0 flex items-center justify-between",
+                button_previous: "z-10 flex h-9 w-9 items-center justify-center rounded-md text-ink-2 hover:bg-paper-2 hover:text-ink disabled:opacity-30",
+                button_next: "z-10 flex h-9 w-9 items-center justify-center rounded-md text-ink-2 hover:bg-paper-2 hover:text-ink disabled:opacity-30",
+                month_grid: "w-full border-collapse",
                 weekdays: "flex",
-                weekday:
-                    "text-slate-500 rounded-md w-12 font-bold text-[0.8rem] uppercase tracking-tighter text-center",
-                week: "flex w-full mt-2",
-                day: "h-12 w-12 text-center text-sm p-0 relative focus-within:relative focus-within:z-20",
-                day_button: cn(
-                    buttonVariants({ variant: "ghost" }),
-                    "h-12 w-12 p-0 font-medium transition-all rounded-xl hover:bg-blue-50 hover:text-blue-600"
-                ),
-                range_start: "bg-blue-600 text-white rounded-l-xl rounded-r-none shadow-lg shadow-blue-100 z-10",
-                range_end: "bg-blue-600 text-white rounded-r-xl rounded-l-none shadow-lg shadow-blue-100 z-10",
-                range_middle: "bg-blue-50 text-blue-900 rounded-none",
-                selected: "bg-blue-600 text-white",
-                today: "bg-slate-100 text-slate-900 font-bold",
-                outside: "text-slate-400 opacity-50",
-                disabled: "text-slate-400 opacity-50",
+                weekday: "flex-1 min-w-9 text-center text-xs font-medium text-ink-3 py-1",
+                week: "flex w-full mt-1",
+                day: "flex-1 min-w-9 aspect-square max-h-12 p-0 text-center text-sm relative focus-within:z-20",
+                day_button: "h-full w-full rounded-md font-medium tabular-nums text-ink transition-colors hover:bg-paper-2 focus-visible:outline-2 focus-visible:outline-accent-500 disabled:hover:bg-transparent",
+                range_start: "bg-accent-600 rounded-l-md [&>button]:text-white [&>button]:hover:bg-accent-700",
+                range_end: "bg-accent-600 rounded-r-md [&>button]:text-white [&>button]:hover:bg-accent-700",
+                range_middle: "bg-accent-50 rounded-none [&>button]:text-accent-900 [&>button]:rounded-none",
+                selected: "bg-accent-600 [&>button]:text-white",
+                today: "[&>button]:underline [&>button]:decoration-accent-500 [&>button]:underline-offset-4",
+                outside: "opacity-40",
+                disabled: "opacity-40",
                 hidden: "invisible",
                 ...classNames,
             }}

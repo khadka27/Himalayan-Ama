@@ -97,9 +97,9 @@ export function SettingsSection() {
     <div className="flex flex-col items-center justify-center min-h-[calc(100vh-200px)]">
       <div className="w-full max-w-2xl">
         {/* Centered card with shadow and proper spacing */}
-        <div className="bg-gradient-to-br from-white to-sage-50 rounded-xl border border-sage-200 p-8 shadow-lg">
+        <div className="bg-paper rounded-xl border border-sage-200 p-6">
           <div className="flex items-center gap-4 mb-8 pb-6 border-b border-sage-200">
-            <div className="w-12 h-12 bg-gradient-to-br from-sage-500 to-sage-600 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 bg-accent-600 rounded-lg flex items-center justify-center">
               <Lock size={24} className="text-white" />
             </div>
             <div>
@@ -119,7 +119,7 @@ export function SettingsSection() {
                   value={formData.currentPassword}
                   onChange={(e) => setFormData({ ...formData, currentPassword: e.target.value })}
                   placeholder="Enter your current password"
-                  className="w-full px-4 py-3 border border-sage-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent pr-12 transition bg-white"
+                  className="w-full px-4 py-3 border border-sage-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent pr-12 transition bg-paper"
                 />
                 <button
                   type="button"
@@ -143,7 +143,7 @@ export function SettingsSection() {
                     updatePasswordStrength(e.target.value)
                   }}
                   placeholder="Enter your new password"
-                  className="w-full px-4 py-3 border border-sage-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent pr-12 transition bg-white"
+                  className="w-full px-4 py-3 border border-sage-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent pr-12 transition bg-paper"
                 />
                 <button
                   type="button"
@@ -160,7 +160,7 @@ export function SettingsSection() {
                   <div className="space-y-2">
                     {[
                       { key: "hasLength", label: "At least 8 characters" },
-                      { key: "hasUpperCase", label: "One uppercase letter" },
+                      { key: "hasUpperCase", label: "One letter" },
                       { key: "hasLowerCase", label: "One lowercase letter" },
                       { key: "hasNumber", label: "One number" },
                     ].map((req) => (
@@ -169,7 +169,7 @@ export function SettingsSection() {
                           className={`w-4 h-4 rounded border ${
                             passwordStrength[req.key as keyof typeof passwordStrength]
                               ? "bg-emerald-500 border-emerald-500"
-                              : "border-sage-300 bg-white"
+                              : "border-sage-300 bg-paper"
                           } flex items-center justify-center transition`}
                         >
                           {passwordStrength[req.key as keyof typeof passwordStrength] && (
@@ -201,7 +201,7 @@ export function SettingsSection() {
                   value={formData.confirmPassword}
                   onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                   placeholder="Confirm your new password"
-                  className="w-full px-4 py-3 border border-sage-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent pr-12 transition bg-white"
+                  className="w-full px-4 py-3 border border-sage-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500 focus:border-transparent pr-12 transition bg-paper"
                 />
                 <button
                   type="button"
@@ -231,7 +231,7 @@ export function SettingsSection() {
               <button
                 type="submit"
                 disabled={isLoading || !allStrengthRequirements || formData.newPassword !== formData.confirmPassword}
-                className="w-full bg-gradient-to-r from-sage-600 to-sage-700 text-white py-3 rounded-lg hover:from-sage-700 hover:to-sage-800 transition font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full bg-accent-600 text-white py-3 rounded-lg hover:bg-accent-700 transition font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isLoading ? (
                   <>

@@ -1,43 +1,39 @@
 "use client"
 
-import { useState } from "react"
-import { AdminSidebar } from "@/components/admin/admin-sidebar"
+import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 import { Menu } from "lucide-react"
+import { AdminSidebar } from "@/components/admin/admin-sidebar"
 
-export default function AdminLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const pathname = usePathname()
+
+  useEffect(() => setIsSidebarOpen(false), [pathname])
 
   return (
-    <div className="flex min-h-screen bg-sage-50">
-      {/* Mobile Overlay */}
+    <div className="flex min-h-screen bg-paper">
       {isSidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 md:hidden"
-          onClick={() => setIsSidebarOpen(false)}
-        />
+        <div className="fixed inset-0 z-40 bg-ink/40 lg:hidden" onClick={() => setIsSidebarOpen(false)} aria-hidden />
       )}
 
       <AdminSidebar isOpen={isSidebarOpen} closeSidebar={() => setIsSidebarOpen(false)} />
 
-      <div className="flex-1 flex flex-col min-w-0">
-        {/* Mobile Header Toggle */}
-        <header className="md:hidden bg-white border-b border-sage-200 p-4 flex items-center shrink-0 sticky top-0 z-30">
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Mobile top bar */}
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-hairline bg-paper px-4 lg:hidden">
           <button
+            type="button"
             onClick={() => setIsSidebarOpen(true)}
-            className="p-2 text-sage-600 hover:bg-sage-100 rounded-lg transition-colors"
+            className="flex h-10 w-10 items-center justify-center rounded-md text-ink hover:bg-paper-2"
+            aria-label="Open menu"
           >
-            <Menu size={20} />
+            <Menu className="h-5 w-5" />
           </button>
-          <span className="ml-4 font-serif font-bold text-sage-900">Admin Panel</span>
+          <span className="font-serif text-lg font-medium text-ink">Himalayan Ama</span>
         </header>
 
-        <main className="flex-1 w-full">
-          {children}
-        </main>
+        <main className="w-full flex-1">{children}</main>
       </div>
     </div>
   )

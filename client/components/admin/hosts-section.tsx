@@ -245,45 +245,42 @@ export function HostsSection() {
         <div className="space-y-8 pb-20">
             {isLoading && <Loading color="rgba(0, 0, 0, 0.3)" />}
 
-            <div className="flex justify-between items-center bg-white p-8 rounded-[40px] shadow-sm border border-slate-50">
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-8">
                 <div>
-                    <h2 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-                        <Users className="text-blue-500" />
-                        Host Management
-                    </h2>
-                    <p className="text-slate-400 font-medium text-sm mt-1">Manage the dedicated hosts who provide authentic hospitality.</p>
+                    <h1 className="font-serif text-3xl font-medium tracking-[-0.02em] text-ink">Hosts</h1>
+                    <p className="mt-1 text-[15px] text-ink-2">Host profiles shown on the About page.</p>
                 </div>
                 <button
                     onClick={() => setShowForm(true)}
-                    className="bg-slate-900 hover:bg-black text-white font-bold h-12 px-6 rounded-2xl shadow-xl shadow-slate-100 transition-all flex items-center gap-2 active:scale-95"
+                    className="btn-primary"
                 >
-                    <Plus size={20} /> Add Host
+                    <Plus className="h-4 w-4" /> Add host
                 </button>
             </div>
 
             {showForm && (
-                <div className="fixed inset-0 w-screen h-screen min-h-screen bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-[100] p-4 sm:p-6 overflow-y-auto">
-                    <div className="bg-white rounded-[32px] sm:rounded-[40px] w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-in zoom-in duration-300 my-auto">
-                        <div className="px-6 sm:px-10 py-5 sm:py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 shrink-0">
-                            <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-none">
+                <div className="fixed inset-0 w-screen h-screen min-h-screen bg-slate-900/60 flex items-center justify-center z-[100] p-4 sm:p-6 overflow-y-auto">
+                    <div className="bg-paper rounded-lg sm:rounded-lg w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl my-auto">
+                        <div className="px-6 sm:px-6 py-5 sm:py-6 border-b border-hairline flex justify-between items-center bg-paper-2 shrink-0">
+                            <h3 className="text-lg sm:text-xl font-semibold text-slate-900 leading-none">
                                 {editingHost ? "Edit Host Profile" : "New Host Profile"}
                             </h3>
-                            <button onClick={closeForm} className="h-10 w-10 bg-white shadow-sm border border-slate-100 flex items-center justify-center rounded-xl hover:bg-slate-50 transition-colors">
+                            <button onClick={closeForm} className="h-10 w-10 bg-paper border border-hairline flex items-center justify-center rounded-xl hover:bg-slate-50 transition-colors">
                                 <X size={20} className="text-slate-400" />
                             </button>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-6 overflow-y-auto custom-scrollbar flex-1">
+                        <form onSubmit={handleSubmit} className="p-6 sm:p-6 space-y-6 overflow-y-auto custom-scrollbar flex-1">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Full Name</label>
+                                    <label className="label">Full Name</label>
                                     <div className="relative">
                                         <User className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-300" />
                                         <input
                                             type="text"
                                             value={formData.hostName}
                                             onChange={(e) => setFormData({ ...formData, hostName: e.target.value })}
-                                            className="w-full h-14 pl-14 pr-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-bold text-slate-800 transition-all"
+                                            className="field"
                                             placeholder="e.g. Ama Yang"
                                             required
                                         />
@@ -291,14 +288,14 @@ export function HostsSection() {
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Profession / Role</label>
+                                    <label className="label">Profession / Role</label>
                                     <div className="relative">
                                         <Briefcase className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-300" />
                                         <input
                                             type="text"
                                             value={formData.profession}
                                             onChange={(e) => setFormData({ ...formData, profession: e.target.value })}
-                                            className="w-full h-14 pl-14 pr-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-bold text-slate-800 transition-all"
+                                            className="field"
                                             placeholder="e.g. MANAGER / HOST"
                                         />
                                     </div>
@@ -306,14 +303,14 @@ export function HostsSection() {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Featured Quote / Catchphrase</label>
+                                <label className="label">Featured Quote / Catchphrase</label>
                                 <div className="relative">
                                     <Quote className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-300" />
                                     <input
                                         type="text"
                                         value={formData.quote}
                                         onChange={(e) => setFormData({ ...formData, quote: e.target.value })}
-                                        className="w-full h-14 pl-14 pr-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-medium text-slate-800 transition-all"
+                                        className="field"
                                         placeholder="e.g. Welcoming guests as part of the family..."
                                     />
                                 </div>
@@ -321,28 +318,28 @@ export function HostsSection() {
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Languages Spoken</label>
+                                    <label className="label">Languages Spoken</label>
                                     <div className="relative">
                                         <Globe className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-300" />
                                         <input
                                             type="text"
                                             value={formData.languagesText}
                                             onChange={(e) => setFormData({ ...formData, languagesText: e.target.value })}
-                                            className="w-full h-14 pl-14 pr-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-medium text-slate-800 transition-all"
+                                            className="field"
                                             placeholder="e.g. English, Nepali"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Hospitality Badge / Subtitle</label>
+                                    <label className="label">Hospitality Badge / Subtitle</label>
                                     <div className="relative">
                                         <Award className="absolute left-5 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-300" />
                                         <input
                                             type="text"
                                             value={formData.hospitalityBadge}
                                             onChange={(e) => setFormData({ ...formData, hospitalityBadge: e.target.value })}
-                                            className="w-full h-14 pl-14 pr-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-medium text-slate-800 transition-all"
+                                            className="field"
                                             placeholder="e.g. Gurung Family Hospitality"
                                         />
                                     </div>
@@ -350,34 +347,34 @@ export function HostsSection() {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Card Summary / Brief Intro</label>
+                                <label className="label">Card Summary / Brief Intro</label>
                                 <div className="relative">
                                     <Info className="absolute left-5 top-5 h-5 w-5 text-slate-300" />
                                     <textarea
                                         value={formData.bio}
                                         onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                                        className="w-full pl-14 pr-5 py-4 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-medium text-slate-600 min-h-[90px] transition-all"
+                                        className="field h-auto py-3 min-h-28"
                                         placeholder="Short summary for card view..."
                                     />
                                 </div>
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Full Biography Paragraphs (Separate paragraphs with a new line)</label>
+                                <label className="label">Full Biography Paragraphs (Separate paragraphs with a new line)</label>
                                 <div className="relative">
                                     <Info className="absolute left-5 top-5 h-5 w-5 text-slate-300" />
                                     <textarea
                                         value={formData.bioParagraphsText}
                                         onChange={(e) => setFormData({ ...formData, bioParagraphsText: e.target.value })}
-                                        className="w-full pl-14 pr-5 py-4 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-medium text-slate-600 min-h-[120px] transition-all"
+                                        className="field h-auto py-3 min-h-28"
                                         placeholder="Paragraph 1...&#10;&#10;Paragraph 2...&#10;&#10;Paragraph 3..."
                                     />
                                 </div>
                             </div>
 
                             <div className="space-y-4">
-                                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Profile Photo</label>
-                                <div className="border-2 border-dashed border-slate-200 rounded-[32px] p-6 text-center bg-slate-50/50 hover:bg-slate-100/80 transition-colors cursor-pointer relative group">
+                                <label className="label">Profile Photo</label>
+                                <div className="border-2 border-dashed border-slate-200 rounded-lg p-6 text-center bg-paper-2 hover:bg-slate-100/80 transition-colors cursor-pointer relative group">
                                     <input
                                         type="file"
                                         accept="image/*"
@@ -385,49 +382,49 @@ export function HostsSection() {
                                         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
                                     />
                                     {imagePreview ? (
-                                        <div className="relative w-36 h-36 mx-auto rounded-[28px] overflow-hidden shadow-xl border-4 border-white group-hover:scale-105 transition-all">
+                                        <div className="relative w-36 h-36 mx-auto rounded-lg overflow-hidden border-4 border-white transition-all">
                                             <Image src={imagePreview} alt="Preview" fill className="object-cover" />
-                                            <div className="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1 z-10">
+                                            <div className="absolute inset-0 bg-slate-900/60 transition-opacity flex flex-col items-center justify-center text-white gap-1 z-10">
                                                 <Camera size={22} />
-                                                <span className="text-[10px] font-bold uppercase tracking-wider">Change Photo</span>
+                                                <span className="text-xs font-semibold">Change Photo</span>
                                             </div>
                                         </div>
                                     ) : (
                                         <div className="flex flex-col items-center gap-2">
-                                            <div className="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center text-slate-400 mb-1">
+                                            <div className="w-14 h-11 bg-paper rounded-lg flex items-center justify-center text-slate-400 mb-1">
                                                 <Camera size={24} />
                                             </div>
-                                            <p className="text-sm font-bold text-slate-700">Upload a professional portrait</p>
+                                            <p className="text-sm font-semibold text-slate-700">Upload a professional portrait</p>
                                             <p className="text-xs text-slate-400 font-medium italic">Supports JPG, PNG (Recommended 800x800)</p>
                                         </div>
                                     )}
                                 </div>
                             </div>
 
-                            <div className="sticky bottom-0 bg-white/95 backdrop-blur-md pt-4 pb-4 border-t border-slate-100 -mx-6 sm:-mx-10 px-6 sm:px-10 -mb-6 sm:-mb-10 mt-6 space-y-4 z-20">
+                            <div className="sticky bottom-0 bg-paper/95 pt-4 pb-4 border-t border-hairline -mx-6 sm:-mx-10 px-6 sm:px-6 -mb-6 sm:-mb-10 mt-6 space-y-4 z-20">
                                 <div className="flex items-center gap-3">
                                     <button
                                         type="button"
                                         onClick={() => setFormData(prev => ({ ...prev, isActive: !prev.isActive }))}
                                         className={`w-12 h-6 rounded-full transition-all relative shrink-0 cursor-pointer ${formData.isActive ? 'bg-blue-500' : 'bg-slate-300'}`}
                                     >
-                                        <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-all ${formData.isActive ? 'left-7' : 'left-1'}`} />
+                                        <div className={`absolute top-1 w-4 h-4 bg-paper rounded-full transition-all ${formData.isActive ? 'left-7' : 'left-1'}`} />
                                     </button>
-                                    <span className="text-sm font-bold text-slate-700">Profile is visible in "About Us" section</span>
+                                    <span className="text-sm font-semibold text-slate-700">Profile is visible in "About Us" section</span>
                                 </div>
 
                                 <div className="flex gap-4">
                                     <button
                                         type="submit"
                                         disabled={isLoading}
-                                        className="flex-1 bg-slate-900 hover:bg-black text-white font-bold h-13 sm:h-14 rounded-2xl shadow-xl shadow-slate-100 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                                        className="btn-primary flex-1"
                                     >
                                         {isLoading ? "Saving Changes..." : editingHost ? "Update Profile" : "Create Host Profile"}
                                     </button>
                                     <button
                                         type="button"
                                         onClick={closeForm}
-                                        className="h-13 sm:h-14 px-6 sm:px-8 rounded-2xl font-bold bg-slate-100 text-slate-500 hover:bg-slate-200 transition-all cursor-pointer"
+                                        className="h-13 sm:h-11 px-6 sm:px-8 rounded-lg font-semibold bg-slate-100 text-slate-500 hover:bg-slate-200 transition-all cursor-pointer"
                                     >
                                         Cancel
                                     </button>
@@ -438,69 +435,69 @@ export function HostsSection() {
                 </div>
             )}
 
-            <div className="bg-white rounded-[40px] border border-slate-100 shadow-xl shadow-slate-200/50 overflow-hidden">
+            <div className="bg-paper rounded-lg border border-hairline overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full">
                         <thead>
-                            <tr className="bg-slate-50/30 border-b border-slate-50">
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Host Profile</th>
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Profession</th>
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Quote & Details</th>
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Status</th>
-                                <th className="px-10 py-5 text-right text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Actions</th>
+                            <tr className="bg-paper-2 border-b border-hairline">
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Host Profile</th>
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Profession</th>
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Quote & Details</th>
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Status</th>
+                                <th className="px-5 py-3 text-right text-xs font-medium text-ink-3">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-50">
+                        <tbody className="divide-y divide-hairline">
                             {hosts.map((host) => (
                                 <tr key={host._id} className="hover:bg-slate-50/20 transition-colors group">
-                                    <td className="px-10 py-6">
+                                    <td className="px-5 py-4">
                                         <div className="flex items-center gap-5">
-                                            <div className="w-16 h-16 relative rounded-2xl overflow-hidden shadow-sm flex-shrink-0 bg-slate-50 border border-slate-100">
+                                            <div className="w-16 h-12 relative rounded-lg overflow-hidden flex-shrink-0 bg-slate-50 border border-hairline">
                                                 <Image src={host.imageUri ? (host.imageUri.startsWith("http") ? host.imageUri : `${BACKEND}/images/${host.imageUri}`) : "/placeholder.svg"} alt={host.hostName} fill className="object-cover" />
                                             </div>
                                             <div>
-                                                <p className="text-base font-bold text-slate-900 tracking-tight leading-tight">{host.hostName}</p>
-                                                <p className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mt-1">{host.hospitalityBadge || "Himalayan Ama Host"}</p>
+                                                <p className="text-base font-semibold text-slate-900 leading-tight">{host.hostName}</p>
+                                                <p className="text-xs font-semibold text-blue-600 mt-1">{host.hospitalityBadge || "Himalayan Ama Host"}</p>
                                             </div>
                                         </div>
                                     </td>
-                                    <td className="px-10 py-6">
-                                        <span className="text-sm font-bold text-slate-600">{host.profession || "—"}</span>
+                                    <td className="px-5 py-4">
+                                        <span className="text-sm font-semibold text-slate-600">{host.profession || "—"}</span>
                                     </td>
-                                    <td className="px-10 py-6">
+                                    <td className="px-5 py-4">
                                         <p className="text-xs font-medium text-slate-700 line-clamp-2 max-w-[280px] italic">
                                             {host.quote ? `"${host.quote}"` : (host.bio ? `"${host.bio}"` : "No quote/bio provided.")}
                                         </p>
                                     </td>
-                                    <td className="px-10 py-6">
+                                    <td className="px-5 py-4">
                                         {host.isActive ? (
-                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-blue-50 text-blue-600 border border-blue-100 uppercase tracking-widest">
+                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-600 border border-blue-100">
                                                 <Eye size={10} /> Active
                                             </span>
                                         ) : (
-                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-slate-50 text-slate-400 border border-slate-100 uppercase tracking-widest">
+                                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-50 text-slate-400 border border-hairline">
                                                 <EyeOff size={10} /> Hidden
                                             </span>
                                         )}
                                     </td>
-                                    <td className="px-10 py-6 text-right">
-                                        <div className="flex items-center justify-end gap-3 opacity-0 group-hover:opacity-100 transition-all transform translate-x-4 group-hover:translate-x-0">
+                                    <td className="px-5 py-4 text-right">
+                                        <div className="flex items-center justify-end gap-3 transition-all">
                                             <button
                                                 onClick={() => handleToggleActive(host._id, host.isActive)}
-                                                className={`h-10 w-10 flex items-center justify-center rounded-xl border transition-all shadow-sm bg-white ${host.isActive ? 'hover:bg-red-500 hover:text-white border-slate-100 text-slate-400' : 'hover:bg-blue-500 hover:text-white border-blue-50 text-blue-500'}`}
+                                                className={`h-10 w-10 flex items-center justify-center rounded-xl border transition-all bg-paper ${host.isActive ? 'hover:bg-red-500 hover:text-white border-hairline text-slate-400' : 'hover:bg-blue-500 hover:text-white border-blue-50 text-blue-500'}`}
                                                 title={host.isActive ? "Hide Host profile" : "Show Host profile"}
                                             >
                                                 {host.isActive ? <EyeOff size={18} /> : <Eye size={18} />}
                                             </button>
                                             <button
                                                 onClick={() => handleEdit(host)}
-                                                className="h-10 w-10 flex items-center justify-center rounded-xl border border-slate-100 text-slate-400 hover:bg-slate-900 hover:text-white transition-all shadow-sm bg-white"
+                                                className="h-10 w-10 flex items-center justify-center rounded-xl border border-hairline text-slate-400 hover:bg-slate-900 hover:text-white transition-all bg-paper"
                                             >
                                                 <Edit2 size={18} />
                                             </button>
                                             <button
                                                 onClick={() => handleDelete(host._id)}
-                                                className="h-10 w-10 flex items-center justify-center rounded-xl border border-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-sm bg-white"
+                                                className="h-10 w-10 flex items-center justify-center rounded-xl border border-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all bg-paper"
                                             >
                                                 <Trash2 size={18} />
                                             </button>
@@ -513,7 +510,7 @@ export function HostsSection() {
                     {hosts.length === 0 && (
                         <div className="py-24 text-center">
                             <Users size={64} className="text-slate-100 mx-auto mb-4" />
-                            <p className="text-slate-400 font-bold uppercase tracking-widest text-sm">No hosts registered yet</p>
+                            <p className="text-slate-400 font-semibold text-sm">No hosts registered yet</p>
                         </div>
                     )}
                 </div>

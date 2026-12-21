@@ -50,7 +50,7 @@ export default function WriteForUsClient() {
     ]
 
     return (
-        <div className="min-h-screen bg-white">
+        <div className="min-h-screen bg-paper">
             <Header />
 
             {/* Hero */}
@@ -58,29 +58,28 @@ export default function WriteForUsClient() {
                 badge="Guest Contributions"
                 title="Write for Us"
                 description="Share your travel stories, Pokhara tips, and self-catering guides with our growing Himalayan Aama community."
-                image="https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=2073&auto=format&fit=crop"
             />
 
             {/* H1 Main Title & Welcome */}
-            <section className="py-16 bg-white border-b border-slate-100">
-                <div className="container mx-auto px-6 max-w-4xl text-center space-y-6">
+            <section className="py-16 bg-paper">
+                <div className="container-page max-w-3xl space-y-5">
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight leading-tight">
-                        Share Your Stories With <span className="text-blue-600">Our Community</span>
+            Share Your Stories With Our Community
                     </h2>
-                    <p className="text-xl text-gray-600 leading-relaxed font-medium text-left pt-4">
+                    <p className="text-xl text-ink-2 leading-relaxed">
                         Are you passionate about travel, tourism, or the beauty of Pokhara and Lakeside? Do you love sharing tips on self-catering stays, local attractions, or adventure activities? Himalayan Aama welcomes you to contribute!
                     </p>
                 </div>
             </section>
 
             {/* Topics Section */}
-            <section className="py-20 bg-slate-50">
-                <div className="container mx-auto px-6 max-w-5xl space-y-16">
+            <section className="pb-20 bg-paper">
+                <div className="container-page max-w-3xl">
 
                     {/* What We Accept */}
                     <div className="space-y-8">
                         <div className="text-center space-y-3">
-                            <span className="text-xs font-bold uppercase tracking-widest text-blue-600">Categories</span>
+                            <span className="text-xs font-bold text-blue-600">Categories</span>
                             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">Topics We Accept</h2>
                             <p className="text-gray-500 font-medium text-lg max-w-2xl mx-auto">
                                 We accept guest articles, travel guides, reviews, and stories related to the following themes:
@@ -89,67 +88,58 @@ export default function WriteForUsClient() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {topics.map((topic, idx) => (
-                                <Card key={idx} className="p-8 rounded-[30px] bg-white border border-gray-100 shadow-md hover:shadow-xl transition-all space-y-4">
-                                    <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                <section key={idx} className="border-t border-hairline py-6 space-y-2">
+                                    <div className="h-12 w-12 rounded-md bg-blue-50 text-blue-600 flex items-center justify-center">
                                         <topic.icon className="h-6 w-6" />
                                     </div>
                                     <h3 className="text-xl font-bold text-gray-900">{topic.title}</h3>
                                     <p className="text-sm text-gray-600 font-medium leading-relaxed">{topic.desc}</p>
-                                </Card>
+                                </section>
                             ))}
                         </div>
                     </div>
 
                     {/* Submission Guidelines (H2) */}
-                    <Card className="p-10 md:p-12 rounded-[36px] bg-white border border-gray-100 shadow-xl space-y-6">
-                        <div className="flex items-center gap-4 border-b border-slate-100 pb-6">
-                            <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                                <PenTool className="h-6 w-6" />
-                            </div>
-                            <h2 className="text-3xl font-bold text-gray-900 tracking-tight">Submission Guidelines</h2>
+                    <section className="border-t border-hairline py-10 space-y-6">
+                        <div>
+                            <h2 className="font-serif text-2xl font-medium sm:text-3xl">Submission Guidelines</h2>
                         </div>
                         <ul className="space-y-4 text-base text-gray-700 font-medium">
                             {guidelines.map((guide, idx) => (
-                                <li key={idx} className="flex items-start gap-3 bg-slate-50 p-4.5 rounded-2xl border border-slate-100">
+                                <li key={idx} className="flex items-start gap-3 bg-slate-50 p-4.5 rounded-md border border-slate-100">
                                     <CheckCircle2 className="h-5 w-5 text-blue-600 shrink-0 mt-0.5" />
                                     <span className="text-base text-gray-800 font-medium leading-snug">{guide}</span>
                                 </li>
                             ))}
                         </ul>
-                    </Card>
+                    </section>
 
                     {/* How to Submit (H2) */}
-                    <Card className="p-10 md:p-12 rounded-[36px] bg-white border border-gray-100 shadow-xl space-y-6">
-                        <div className="flex items-center gap-4 border-b border-slate-100 pb-6">
-                            <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                                <Send className="h-6 w-6" />
-                            </div>
-                            <h2 className="text-3xl font-bold text-gray-900 tracking-tight">How to Submit</h2>
+                    <section className="border-t border-hairline py-10 space-y-6">
+                        <div>
+                            <h2 className="font-serif text-2xl font-medium sm:text-3xl">How to Submit</h2>
                         </div>
                         <div className="space-y-4 text-lg text-gray-600 font-medium leading-relaxed">
                             <p>
                                 Send your article in Word or Google Docs format to{" "}
-                                <a href="mailto:info@himalayanAama.com" className="text-blue-600 font-bold underline">
-                                    info@himalayanAama.com
+                                <a href="mailto:info@himalayanama.com" className="text-blue-600 font-bold underline">
+                                    info@himalayanama.com
                                 </a>. Include any images in JPEG/PNG format and ensure you have permission to use them.
                             </p>
                             <p>
                                 Our team will review submissions and may edit for clarity, style, and SEO optimization. Once approved, your article will be published on the Himalayan Aama blog with proper credit to you.
                             </p>
                         </div>
-                    </Card>
+                    </section>
 
                     {/* Why Write for Himalayan Aama (H2) */}
-                    <Card className="p-10 md:p-12 rounded-[36px] bg-white border border-gray-100 shadow-xl space-y-6">
-                        <div className="flex items-center gap-4 border-b border-slate-100 pb-6">
-                            <div className="h-12 w-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                                <PenTool className="h-6 w-6" />
-                            </div>
-                            <h2 className="text-3xl font-bold text-gray-900 tracking-tight">Why Write for Himalayan Aama</h2>
+                    <section className="border-t border-hairline py-10 space-y-6">
+                        <div>
+                            <h2 className="font-serif text-2xl font-medium sm:text-3xl">Why Write for Himalayan Aama</h2>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {whyWritePoints.map((point, idx) => (
-                                <div key={idx} className="bg-blue-50/60 p-6 rounded-2xl border border-blue-100 space-y-3">
+                                <div key={idx} className="bg-paper-2 p-6 rounded-md border border-hairline space-y-3">
                                     <div className="h-10 w-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold">
                                         {idx + 1}
                                     </div>
@@ -157,24 +147,24 @@ export default function WriteForUsClient() {
                                 </div>
                             ))}
                         </div>
-                    </Card>
+                    </section>
 
                     {/* Call to Action Card */}
-                    <Card className="p-10 md:p-12 rounded-[36px] bg-gradient-to-br from-blue-600 to-blue-800 text-white shadow-2xl text-center space-y-6">
+                    <section className="mt-6 rounded-md bg-paper-2 p-6 sm:p-8 space-y-5">
                         <h2 className="text-3xl md:text-4xl font-bold tracking-tight">Ready to Submit Your Article?</h2>
-                        <p className="text-lg text-blue-100 leading-relaxed font-medium max-w-3xl mx-auto">
+                        <p className="text-lg text-ink-2 leading-relaxed">
                             We look forward to your contributions and helping travelers discover the beauty and comfort of Himalayan Aama and Pokhara!
                         </p>
                         <div className="pt-2">
                             <a
-                                href="mailto:info@himalayanAama.com?subject=Guest%20Article%20Submission%20-%20Himalayan%20Aama"
-                                className="inline-flex items-center justify-center gap-3 h-16 px-10 rounded-2xl bg-white text-blue-600 font-bold text-lg shadow-xl hover:bg-blue-50 transition-all hover:scale-105"
+                                href="mailto:info@himalayanama.com?subject=Guest%20Article%20Submission%20-%20Himalayan%20Aama"
+                                className="btn-primary h-12 px-6 text-[15px]"
                             >
-                                <Mail className="h-6 w-6" />
+                                <Mail className="h-4 w-4" />
                                 Submit Article via Email
                             </a>
                         </div>
-                    </Card>
+                    </section>
 
                 </div>
             </section>

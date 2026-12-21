@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "components/admin/apartments-section.tsx"
+        ],
+        "createdAt": "2026-12-21T07:44:00.579Z",
+        "reason": "Claude triage: slate icon sits on bg-white; hover state sets text-white together with hover:bg-red/emerald, so gray never renders on color"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "components/admin/services-section.tsx"
+        ],
+        "createdAt": "2026-12-21T07:44:00.594Z",
+        "reason": "Claude triage: slate icon sits on bg-white; hover state sets text-white together with hover:bg-red/emerald, so gray never renders on color"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "components/admin/blog-sections.tsx"
+        ],
+        "createdAt": "2026-12-21T07:44:00.608Z",
+        "reason": "Claude triage: slate icon sits on bg-white; hover state sets text-white together with hover:bg-red/emerald, so gray never renders on color"
+      }
+    ]
+  }
+}

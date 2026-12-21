@@ -10,7 +10,8 @@ export function JsonLd({ data }: JsonLdProps) {
     return (
         <script
             type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+            // Escape "<" so content such as a blog title containing "</script>" can't break out of the tag.
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
         />
     );
 }

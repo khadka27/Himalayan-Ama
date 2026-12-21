@@ -5,7 +5,7 @@ import { getBreadcrumbSchema, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
     title: "Services & Amenities in Lakeside Pokhara | Himalayan Aama",
-    description: "Discover self-catering 1BHK apartment services and amenities at Himalayan Aama, Lakeside Pokhara—including free yoga hall access, complimentary first-day meal, BBQ space, and maintenance support.",
+    description: "Discover self-catering 1BHK apartment services and amenities at Himalayan Aama, Lakeside Pokhara, including free yoga hall access, complimentary first-day meal, BBQ space, and maintenance support.",
     alternates: {
         canonical: "https://himalayanama.com/services",
     },

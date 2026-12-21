@@ -9,14 +9,14 @@ const uploadImage = upload.single("image");
 function handleMulter(req, res, next) {
     uploadImage(req, res, function (err) {
         if (err) {
-            return res.status(400).json({ success: false, message: err.message });
+            return res.status(400).json({ success: false, message: upload.publicError(err) });
         }
         next();
     });
 }
 
 router.post("/create", authMiddleware, handleMulter, servicesController.createService);
-router.get("/all", servicesController.getAllServices);
+router.get("/all", authMiddleware, servicesController.getAllServices);
 router.get("/active", servicesController.getActiveServices);
 router.get("/:id", servicesController.getServiceById);
 router.put("/update/:id", authMiddleware, handleMulter, servicesController.updateService);

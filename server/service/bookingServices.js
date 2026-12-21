@@ -40,7 +40,10 @@ exports.addBooking = async (bookingData) => {
             };
         }
 
-        await Booking.create({ ...bookingData, status: "pending" });
+        const flatDoc = await Flat.findById(bookingData.flat);
+        if (!flatDoc || !flatDoc.isActive) return { success: false, message: "That apartment isn't available." };
+
+        await Booking.create({ ...bookingData, isVerified: false, status: "pending" });
 
         // Fetch flat name for the emails
         const flat = await Flat.findById(bookingData.flat);

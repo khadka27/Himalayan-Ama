@@ -1,11 +1,12 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Calendar, Plus, X, Trash2, Tag, Percent, Sparkles, Clock, AlertCircle } from "lucide-react"
+import { Calendar, Plus, X, Trash2, Tag, Percent, Clock, AlertCircle } from "lucide-react"
 import axiosInstance from "@/services/axios-instance"
 import { toast } from "sonner"
 import Cookies from "js-cookie"
 import Loading from "@/components/loading"
+import { AdminPage } from "@/components/admin/ui"
 import Swal from "sweetalert2"
 
 interface Flat {
@@ -204,44 +205,42 @@ export default function OffersPage() {
     }
 
     return (
-        <div className="space-y-8">
+        <AdminPage>
+        <div className="space-y-6">
             {isFetching && <Loading color="rgba(0, 0, 0, 0.3)" />}
 
-            <div className="flex justify-between items-center bg-white p-8 rounded-[40px] shadow-sm border border-slate-50">
+            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:mb-8">
                 <div>
-                    <h2 className="text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
-                        <Tag className="text-blue-500" />
-                        Campaign Manager
-                    </h2>
-                    <p className="text-slate-400 font-medium text-sm mt-1">Create and manage discounts for your premium services.</p>
+                    <h1 className="font-serif text-3xl font-medium tracking-[-0.02em] text-ink">Offers</h1>
+                    <p className="mt-1 text-[15px] text-ink-2">Percentage discounts per apartment. Live offers show on the website automatically.</p>
                 </div>
                 <button
                     onClick={() => setShowForm(true)}
-                    className="bg-blue-600 hover:bg-blue-700 text-white font-bold h-12 px-6 rounded-2xl shadow-xl shadow-blue-100 transition-all flex items-center gap-2"
+                    className="btn-primary"
                 >
-                    <Plus size={20} /> Launch Campaign
+                    <Plus className="h-4 w-4" /> New offer
                 </button>
             </div>
 
             {showForm && (
-                <div className="fixed inset-0 w-screen h-screen min-h-screen bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-[100] p-4 sm:p-6 overflow-y-auto">
-                    <div className="bg-white rounded-[32px] sm:rounded-[40px] w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-in zoom-in duration-300 my-auto">
-                        <div className="px-6 sm:px-10 py-5 sm:py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50 shrink-0">
-                            <h3 className="text-lg sm:text-xl font-bold text-slate-900 leading-none">
+                <div className="fixed inset-0 w-screen h-screen min-h-screen bg-slate-900/60 flex items-center justify-center z-[100] p-4 sm:p-6 overflow-y-auto">
+                    <div className="bg-paper rounded-lg sm:rounded-lg w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl my-auto">
+                        <div className="px-6 sm:px-6 py-5 sm:py-6 border-b border-hairline flex justify-between items-center bg-paper-2 shrink-0">
+                            <h3 className="text-lg sm:text-xl font-semibold text-slate-900 leading-none">
                                 {editingOffer ? "Adjust Campaign" : "New Promotion"}
                             </h3>
-                            <button onClick={resetForm} className="h-10 w-10 bg-white shadow-sm border border-slate-100 flex items-center justify-center rounded-xl hover:bg-slate-50 transition-colors">
+                            <button onClick={resetForm} className="h-10 w-10 bg-paper border border-hairline flex items-center justify-center rounded-xl hover:bg-slate-50 transition-colors">
                                 <X size={20} className="text-slate-400" />
                             </button>
                         </div>
 
-                        <form onSubmit={handleSubmit} className="p-6 sm:p-10 space-y-6 overflow-y-auto custom-scrollbar flex-1">
+                        <form onSubmit={handleSubmit} className="p-6 sm:p-6 space-y-6 overflow-y-auto custom-scrollbar flex-1">
                             <div className="space-y-2">
-                                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Target Apartment</label>
+                                <label className="label">Target Apartment</label>
                                 <select
                                     value={formData.flat}
                                     onChange={(e) => setFormData({ ...formData, flat: e.target.value })}
-                                    className="w-full h-14 px-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-bold text-slate-800 transition-all cursor-pointer appearance-none"
+                                    className="field cursor-pointer"
                                 >
                                     <option value="">Select an apartment...</option>
                                     {flats.map(f => (
@@ -251,7 +250,7 @@ export default function OffersPage() {
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Discount Amount (%)</label>
+                                <label className="label">Discount Amount (%)</label>
                                 <div className="relative">
                                     <input
                                         type="number"
@@ -259,7 +258,7 @@ export default function OffersPage() {
                                         max="100"
                                         value={formData.discountPercentage}
                                         onChange={(e) => setFormData({ ...formData, discountPercentage: e.target.value })}
-                                        className="w-full h-14 px-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-bold text-slate-800 transition-all pr-12"
+                                        className="field pr-12"
                                         placeholder="e.g. 25"
                                         required
                                     />
@@ -269,49 +268,49 @@ export default function OffersPage() {
 
                             <div className="grid grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Start Date</label>
+                                    <label className="label">Start Date</label>
                                     <input
                                         type="date"
                                         value={formData.startDate}
                                         onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                                        className="w-full h-14 px-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-bold text-slate-800 transition-all"
+                                        className="field"
                                         required
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">End Date</label>
+                                    <label className="label">End Date</label>
                                     <input
                                         type="date"
                                         value={formData.endDate}
                                         onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-                                        className="w-full h-14 px-5 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 font-bold text-slate-800 transition-all"
+                                        className="field"
                                         required
                                     />
                                 </div>
                             </div>
 
                             <div className="space-y-2">
-                                <label className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 ml-1">Campaign Note</label>
+                                <label className="label">Campaign Note</label>
                                 <textarea
                                     value={formData.description}
                                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                                    className="w-full px-5 py-4 bg-slate-50 border-none rounded-2xl focus:ring-4 focus:ring-blue-50 min-h-[100px] font-medium text-slate-600 transition-all"
+                                    className="field h-auto py-3 min-h-28"
                                     placeholder="Flash sale, summer special, etc."
                                 />
                             </div>
 
-                            <div className="sticky bottom-0 bg-white/95 backdrop-blur-md pt-4 pb-4 border-t border-slate-100 -mx-6 sm:-mx-10 px-6 sm:px-10 -mb-6 sm:-mb-10 mt-6 flex gap-4 z-20">
+                            <div className="sticky bottom-0 bg-paper/95 pt-4 pb-4 border-t border-hairline -mx-6 sm:-mx-10 px-6 sm:px-6 -mb-6 sm:-mb-10 mt-6 flex gap-4 z-20">
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold h-13 sm:h-14 rounded-2xl shadow-xl shadow-blue-100 transition-all active:scale-95 cursor-pointer"
+                                    className="btn-primary flex-1"
                                 >
                                     {isSubmitting ? "Syncing..." : editingOffer ? "Update Promotion" : "Launch Now"}
                                 </button>
                                 <button
                                     type="button"
                                     onClick={resetForm}
-                                    className="h-13 sm:h-14 px-6 sm:px-8 rounded-2xl font-bold bg-slate-100 text-slate-500 hover:bg-slate-200 transition-all cursor-pointer"
+                                    className="h-13 sm:h-11 px-6 sm:px-8 rounded-lg font-semibold bg-slate-100 text-slate-500 hover:bg-slate-200 transition-all cursor-pointer"
                                 >
                                     Cancel
                                 </button>
@@ -321,19 +320,19 @@ export default function OffersPage() {
                 </div>
             )}
 
-            <div className="bg-white rounded-[40px] border border-slate-100 shadow-xl shadow-slate-200/50 overflow-hidden">
+            <div className="bg-paper rounded-lg border border-hairline overflow-hidden">
                 <div className="overflow-x-auto">
                     <table className="w-full">
                         <thead>
-                            <tr className="bg-slate-50/30 border-b border-slate-50">
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Promotion</th>
-                                <th className="px-14 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Discount</th>
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Timeline</th>
-                                <th className="px-10 py-5 text-left text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Status</th>
-                                <th className="px-10 py-5 text-right text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">Actions</th>
+                            <tr className="bg-paper-2 border-b border-hairline">
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Promotion</th>
+                                <th className="px-14 py-3 text-left text-xs font-medium text-ink-3">Discount</th>
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Timeline</th>
+                                <th className="px-5 py-3 text-left text-xs font-medium text-ink-3">Status</th>
+                                <th className="px-5 py-3 text-right text-xs font-medium text-ink-3">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-50">
+                        <tbody className="divide-y divide-hairline">
                             {offers.map((offer) => {
                                 const flatId = (offer.flat && typeof offer.flat === 'object') ? offer.flat._id : offer.flat
                                 const flat = flats.find(f => f._id === flatId)
@@ -344,58 +343,58 @@ export default function OffersPage() {
 
                                 return (
                                     <tr key={offer._id} className="hover:bg-slate-50/20 transition-colors group">
-                                        <td className="px-10 py-6">
+                                        <td className="px-5 py-4">
                                             <div className="flex items-center gap-5">
-                                                <div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-500 border border-blue-100 shadow-sm">
+                                                <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center text-blue-500 border border-blue-100">
                                                     <Tag size={18} />
                                                 </div>
                                                 <div>
-                                                    <p className="text-base font-bold text-slate-900 tracking-tight leading-tight">{title}</p>
-                                                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">{offer.description || 'General Offer'}</p>
+                                                    <p className="text-base font-semibold text-slate-900 leading-tight">{title}</p>
+                                                    <p className="text-xs font-semibold text-slate-400 mt-1">{offer.description || 'General Offer'}</p>
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="px-10 py-6">
+                                        <td className="px-5 py-4">
                                             <div className="flex items-center gap-2">
                                                 <div className="h-10 w-24 bg-red-50 rounded-xl flex items-center justify-center border border-red-100">
-                                                    <span className="text-sm font-bold text-red-600 flex items-center gap-1">
-                                                        <Sparkles size={14} /> -{offer.discountPercentage}%
+                                                    <span className="text-sm font-semibold text-red-600 flex items-center gap-1">
+                                                        −{offer.discountPercentage}%
                                                     </span>
                                                 </div>
                                             </div>
                                         </td>
-                                        <td className="px-10 py-6">
+                                        <td className="px-5 py-4">
                                             <div className="flex flex-col gap-1">
-                                                <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
+                                                <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
                                                     <Clock size={12} className="text-slate-300" />
-                                                    {formatDate(offer.startDate)} — {formatDate(offer.endDate)}
+                                                    {formatDate(offer.startDate)} – {formatDate(offer.endDate)}
                                                 </div>
                                                 {isExpired && (
-                                                    <span className="text-[10px] font-bold text-red-400 uppercase tracking-tighter flex items-center gap-1">
+                                                    <span className="text-xs font-semibold text-red-400 flex items-center gap-1">
                                                         <AlertCircle size={10} /> Expired
                                                     </span>
                                                 )}
                                             </div>
                                         </td>
-                                        <td className="px-10 py-6">
+                                        <td className="px-5 py-4">
                                             {offer.isActive && !isExpired ? (
-                                                <span className="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-600 border border-emerald-100 uppercase tracking-widest">Live</span>
+                                                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600 border border-emerald-100">Live</span>
                                             ) : (
-                                                <span className="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold bg-slate-50 text-slate-400 border border-slate-100 uppercase tracking-widest">Inactive</span>
+                                                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-50 text-slate-400 border border-hairline">Inactive</span>
                                             )}
                                         </td>
-                                        <td className="px-10 py-6 text-right">
-                                            <div className="flex items-center justify-end gap-3 opacity-0 group-hover:opacity-100 transition-all transform translate-x-4 group-hover:translate-x-0">
+                                        <td className="px-5 py-4 text-right">
+                                            <div className="flex items-center justify-end gap-3 transition-all">
                                                 <button
                                                     onClick={() => handleEdit(offer)}
-                                                    className="h-10 w-10 flex items-center justify-center rounded-xl border border-slate-100 text-slate-400 hover:bg-slate-900 hover:text-white transition-all shadow-sm bg-white"
+                                                    className="h-10 w-10 flex items-center justify-center rounded-xl border border-hairline text-slate-400 hover:bg-slate-900 hover:text-white transition-all bg-paper"
                                                     title="Edit Campaign"
                                                 >
                                                     <Calendar size={18} />
                                                 </button>
                                                 <button
                                                     onClick={() => handleDelete(offer._id)}
-                                                    className="h-10 w-10 flex items-center justify-center rounded-xl border border-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-sm bg-white"
+                                                    className="h-10 w-10 flex items-center justify-center rounded-xl border border-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all bg-paper"
                                                     title="Remove Campaign"
                                                 >
                                                     <Trash2 size={18} />
@@ -410,11 +409,12 @@ export default function OffersPage() {
                     {offers.length === 0 && (
                         <div className="py-20 text-center">
                             <Tag size={48} className="text-slate-100 mx-auto mb-4" />
-                            <p className="text-slate-400 font-bold uppercase tracking-widest text-sm">No active campaigns</p>
+                            <p className="text-slate-400 font-semibold text-sm">No active campaigns</p>
                         </div>
                     )}
                 </div>
             </div>
         </div>
+        </AdminPage>
     )
 }

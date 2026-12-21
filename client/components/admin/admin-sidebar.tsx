@@ -1,22 +1,60 @@
 "use client"
 
-import type React from "react"
-
 import Link from "next/link"
-import { usePathname, useSearchParams } from "next/navigation"
-import { LayoutDashboard, BookOpen, Users, Calendar, FileText, MessageSquare, LogOut, Settings, Star, UserCheck, Megaphone, Home, Sparkles, Menu, X } from "lucide-react"
-import axiosInstance from "@/services/axios-instance"
-import { useRouter } from "next/navigation";
-import { toast } from "sonner"
+import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import Cookies from "js-cookie"
+import { toast } from "sonner"
+import {
+  BookOpen,
+  CalendarCheck,
+  ExternalLink,
+  Home,
+  LayoutDashboard,
+  LogOut,
+  Megaphone,
+  MessageSquare,
+  Percent,
+  ConciergeBell,
+  Star,
+  UserCheck,
+  Users,
+  X,
+} from "lucide-react"
 
-interface NavItem {
-  name: string
-  href: string
-  icon: React.ReactNode
-}
+import { cn } from "@/lib/utils"
+import { readAdminSession } from "@/components/admin/ui"
 
+type Item = { name: string; href: string; icon: React.ComponentType<{ className?: string }> }
+
+const groups: { label?: string; items: Item[]; superOnly?: boolean }[] = [
+  { items: [{ name: "Overview", href: "/admin/dashboard", icon: LayoutDashboard }] },
+  {
+    label: "Stays",
+    items: [
+      { name: "Bookings", href: "/admin/dashboard/bookings", icon: CalendarCheck },
+      { name: "Apartments", href: "/admin/dashboard/apartments", icon: Home },
+      { name: "Offers", href: "/admin/dashboard/offers", icon: Percent },
+      { name: "Amenities", href: "/admin/dashboard/services", icon: ConciergeBell },
+    ],
+  },
+  {
+    label: "Guests",
+    items: [
+      { name: "Inquiries", href: "/admin/dashboard/inquiries", icon: MessageSquare },
+      { name: "Reviews", href: "/admin/dashboard/reviews", icon: Star },
+    ],
+  },
+  {
+    label: "Website",
+    items: [
+      { name: "Journal", href: "/admin/dashboard/blogs", icon: BookOpen },
+      { name: "Hosts", href: "/admin/dashboard/hosts", icon: UserCheck },
+      { name: "Top banner", href: "/admin/dashboard/offer-banner", icon: Megaphone },
+    ],
+  },
+  { label: "Team", superOnly: true, items: [{ name: "Admin users", href: "/admin/dashboard/users", icon: Users }] },
+]
 
 interface AdminSidebarProps {
   isOpen?: boolean
@@ -25,128 +63,100 @@ interface AdminSidebarProps {
 
 export function AdminSidebar({ isOpen, closeSidebar }: AdminSidebarProps) {
   const pathname = usePathname()
-  const [isSuperAdmin, setIsSuperAdmin] = useState<Boolean>(false);
-  const router = useRouter();
-  const [isLoading, setIsLoading] = useState<Boolean>(false);
-  const TOKEN = Cookies.get("auth_token")
-
-  const navItems: NavItem[] = [
-    { name: "Dashboard", href: "/admin/dashboard", icon: <LayoutDashboard size={20} /> },
-    ...(isSuperAdmin
-      ? [
-        {
-          name: "Users",
-          href: "/admin/dashboard/users",
-          icon: <Users size={20} />,
-        },
-      ]
-      : []),
-      { name: "Apartments", href: "/admin/dashboard/apartments", icon: <Home size={20} /> },
-      { name: "Bookings", href: "/admin/dashboard/bookings", icon: <FileText size={20} /> },
-      { name: "Hosts", href: "/admin/dashboard/hosts", icon: <UserCheck size={20} /> },
-    { name: "Blogs", href: "/admin/dashboard/blogs", icon: <BookOpen size={20} /> },
-    { name: "Amenities", href: "/admin/dashboard/services", icon: <Sparkles size={20} /> },
-    { name: "Inquiries", href: "/admin/dashboard/inquiries", icon: <MessageSquare size={20} /> },
-    { name: "Reviews", href: "/admin/dashboard/reviews", icon: <Star size={20} /> },
-    { name: "Service Offers", href: "/admin/dashboard/offers", icon: <Calendar size={20} /> },
-    { name: "Offer Banner", href: "/admin/dashboard/offer-banner", icon: <Megaphone size={20} /> },
-  ]
-
-
-  const handleLogout = async () => {
-    //   const { data } = await axiosInstance.get("/api/logout", { headers: {
-    //   'Authorization': `Bearer ${TOKEN}`
-    // }})
-    //   if (data.status) {
-    //     toast.success(data.message || "Logged out");
-    //     router.push("/");
-    //   } else {
-    //     toast.info(data.message || "Error while logging out");
-    //     router.push("/");
-    //   }
-
-    Cookies.remove("auth_token")
-    toast.success("Logged out");
-    router.push("/");
-  }
-
+  const router = useRouter()
+  const [isSuper, setIsSuper] = useState(false)
 
   useEffect(() => {
-    setIsLoading(true);
-    try {
-      const getUserDetails = async () => {
-        const { data } = await axiosInstance.get("/api/user", {
-          headers: {
-            'Authorization': `Bearer ${TOKEN}`
-          }
-        })
-
-        if (data.status) {
-          if (data.role === "super_admin") {
-            setIsSuperAdmin(true);
-          } else {
-            setIsSuperAdmin(false);
-          }
-        } else {
-          router.push("/admin/login");
-        }
-      }
-
-      getUserDetails()
-    } catch (err) {
-      const Err = err as Error;
-      toast.info(Err.message);
-    } finally {
-      setIsLoading(false);
+    const session = readAdminSession()
+    if (!session) {
+      Cookies.remove("auth_token")
+      router.replace("/admin/login")
+      return
     }
+    setIsSuper(session.role === "super")
+  }, [router])
 
-  }, [])
+  const handleLogout = () => {
+    Cookies.remove("auth_token")
+    toast.success("Signed out")
+    router.push("/admin/login")
+  }
+
+  const isActive = (href: string) =>
+    href === "/admin/dashboard" ? pathname === href : pathname.startsWith(href)
+
   return (
-    <aside className={`w-64 shrink-0 bg-gradient-to-b from-blue-900 to-slate-900 text-white h-screen flex flex-col z-50 transition-transform duration-300 fixed md:sticky top-0 ${isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}`}>
-      {/* Logo */}
-      <div className="p-6 border-b border-blue-800 shrink-0 flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-            <span className="text-lg font-serif font-bold text-blue-900">A</span>
-          </div>
-          <div>
-            <h1 className="text-lg font-serif font-bold">Himalayan Ama</h1>
-            <p className="text-xs text-blue-200">Admin</p>
-          </div>
-        </div>
-        <button onClick={closeSidebar} className="md:hidden text-white/70 hover:text-white p-1">
-          <X size={20} />
+    <aside
+      className={cn(
+        "fixed inset-y-0 left-0 z-50 flex w-64 shrink-0 flex-col border-r border-hairline bg-paper-2 transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0",
+        isOpen ? "translate-x-0" : "-translate-x-full",
+      )}
+      aria-label="Admin navigation"
+    >
+      <div className="flex h-16 shrink-0 items-center justify-between px-5">
+        <Link href="/admin/dashboard" className="flex items-baseline gap-2" onClick={closeSidebar}>
+          <span className="font-serif text-xl font-medium tracking-[-0.02em] text-ink">Himalayan Ama</span>
+          <span className="text-xs text-ink-3">Admin</span>
+        </Link>
+        <button
+          type="button"
+          onClick={closeSidebar}
+          className="flex h-9 w-9 items-center justify-center rounded-md text-ink-2 hover:bg-paper lg:hidden"
+          aria-label="Close menu"
+        >
+          <X className="h-4 w-4" />
         </button>
       </div>
 
-      {/* Navigation */}
-      <nav className="p-4 space-y-2 flex-1 overflow-y-auto">
-        {navItems.map((item) => {
-          const isActive = pathname === item.href
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={closeSidebar}
-              className={`flex items-center space-x-3 px-4 py-3 rounded-lg transition-all duration-200 ${isActive ? "bg-white text-blue-900 font-medium shadow-md" : "text-white hover:bg-blue-800/50"
-                }`}
-            >
-              {item.icon}
-              <span>{item.name}</span>
-            </Link>
-          )
-        })}
+      <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4">
+        {groups
+          .filter((g) => !g.superOnly || isSuper)
+          .map((group, gi) => (
+            <div key={gi}>
+              {group.label && <p className="mb-1.5 px-3 text-xs font-medium text-ink-3">{group.label}</p>}
+              <ul className="space-y-0.5">
+                {group.items.map(({ name, href, icon: Icon }) => {
+                  const active = isActive(href)
+                  return (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        onClick={closeSidebar}
+                        aria-current={active ? "page" : undefined}
+                        className={cn(
+                          "flex h-9 items-center gap-3 rounded-md px-3 text-sm transition-colors",
+                          active
+                            ? "bg-paper font-medium text-ink shadow-sm ring-1 ring-hairline"
+                            : "text-ink-2 hover:bg-paper/70 hover:text-ink",
+                        )}
+                      >
+                        <Icon className={cn("h-4 w-4", active ? "text-accent-600" : "text-ink-3")} />
+                        {name}
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          ))}
       </nav>
 
-      {/* Logout */}
-      <div className="p-4 border-t border-blue-800 shrink-0">
-        <div
-          onClick={handleLogout}
-          className="flex items-center space-x-3 px-4 py-3 rounded-lg text-white hover:bg-blue-800/50 transition-all duration-200 w-full cursor-pointer"
+      <div className="shrink-0 space-y-0.5 border-t border-hairline p-3">
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-9 items-center gap-3 rounded-md px-3 text-sm text-ink-2 hover:bg-paper/70 hover:text-ink"
         >
-          <LogOut size={20} />
-          <span>Logout</span>
-        </div>
+          <ExternalLink className="h-4 w-4 text-ink-3" /> View website
+        </a>
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex h-9 w-full items-center gap-3 rounded-md px-3 text-sm text-ink-2 hover:bg-paper/70 hover:text-ink"
+        >
+          <LogOut className="h-4 w-4 text-ink-3" /> Sign out
+        </button>
       </div>
     </aside>
   )

@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import { Suspense } from 'react'
 import ApartmentsListingPage from './apartments-listing-client'
 import JsonLd from '@/components/seo/json-ld'
 import { getBreadcrumbSchema, SITE_URL } from '@/lib/seo'
@@ -37,7 +38,9 @@ export default function Page() {
         <>
             <JsonLd data={apartmentsCatalogSchema} />
             <JsonLd data={breadcrumbSchema} />
-            <ApartmentsListingPage />
+            <Suspense>
+                <ApartmentsListingPage />
+            </Suspense>
         </>
     )
 }

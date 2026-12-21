@@ -5,6 +5,7 @@ const Service = require("../model/Services");
 const Booking = require("../model/Bookings");
 const Flat = require("../model/Flats");
 const Host = require("../model/Hosts");
+const Inquiry = require("../model/Inquiries");
 
 const getStats = async (req, res) => {
     try {
@@ -19,11 +20,14 @@ const getStats = async (req, res) => {
         const totalUsers = await User.countDocuments();
         const totalHosts = await Host.countDocuments();
 
-        // Inquiries - Placeholder until Inquiry model exists
-        const totalInquiries = 0;
+        const totalInquiries = await Inquiry.countDocuments();
 
-        // Monthly Revenue Calculation
-        const bookings = await Booking.find().populate('flat');
+        // Monthly revenue for the current year, from confirmed bookings only
+        const year = new Date().getFullYear();
+        const bookings = await Booking.find({
+            isVerified: true,
+            startDate: { $gte: new Date(year, 0, 1), $lt: new Date(year + 1, 0, 1) },
+        }).populate('flat');
         const monthlyRevenueMap = new Map();
 
         bookings.forEach(booking => {
@@ -61,7 +65,8 @@ const getStats = async (req, res) => {
         });
     } catch (error) {
         console.error("Stats Error:", error);
-        res.status(500).json({ status: false, message: "Error fetching stats", error: error.message });
+        console.error("Stats Error:", error);
+        res.status(500).json({ status: false, message: "Error fetching stats" });
     }
 };
 
