@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "serviced apartments Nepal"
   ],
   category: "Accommodation",
-  authors: [{ name: "Himalayan Ama", url: "https://himalayanama.com" }],
+  authors: [{ name: "Himalayan Ama", url: "https://himalayanaama.com" }],
   creator: "Himalayan Ama",
   publisher: "Himalayan Ama",
   formatDetection: {
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL("https://himalayanama.com"),
+  metadataBase: new URL("https://himalayanaama.com"),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Himalayan Ama | Luxury Apartment Rentals in Pokhara",
     description: "Experience premium living at Himalayan Ama. We offer luxury apartment rentals in the heart of Pokhara Waterfall.",
-    url: "https://himalayanama.com",
+    url: "https://himalayanaama.com",
     siteName: "Himalayan Ama",
     locale: "en_US",
     type: "website",

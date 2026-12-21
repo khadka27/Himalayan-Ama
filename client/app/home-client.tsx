@@ -228,7 +228,7 @@ export default function HomePage() {
             <dl className="mt-8 divide-y divide-hairline border-y border-hairline">
               {[
                 ["WhatsApp or call", "+977 981 668 5279", "https://wa.me/9779816685279"],
-                ["Email", "info@himalayanama.com", "mailto:info@himalayanama.com"],
+                ["Email", "info@himalayanaama.com", "mailto:info@himalayanaama.com"],
               ].map(([label, value, href]) => (
                 <div key={label} className="flex items-center justify-between gap-4 py-4">
                   <dt className="text-sm text-ink-3">{label}</dt>

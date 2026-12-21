@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     title: "Terms of Use | Himalayan Ama - Lakeside Pokhara",
     description: "Read the official Terms of Use for Himalayan Ama self-catering 1BHK apartment in Lakeside, Pokhara. Understand our booking, cancellation, guest transfer, and house rules.",
     alternates: {
-        canonical: "https://himalayanama.com/terms",
+        canonical: "https://himalayanaama.com/terms",
     },
     openGraph: {
         title: "Terms of Use | Himalayan Ama - Lakeside Pokhara",
         description: "Official terms and conditions for booking and staying at Himalayan Ama private apartment near Phewa Lake, Pokhara.",
-        url: "https://himalayanama.com/terms",
+        url: "https://himalayanaama.com/terms",
         siteName: "Himalayan Ama",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Himalayan Ama Terms of Use" }],
         type: "website"

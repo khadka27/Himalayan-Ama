@@ -436,7 +436,7 @@ export function ServicesSection() {
                     <div className="flex items-center justify-end gap-3 transition-all">
                       <button
                         onClick={() => handleToggleStatus(service._id, service.isActive)}
-                        className={`h-10 w-10 flex items-center justify-center rounded-xl border transition-all bg-paper ${service.isActive ? 'hover:bg-red-500 hover:text-white border-hairline text-slate-400' : 'hover:bg-emerald-500 hover:text-white border-emerald-50 text-emerald-500'}`}
+                        className={`flex h-10 w-10 items-center justify-center rounded-md border border-hairline bg-paper transition-colors ${service.isActive ? 'text-ink-2 hover:border-red-200 hover:bg-red-50 hover:text-red-700' : 'text-emerald-700 hover:border-emerald-200 hover:bg-emerald-50'}`}
                         title={service.isActive ? "Hide Service" : "Show Service"}
                       >
                         {service.isActive ? <EyeOff size={18} /> : <Eye size={18} />}

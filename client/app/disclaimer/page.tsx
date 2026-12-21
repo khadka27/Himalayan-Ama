@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     title: "Disclaimer & Guest Information | Himalayan Aama - Lakeside Pokhara",
     description: "Read the official Disclaimer & Guest Information for Himalayan Aama self-catering 1BHK apartment in Lakeside, Pokhara near Phewa Lake.",
     alternates: {
-        canonical: "https://himalayanama.com/disclaimer",
+        canonical: "https://himalayanaama.com/disclaimer",
     },
     openGraph: {
         title: "Disclaimer & Guest Information | Himalayan Aama - Lakeside Pokhara",
         description: "Official legal disclaimer and guest responsibility guidelines for staying at Himalayan Aama, Pokhara.",
-        url: "https://himalayanama.com/disclaimer",
+        url: "https://himalayanaama.com/disclaimer",
         siteName: "Himalayan Aama",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Himalayan Aama Disclaimer" }],
         type: "website"

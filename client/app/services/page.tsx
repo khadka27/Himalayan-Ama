@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     title: "Services & Amenities in Lakeside Pokhara | Himalayan Aama",
     description: "Discover self-catering 1BHK apartment services and amenities at Himalayan Aama, Lakeside Pokhara, including free yoga hall access, complimentary first-day meal, BBQ space, and maintenance support.",
     alternates: {
-        canonical: "https://himalayanama.com/services",
+        canonical: "https://himalayanaama.com/services",
     },
     openGraph: {
         title: "Services & Amenities in Lakeside Pokhara | Himalayan Aama",
         description: "Explore free yoga access, BBQ compound, complimentary first-day meal, self-catering kitchen, and maintenance services at Himalayan Aama.",
-        url: "https://himalayanama.com/services",
+        url: "https://himalayanaama.com/services",
         siteName: "Himalayan Aama",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Himalayan Aama Services & Amenities" }],
         type: "website"

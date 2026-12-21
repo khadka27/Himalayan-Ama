@@ -7,7 +7,8 @@
  * Admin login: SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD from .env.
  * If no password is set, a random one is generated and printed once, when the admin is first created.
  *
- * Flats, bookings, reviews and inquiries below are SAMPLE data for local development.
+ * Flats, bookings, reviews and inquiries below are SAMPLE/DEMO data (e.g. to show a client).
+ * Demo reviews are never published, so the public Reviews page only shows real (Google) reviews.
  * Replace prices and listings with the real ones before seeding a production database.
  */
 const crypto = require("crypto");
@@ -196,9 +197,9 @@ async function seedBookings(flats) {
 
 async function seedReviews(flats) {
     const reviews = [
-        { userName: "Sample Guest One", userEmail: "guest.one@example.com", flat: flats[0]._id, rating: 5, review: "Sample review for local development. Quiet apartment, easy walk to the lake, and the kitchen had everything we needed.", isPublished: true },
-        { userName: "Sample Guest Two", userEmail: "guest.two@example.com", flat: flats[1]._id, rating: 4, review: "Sample review for local development. The BBQ yard was the highlight of our week.", isPublished: true },
-        { userName: "Sample Guest Three", userEmail: "guest.three@example.com", flat: flats[2]._id, rating: 5, review: "Sample review for local development. Unpublished, so it appears only in the admin panel.", isPublished: false },
+        { userName: "Sample Guest One", userEmail: "guest.one@example.com", flat: flats[0]._id, rating: 5, review: "Demo review for the admin panel. Quiet apartment, easy walk to the lake, and the kitchen had everything we needed.", isPublished: false },
+        { userName: "Sample Guest Two", userEmail: "guest.two@example.com", flat: flats[1]._id, rating: 4, review: "Demo review for the admin panel. The BBQ yard was the highlight of our week.", isPublished: false },
+        { userName: "Sample Guest Three", userEmail: "guest.three@example.com", flat: flats[2]._id, rating: 5, review: "Demo review for the admin panel. Publish it to see how moderation works.", isPublished: false },
     ];
     for (const r of reviews) {
         await upsertBy(Review, { userEmail: r.userEmail, flat: r.flat }, r, `review: ${r.userName} (${r.isPublished ? "published" : "unpublished"})`);

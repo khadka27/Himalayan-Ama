@@ -101,7 +101,7 @@ export default function CancellationPolicyClient() {
                                 To cancel a booking request or confirmed stay:
                             </p>
                             <ol className="space-y-3 text-base text-gray-700 font-medium list-decimal pl-5">
-                                <li>Contact us at <a href="mailto:info@himalayanama.com" className="text-blue-600 font-bold underline">info@himalayanama.com</a> or via phone/WhatsApp.</li>
+                                <li>Contact us at <a href="mailto:info@himalayanaama.com" className="text-blue-600 font-bold underline">info@himalayanaama.com</a> or via phone/WhatsApp.</li>
                                 <li>Provide your booking ID, name, and check-in dates.</li>
                                 <li>Our team will confirm the cancellation and update the calendar in the admin portal.</li>
                             </ol>
@@ -146,8 +146,8 @@ export default function CancellationPolicyClient() {
                                 <Mail className="h-6 w-6 text-ink-3 shrink-0" />
                                 <div>
                                     <span className="text-xs text-ink-3 block">Email</span>
-                                    <a href="mailto:info@himalayanama.com" className="font-medium text-ink hover:text-accent-700 text-sm">
-                                        info@himalayanama.com
+                                    <a href="mailto:info@himalayanaama.com" className="font-medium text-ink hover:text-accent-700 text-sm">
+                                        info@himalayanaama.com
                                     </a>
                                 </div>
                             </div>

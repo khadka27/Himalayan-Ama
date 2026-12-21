@@ -1,4 +1,4 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://himalayanama.com";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://himalayanaama.com";
 export const SITE_NAME = "Himalayan Ama";
 export const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND || "http://localhost:8000";
 
@@ -54,7 +54,7 @@ export function getLodgingBusinessSchema() {
         "description": "Experience luxury living at Himalayan Ama. We offer premium apartment rentals in Pokhara Waterfall, providing comfort, style, and authentic Nepalese hospitality.",
         "url": SITE_URL,
         "telephone": "+977-9816685279",
-        "email": "info@himalayanama.com",
+        "email": "info@himalayanaama.com",
         "logo": `${SITE_URL}/favicon-32x32.png`,
         "image": `${SITE_URL}/og-image.jpg`,
         "priceRange": "$$",

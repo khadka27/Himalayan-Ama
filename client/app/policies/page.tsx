@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     title: "Privacy Policy | Himalayan Aama - Lakeside Pokhara",
     description: "Read the official Privacy Policy for Himalayan Aama self-catering 1BHK apartment in Lakeside, Pokhara. Learn how we collect, protect, and handle your data.",
     alternates: {
-        canonical: "https://himalayanama.com/policies",
+        canonical: "https://himalayanaama.com/policies",
     },
     openGraph: {
         title: "Privacy Policy | Himalayan Aama - Lakeside Pokhara",
         description: "Official Privacy Policy and data protection guidelines for guests staying at Himalayan Aama, Pokhara.",
-        url: "https://himalayanama.com/policies",
+        url: "https://himalayanaama.com/policies",
         siteName: "Himalayan Aama",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Himalayan Aama Privacy Policy" }],
         type: "website"

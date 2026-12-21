@@ -596,7 +596,7 @@ export function Blogs() {
                     <div className="flex items-center justify-end gap-3 transition-all">
                       <button
                         onClick={() => handleToggleActive(blog._id)}
-                        className={`h-10 w-10 flex items-center justify-center rounded-xl border transition-all bg-paper ${blog.isActive ? 'hover:bg-red-500 hover:text-white border-hairline text-slate-300' : 'hover:bg-emerald-500 hover:text-white border-emerald-50 text-emerald-500'}`}
+                        className={`flex h-10 w-10 items-center justify-center rounded-md border border-hairline bg-paper transition-colors ${blog.isActive ? 'text-ink-2 hover:border-red-200 hover:bg-red-50 hover:text-red-700' : 'text-emerald-700 hover:border-emerald-200 hover:bg-emerald-50'}`}
                         title={blog.isActive ? "Archive Story" : "Publish Story"}
                       >
                         {blog.isActive ? <EyeOff size={16} /> : <Eye size={16} />}

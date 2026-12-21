@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     title: "Write for Us | Himalayan Aama - Travel & Accommodation Guest Posts",
     description: "Contribute travel guides, Pokhara sightseeing tips, self-catering apartment advice, and culture stories to Himalayan Aama. Read our submission guidelines and write for us.",
     alternates: {
-        canonical: "https://himalayanama.com/write-for-us",
+        canonical: "https://himalayanaama.com/write-for-us",
     },
     openGraph: {
         title: "Write for Us | Himalayan Aama - Travel & Accommodation Guest Posts",
         description: "Share your travel stories, Pokhara tips, and self-catering 1BHK apartment guides on Himalayan Aama blog.",
-        url: "https://himalayanama.com/write-for-us",
+        url: "https://himalayanaama.com/write-for-us",
         siteName: "Himalayan Aama",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Write for Us - Himalayan Aama" }],
         type: "website"

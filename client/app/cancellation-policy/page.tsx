@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     title: "Cancellation & Refund Policy | Himalayan Aama - Lakeside Pokhara",
     description: "Read the official Cancellation & Refund Policy for Himalayan Aama self-catering 1BHK apartment in Lakeside, Pokhara. Learn about booking cancellations, refund timelines, and date modifications.",
     alternates: {
-        canonical: "https://himalayanama.com/cancellation-policy",
+        canonical: "https://himalayanaama.com/cancellation-policy",
     },
     openGraph: {
         title: "Cancellation & Refund Policy | Himalayan Aama - Lakeside Pokhara",
         description: "Flexible, transparent booking cancellation and refund rules for guests staying at Himalayan Aama, Pokhara.",
-        url: "https://himalayanama.com/cancellation-policy",
+        url: "https://himalayanaama.com/cancellation-policy",
         siteName: "Himalayan Aama",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Himalayan Aama Cancellation Policy" }],
         type: "website"
@@ -31,7 +31,7 @@ export default function Page() {
         },
         {
             question: "Can I modify my booking dates?",
-            answer: "Yes, modifications are subject to availability. Contact info@himalayanAama.com or call +977 9816685279."
+            answer: "Yes, modifications are subject to availability. Contact info@himalayanaama.com or call +977 9816685279."
         }
     ])
 

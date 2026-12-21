@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     title: "Journal | Himalayan Ama Stories & Guides",
     description: "Read our journal for travel guides, stories from Pokhara, and insights into luxury living in Nepal. Stay updated with Himalayan Ama.",
     alternates: {
-        canonical: "https://himalayanama.com/blog",
+        canonical: "https://himalayanaama.com/blog",
     },
     openGraph: {
         title: "Journal & Travel Stories | Himalayan Ama Pokhara",
         description: "Travel guides, Pokhara living insights, and local Nepal recommendations from Himalayan Ama.",
-        url: "https://himalayanama.com/blog",
+        url: "https://himalayanaama.com/blog",
         siteName: "Himalayan Ama",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Himalayan Ama Journal" }],
         type: "website"

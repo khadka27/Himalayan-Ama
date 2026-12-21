@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     title: "Guest Reviews & Experiences | Himalayan Ama Lakeside Pokhara",
     description: "See what travelers say about their stay at Himalayan Ama and their experience of a comfortable, home-like self-catering stay in Lakeside, Pokhara.",
     alternates: {
-        canonical: "https://himalayanama.com/reviews",
+        canonical: "https://himalayanaama.com/reviews",
     },
     openGraph: {
         title: "Guest Reviews & Experiences | Himalayan Ama Lakeside Pokhara",
         description: "Read verified Google reviews and authentic feedback from travelers who stayed at Himalayan Ama in Lakeside, Pokhara.",
-        url: "https://himalayanama.com/reviews",
+        url: "https://himalayanaama.com/reviews",
         siteName: "Himalayan Ama",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Himalayan Ama Guest Reviews" }],
         type: "website"

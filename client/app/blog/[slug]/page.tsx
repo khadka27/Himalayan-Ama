@@ -23,18 +23,18 @@ export async function generateMetadata(
             const BACKEND = process.env.NEXT_PUBLIC_BACKEND || "http://localhost:4000";
             const blogImage = blog.bannerImageURI
                 ? (blog.bannerImageURI.startsWith("http") ? blog.bannerImageURI : `${BACKEND}/images/${blog.bannerImageURI}`)
-                : "https://himalayanama.com/og-image.jpg";
+                : "https://himalayanaama.com/og-image.jpg";
 
             return {
                 title: blog.title,
                 description: blog.shortDescription || blog.subtitle || "Read the latest from Himalayan Ama journal.",
                 alternates: {
-                    canonical: `https://himalayanama.com/blog/${slug}`,
+                    canonical: `https://himalayanaama.com/blog/${slug}`,
                 },
                 openGraph: {
                     title: blog.title,
                     description: blog.shortDescription || blog.subtitle,
-                    url: `https://himalayanama.com/blog/${slug}`,
+                    url: `https://himalayanaama.com/blog/${slug}`,
                     siteName: 'Himalayan Ama',
                     images: [blogImage, ...previousImages],
                     type: 'article',

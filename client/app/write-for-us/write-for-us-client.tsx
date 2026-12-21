@@ -122,8 +122,8 @@ export default function WriteForUsClient() {
                         <div className="space-y-4 text-lg text-gray-600 font-medium leading-relaxed">
                             <p>
                                 Send your article in Word or Google Docs format to{" "}
-                                <a href="mailto:info@himalayanama.com" className="text-blue-600 font-bold underline">
-                                    info@himalayanama.com
+                                <a href="mailto:info@himalayanaama.com" className="text-blue-600 font-bold underline">
+                                    info@himalayanaama.com
                                 </a>. Include any images in JPEG/PNG format and ensure you have permission to use them.
                             </p>
                             <p>
@@ -157,7 +157,7 @@ export default function WriteForUsClient() {
                         </p>
                         <div className="pt-2">
                             <a
-                                href="mailto:info@himalayanama.com?subject=Guest%20Article%20Submission%20-%20Himalayan%20Aama"
+                                href="mailto:info@himalayanaama.com?subject=Guest%20Article%20Submission%20-%20Himalayan%20Aama"
                                 className="btn-primary h-12 px-6 text-[15px]"
                             >
                                 <Mail className="h-4 w-4" />

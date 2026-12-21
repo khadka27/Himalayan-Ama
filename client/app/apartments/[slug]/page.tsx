@@ -25,18 +25,18 @@ export async function generateMetadata(
 
             const flatImage = flat.imagesUri && flat.imagesUri.length > 0
                 ? (flat.imagesUri[0].startsWith("http") ? flat.imagesUri[0] : `${BACKEND}/images/${flat.imagesUri[0]}`)
-                : "https://himalayanama.com/og-image.jpg";
+                : "https://himalayanaama.com/og-image.jpg";
 
             return {
                 title: `${flat.flatName} | Luxury Apartment in Pokhara`,
                 description: flat.description || `Experience luxury living at ${flat.flatName} in ${flat.location}. Book your premium stay with Himalayan Ama.`,
                 alternates: {
-                    canonical: `https://himalayanama.com/apartments/${slug}`,
+                    canonical: `https://himalayanaama.com/apartments/${slug}`,
                 },
                 openGraph: {
                     title: `${flat.flatName} | Luxury Apartment in Pokhara`,
                     description: flat.description,
-                    url: `https://himalayanama.com/apartments/${slug}`,
+                    url: `https://himalayanaama.com/apartments/${slug}`,
                     siteName: 'Himalayan Ama',
                     images: [flatImage, ...previousImages],
                     type: 'website',

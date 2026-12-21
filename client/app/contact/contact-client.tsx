@@ -118,8 +118,8 @@ export default function ContactPage() {
               <div>
                 <dt className="text-sm text-ink-3">Email</dt>
                 <dd className="mt-1">
-                  <a href="mailto:info@himalayanama.com" className="text-lg font-medium text-ink break-all hover:text-accent-700">
-                    info@himalayanama.com
+                  <a href="mailto:info@himalayanaama.com" className="text-lg font-medium text-ink break-all hover:text-accent-700">
+                    info@himalayanaama.com
                   </a>
                 </dd>
               </div>

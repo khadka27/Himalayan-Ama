@@ -201,8 +201,8 @@ export default function TermsPageClient() {
                                 <Mail className="h-6 w-6 text-ink-3 shrink-0" />
                                 <div>
                                     <span className="text-xs text-ink-3 block">Email</span>
-                                    <a href="mailto:info@himalayanama.com" className="font-medium text-ink hover:text-accent-700 text-base">
-                                        info@himalayanama.com
+                                    <a href="mailto:info@himalayanaama.com" className="font-medium text-ink hover:text-accent-700 text-base">
+                                        info@himalayanaama.com
                                     </a>
                                 </div>
                             </div>

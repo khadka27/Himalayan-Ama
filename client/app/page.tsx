@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     title: "Himalayan Ama | Luxury Apartment Rentals in Pokhara",
     description: "Experience premium living at Himalayan Ama. We offer luxury apartment rentals in the heart of Pokhara Waterfall, providing comfort, style, and authentic Nepalese hospitality.",
     alternates: {
-        canonical: "https://himalayanama.com",
+        canonical: "https://himalayanaama.com",
     },
     openGraph: {
         title: "Himalayan Ama | Luxury Apartment Rentals in Pokhara",
         description: "Experience premium living at Himalayan Ama. We offer luxury apartment rentals in the heart of Pokhara Waterfall.",
-        url: "https://himalayanama.com",
+        url: "https://himalayanaama.com",
         siteName: "Himalayan Ama",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Himalayan Ama Pokhara" }],
         type: "website"

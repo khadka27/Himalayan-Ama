@@ -43,8 +43,8 @@ export function Footer() {
               >
                 +977 981 668 5279 <span className="text-white/55">(WhatsApp)</span>
               </a>
-              <a href="mailto:info@himalayanama.com" className="block text-white hover:text-white/70">
-                info@himalayanama.com
+              <a href="mailto:info@himalayanaama.com" className="block text-white hover:text-white/70">
+                info@himalayanaama.com
               </a>
               <p className="text-white/70">Street No. 16, Lakeside, Pokhara, Nepal</p>
             </div>
