@@ -4,7 +4,7 @@ const bannerSchema = new mongoose.Schema({
     bannerText: {
         type: String,
         required: true,
-        default: "Welcome to Himalayan Ama"
+        default: "Welcome to Himalayan Aama"
     },
     backgroundColor: {
         type: String,

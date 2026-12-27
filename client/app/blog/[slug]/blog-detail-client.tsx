@@ -1,7 +1,5 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { useParams, useRouter } from "next/navigation"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { ArrowLeft, Facebook, Twitter, LinkIcon } from "lucide-react"
@@ -9,100 +7,10 @@ import { Reveal } from "@/components/ui/reveal"
 import { toast } from "sonner"
 import Image from "next/image"
 import Link from "next/link"
-import { BlogDetailSkeleton } from "@/components/skeletons/blog-detail-skeleton"
-import axiosInstance from "@/services/axios-instance"
+import { formatBlogDate, type Blog } from "@/lib/blog"
+import { SITE_URL } from "@/lib/seo"
 
-interface BlogContent {
-  heading: string
-  paragraph: string
-}
-
-interface Blog {
-  id: number
-  title: string
-  subtitle: string
-  description: string
-  excerpt: string
-  author: string
-  content: BlogContent[]
-  conclusion: string
-  is_active: boolean
-  slug: string
-  image_url?: string
-  category?: string
-  created_at?: string
-  read_time?: string
-}
-
-export default function BlogDetailPage() {
-  const params = useParams()
-  const router = useRouter()
-  const slug = params.slug as string
-
-  const [blog, setBlog] = useState<Blog | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    const fetchBlog = async () => {
-      try {
-        setIsLoading(true)
-        const { data } = await axiosInstance.get(`/api/v1/blog/getBlog?slug=${slug}`)
-        if (data.success && data.blog) {
-          const backendBlog = data.blog;
-          let content = [];
-          try {
-            content = typeof backendBlog.content === 'string'
-              ? JSON.parse(backendBlog.content)
-              : backendBlog.content;
-          } catch (e) {
-            console.error("Failed to parse content", e);
-            content = [];
-          }
-
-          const mappedBlog: Blog = {
-            id: backendBlog._id,
-            title: backendBlog.title,
-            subtitle: backendBlog.subtitle || "",
-            description: backendBlog.description || backendBlog.shortDescription || "",
-            excerpt: backendBlog.shortDescription || backendBlog.excerpt || "",
-            author: typeof backendBlog.author === 'string' ? backendBlog.author : (backendBlog.author?.authorName || "Himalayan Aama"),
-            content: content,
-            conclusion: backendBlog.conclusion || "",
-            is_active: backendBlog.isActive,
-            slug: backendBlog.slug,
-            image_url: backendBlog.bannerImageURI,
-            category: backendBlog.category,
-            created_at: backendBlog.publishDate || backendBlog.createdAt,
-            read_time: "5 Min Read" // Placeholder
-          };
-          setBlog(mappedBlog)
-        }
-      } catch (error) {
-        console.error("Error fetching blog:", error)
-      } finally {
-        setIsLoading(false)
-      }
-    }
-
-    if (slug) {
-      fetchBlog()
-    }
-  }, [slug, router])
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen">
-        <Header />
-        <BlogDetailSkeleton />
-        <Footer />
-      </div>
-    )
-  }
-
-  if (!blog) {
-    return null
-  }
-
+export default function BlogDetailPage({ blog }: { blog: Blog }) {
   const calculateReadTime = () => {
     if (blog.read_time) return blog.read_time
     const totalWords = blog.content.reduce((acc, section) => {
@@ -117,7 +25,7 @@ export default function BlogDetailPage() {
     ? (blog.image_url.startsWith("http") ? blog.image_url : `${BACKEND}/images/${blog.image_url}`)
     : "https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=2070&auto=format&fit=crop";
 
-  const shareUrl = typeof window !== "undefined" ? window.location.href : ""
+  const shareUrl = `${SITE_URL}/blog/${blog.slug}`
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(shareUrl)
@@ -126,9 +34,7 @@ export default function BlogDetailPage() {
       toast.error("Couldn't copy the link")
     }
   }
-  const published = blog.created_at
-    ? new Date(blog.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
-    : null
+  const published = blog.created_at ? formatBlogDate(blog.created_at, "long") : null
 
   return (
     <div className="min-h-screen bg-paper">
@@ -154,7 +60,7 @@ export default function BlogDetailPage() {
             </p>
           </Reveal>
           <div className="frame relative mt-10 aspect-[16/9] sm:aspect-[16/7]">
-            <Image src={blogImage} alt="" fill priority sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
+            <Image src={blogImage} alt={blog.title} fill priority sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
           </div>
         </div>
       </header>

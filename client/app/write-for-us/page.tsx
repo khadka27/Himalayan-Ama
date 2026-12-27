@@ -4,8 +4,8 @@ import JsonLd from '@/components/seo/json-ld'
 import { getBreadcrumbSchema, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-    title: "Write for Us | Himalayan Aama - Travel & Accommodation Guest Posts",
-    description: "Contribute travel guides, Pokhara sightseeing tips, self-catering apartment advice, and culture stories to Himalayan Aama. Read our submission guidelines and write for us.",
+    title: "Write for Us: Travel Guest Posts",
+    description: "Contribute travel guides, Pokhara tips and culture stories to Himalayan Aama. Read our submission guidelines and write for us.",
     alternates: {
         canonical: "https://himalayanaama.com/write-for-us",
     },

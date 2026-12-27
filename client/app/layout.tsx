@@ -7,6 +7,7 @@ import Providers from "./provider";
 import { AppProvider } from "@/context/AppContext";
 import { OfferBanner } from "@/components/offer-banner";
 import { FloatingActions } from "@/components/layout/floating-actions";
+import { TrackingScripts } from "@/components/tracking-scripts";
 
 // Display: an editorial serif with optical sizing. Body/UI: a sturdy grotesque.
 const headingFont = Newsreader({
@@ -25,39 +26,36 @@ const bodyFont = Archivo({
 
 export const metadata: Metadata = {
   title: {
-    default: "Himalayan Ama | Luxury Apartment Rentals in Pokhara",
-    template: "%s | Himalayan Ama"
+    default: "Himalayan Aama | Luxury Apartment Rentals in Pokhara",
+    template: "%s | Himalayan Aama"
   },
-  description: "Experience premium living at Himalayan Ama. We offer luxury apartment rentals in the heart of Pokhara Waterfall, providing comfort, style, and authentic Nepalese hospitality.",
+  description: "Experience premium living at Himalayan Aama: luxury apartment rentals in Lakeside, Pokhara, with comfort, style and authentic Nepalese hospitality.",
   keywords: [
     "luxury apartments Pokhara",
     "vacation rentals Nepal",
-    "Himalayan Ama rentals",
+    "Himalayan Aama rentals",
     "short stay Pokhara",
     "long term rental Pokhara",
     "premium accommodation Nepal",
-    "Pokhara Waterfall stay",
+    "Lakeside Pokhara stay",
     "luxury residences Pokhara",
     "serviced apartments Nepal"
   ],
   category: "Accommodation",
-  authors: [{ name: "Himalayan Ama", url: "https://himalayanaama.com" }],
-  creator: "Himalayan Ama",
-  publisher: "Himalayan Ama",
+  authors: [{ name: "Himalayan Aama", url: "https://himalayanaama.com" }],
+  creator: "Himalayan Aama",
+  publisher: "Himalayan Aama",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   metadataBase: new URL("https://himalayanaama.com"),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
-    title: "Himalayan Ama | Luxury Apartment Rentals in Pokhara",
-    description: "Experience premium living at Himalayan Ama. We offer luxury apartment rentals in the heart of Pokhara Waterfall.",
+    title: "Himalayan Aama | Luxury Apartment Rentals in Pokhara",
+    description: "Experience premium living at Himalayan Aama. We offer luxury apartment rentals in Lakeside, Pokhara.",
     url: "https://himalayanaama.com",
-    siteName: "Himalayan Ama",
+    siteName: "Himalayan Aama",
     locale: "en_US",
     type: "website",
     images: [
@@ -65,14 +63,14 @@ export const metadata: Metadata = {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Himalayan Ama Luxury Apartments Pokhara",
+        alt: "Himalayan Aama Luxury Apartments Pokhara",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Himalayan Ama | Luxury Apartment Rentals in Pokhara",
-    description: "Experience premium living at Himalayan Ama. Luxury apartment rentals in the heart of Pokhara Waterfall.",
+    title: "Himalayan Aama | Luxury Apartment Rentals in Pokhara",
+    description: "Experience premium living at Himalayan Aama. Luxury apartment rentals in Lakeside, Pokhara.",
     images: ["/og-image.jpg"],
   },
   robots: {
@@ -127,6 +125,7 @@ export default function RootLayout({
           </AppProvider>
         </Providers>
         <Analytics />
+        <TrackingScripts />
       </body>
     </html>
   );

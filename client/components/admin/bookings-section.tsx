@@ -298,7 +298,7 @@ export function Bookings() {
                 </button>
               )}
               {whatsappHref(selected.phone) && (
-                <a href={whatsappHref(selected.phone, `Namaste ${selected.userName.split(" ")[0]}, this is Himalayan Ama about your booking request.`)!} target="_blank" rel="noopener noreferrer" className="btn-quiet">
+                <a href={whatsappHref(selected.phone, `Namaste ${selected.userName.split(" ")[0]}, this is Himalayan Aama about your booking request.`)!} target="_blank" rel="noopener noreferrer" className="btn-quiet">
                   WhatsApp
                 </a>
               )}

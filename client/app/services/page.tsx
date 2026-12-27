@@ -4,8 +4,8 @@ import JsonLd from '@/components/seo/json-ld'
 import { getBreadcrumbSchema, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-    title: "Services & Amenities in Lakeside Pokhara | Himalayan Aama",
-    description: "Discover self-catering 1BHK apartment services and amenities at Himalayan Aama, Lakeside Pokhara, including free yoga hall access, complimentary first-day meal, BBQ space, and maintenance support.",
+    title: "Services & Amenities in Lakeside Pokhara",
+    description: "Amenities at Himalayan Aama, Lakeside Pokhara: free yoga hall access, a complimentary first-day meal, BBQ space, a self-catering kitchen and support.",
     alternates: {
         canonical: "https://himalayanaama.com/services",
     },
@@ -23,10 +23,10 @@ export default function Page() {
     const servicesSchema = {
         "@context": "https://schema.org",
         "@type": "Service",
-        "serviceType": "Luxury Accommodation & Concierge Hospitality",
+        "serviceType": "Self-catering apartment accommodation",
         "provider": {
             "@type": "LodgingBusiness",
-            "name": "Himalayan Ama",
+            "name": "Himalayan Aama",
             "url": SITE_URL
         },
         "areaServed": {
@@ -35,27 +35,27 @@ export default function Page() {
         },
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "Residence & Concierge Services",
+            "name": "Services & Amenities",
             "itemListElement": [
                 {
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Luxury Apartment Rentals"
+                        "name": "Self-catering apartment stay"
                     }
                 },
                 {
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Airport Pickups & Local Transfers"
+                        "name": "Yoga hall access"
                     }
                 },
                 {
                     "@type": "Offer",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Customized Tour & Trekking Guidance"
+                        "name": "Complimentary first-day meal"
                     }
                 }
             ]

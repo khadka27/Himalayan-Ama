@@ -95,7 +95,7 @@ export function AdminSidebar({ isOpen, closeSidebar }: AdminSidebarProps) {
     >
       <div className="flex h-16 shrink-0 items-center justify-between px-5">
         <Link href="/admin/dashboard" className="flex items-baseline gap-2" onClick={closeSidebar}>
-          <span className="font-serif text-xl font-medium tracking-[-0.02em] text-ink">Himalayan Ama</span>
+          <span className="font-serif text-xl font-medium tracking-[-0.02em] text-ink">Himalayan Aama</span>
           <span className="text-xs text-ink-3">Admin</span>
         </Link>
         <button

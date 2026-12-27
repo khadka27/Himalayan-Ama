@@ -1,8 +1,7 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { useParams, useRouter, useSearchParams } from "next/navigation"
-import { useMemo } from "react"
+import { useMemo, useState } from "react"
+import { useSearchParams } from "next/navigation"
 import { formatStayRange, money, parseStay, stayNights } from "@/lib/stay"
 import { sharedAmenities } from "@/components/flat-card"
 import { googleRating } from "@/lib/google-reviews"
@@ -13,109 +12,21 @@ import Image from "next/image"
 import Link from "next/link"
 import { ApartmentBookingModal } from "@/components/apartment-booking-modal"
 import { toast } from "sonner"
-import { ServiceDetailSkeleton } from "@/components/skeletons/service-detail-skeleton"
-import { useApp } from "@/context/AppContext"
-import axiosInstance from "@/services/axios-instance"
+import { useApp, type Flat } from "@/context/AppContext"
 
-interface Flat {
-  _id: string
-  flatName: string
-  location: string
-  price: number
-  isActive: boolean
-  imagesUri: string[]
-  createdAt?: string
-  updatedAt?: string
-  description?: string
-}
-
-export default function ApartmentDetailPage() {
-  const router = useRouter()
-  const params = useParams()
-  const slug = params.slug as string
-
-  const { flats, offers, isLoadingFlats } = useApp()
+export default function ApartmentDetailPage({ initialFlat }: { initialFlat: Flat }) {
+  const { flats, offers } = useApp()
+  const flat = flats.find((f) => f._id === initialFlat._id) ?? initialFlat
   const searchParams = useSearchParams()
   const stay = useMemo(() => parseStay(searchParams), [searchParams])
   const nights = stayNights(stay)
 
-  const [flat, setFlat] = useState<Flat | null>(null)
   const [isBookingOpen, setIsBookingOpen] = useState(false)
   const [selectedImage, setSelectedImage] = useState(0)
-  const [loadingSpecific, setLoadingSpecific] = useState(true)
-
-  useEffect(() => {
-    if (!slug) return;
-
-    const fetchSpecificFlat = async (id: string) => {
-      try {
-        const { data } = await axiosInstance.get(`/api/v1/flats/${id}`);
-        if (data.success && data.flat.isActive) {
-          setFlat(data.flat);
-        } else {
-          toast.error("Apartment not found");
-          router.push("/apartments");
-        }
-      } catch (e) {
-        console.error(e);
-        toast.error("Error loading apartment details");
-      } finally {
-        setLoadingSpecific(false);
-      }
-    }
-
-    if (flats.length > 0) {
-      const found = flats.find(f => f._id === slug);
-      if (found) {
-        setFlat(found);
-        setLoadingSpecific(false);
-        return;
-      }
-    }
-
-    if (!isLoadingFlats && flats.length > 0 && !flat) {
-      const found = flats.find(f => f._id === slug);
-      if (found) {
-        setFlat(found);
-      } else {
-        fetchSpecificFlat(slug);
-      }
-      setLoadingSpecific(false);
-    } else if (!isLoadingFlats && flats.length === 0) {
-      fetchSpecificFlat(slug);
-    }
-
-  }, [slug, flats, isLoadingFlats, router])
 
   const BACKEND = process.env.NEXT_PUBLIC_BACKEND || "http://localhost:4000";
 
   const toggleBooking = () => setIsBookingOpen(!isBookingOpen)
-
-  if (isLoadingFlats && loadingSpecific) {
-    return (
-      <div className="min-h-screen">
-        <Header />
-        <ServiceDetailSkeleton />
-        <Footer />
-      </div>
-    )
-  }
-
-  if (!flat) {
-    return (
-      <div className="min-h-screen bg-paper">
-        <Header />
-        <div className="container-page pb-24 pt-36">
-          <h1 className="font-serif text-4xl font-medium">We couldn&apos;t find that apartment</h1>
-          <p className="mt-3 text-lg text-ink-2">It may have been renamed or taken off the site.</p>
-          <Link href="/apartments" className="btn-primary mt-8">
-            See all apartments
-          </Link>
-        </div>
-        <Footer />
-      </div>
-    )
-  }
 
   const images = flat.imagesUri && flat.imagesUri.length > 0
     ? flat.imagesUri.map(uri => uri.startsWith("http") ? uri : `${BACKEND}/images/${uri}`)
@@ -191,7 +102,7 @@ export default function ApartmentDetailPage() {
                       }`}
                     onClick={() => setSelectedImage(index)}
                   >
-                    <Image src={img} alt="" fill sizes="120px" className="object-cover" loading="lazy" />
+                    <Image src={img} alt={`${flat.flatName}, photo ${index + 1}`} fill sizes="120px" className="object-cover" loading="lazy" />
                   </button>
                 ))}
               </div>

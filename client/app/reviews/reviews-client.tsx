@@ -169,7 +169,7 @@ export default function ReviewsPageClient() {
 
       <Hero
         title="Guest reviews"
-        description="What travelers say about their stay at Himalayan Ama: a comfortable, home-like apartment in Lakeside, Pokhara."
+        description="What travelers say about their stay at Himalayan Aama: a comfortable, home-like apartment in Lakeside, Pokhara."
       />
 
       {/* Filters */}

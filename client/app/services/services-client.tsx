@@ -265,6 +265,7 @@ export default function ServicesPage() {
                 title="Services and amenities"
                 description="Apartment-style independence with practical guest support, in Lakeside Pokhara."
                 image="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop"
+                imageAlt="Sitting room with sofas and a wide window"
             />
 
             {/* Intro */}

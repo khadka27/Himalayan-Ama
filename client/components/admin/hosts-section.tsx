@@ -457,7 +457,7 @@ export function HostsSection() {
                                             </div>
                                             <div>
                                                 <p className="text-base font-semibold text-slate-900 leading-tight">{host.hostName}</p>
-                                                <p className="text-xs font-semibold text-blue-600 mt-1">{host.hospitalityBadge || "Himalayan Ama Host"}</p>
+                                                <p className="text-xs font-semibold text-blue-600 mt-1">{host.hospitalityBadge || "Himalayan Aama Host"}</p>
                                             </div>
                                         </div>
                                     </td>

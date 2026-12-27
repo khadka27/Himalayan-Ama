@@ -2,24 +2,26 @@ import { Metadata } from 'next'
 import HomePage from './home-client'
 import JsonLd from '@/components/seo/json-ld'
 import { getLodgingBusinessSchema, getWebsiteSchema, getOrganizationSchema } from '@/lib/seo'
+import { emptyIfUnavailable, getPublishedFlats } from '@/lib/api'
 
 export const metadata: Metadata = {
-    title: "Himalayan Ama | Luxury Apartment Rentals in Pokhara",
-    description: "Experience premium living at Himalayan Ama. We offer luxury apartment rentals in the heart of Pokhara Waterfall, providing comfort, style, and authentic Nepalese hospitality.",
+    title: "Himalayan Aama | Luxury Apartment Rentals in Pokhara",
+    description: "Experience premium living at Himalayan Aama: luxury apartment rentals in Lakeside, Pokhara, with comfort, style and authentic Nepalese hospitality.",
     alternates: {
         canonical: "https://himalayanaama.com",
     },
     openGraph: {
-        title: "Himalayan Ama | Luxury Apartment Rentals in Pokhara",
-        description: "Experience premium living at Himalayan Ama. We offer luxury apartment rentals in the heart of Pokhara Waterfall.",
+        title: "Himalayan Aama | Luxury Apartment Rentals in Pokhara",
+        description: "Experience premium living at Himalayan Aama. We offer luxury apartment rentals in Lakeside, Pokhara.",
         url: "https://himalayanaama.com",
-        siteName: "Himalayan Ama",
-        images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Himalayan Ama Pokhara" }],
+        siteName: "Himalayan Aama",
+        images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Himalayan Aama Pokhara" }],
         type: "website"
     }
 }
 
-export default function Page() {
+export default async function Page() {
+    const flats = await emptyIfUnavailable(getPublishedFlats())
     const lodgingSchema = getLodgingBusinessSchema()
     const websiteSchema = getWebsiteSchema()
     const orgSchema = getOrganizationSchema()
@@ -29,7 +31,7 @@ export default function Page() {
             <JsonLd data={lodgingSchema} />
             <JsonLd data={websiteSchema} />
             <JsonLd data={orgSchema} />
-            <HomePage />
+            <HomePage initialFlats={flats} />
         </>
     )
 }

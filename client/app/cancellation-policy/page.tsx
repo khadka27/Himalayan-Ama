@@ -4,8 +4,8 @@ import JsonLd from '@/components/seo/json-ld'
 import { getFAQSchema, getBreadcrumbSchema, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-    title: "Cancellation & Refund Policy | Himalayan Aama - Lakeside Pokhara",
-    description: "Read the official Cancellation & Refund Policy for Himalayan Aama self-catering 1BHK apartment in Lakeside, Pokhara. Learn about booking cancellations, refund timelines, and date modifications.",
+    title: "Cancellation & Refund Policy",
+    description: "How cancellations, refunds and date changes work for stays at Himalayan Aama, a self-catering 1BHK apartment in Lakeside, Pokhara.",
     alternates: {
         canonical: "https://himalayanaama.com/cancellation-policy",
     },

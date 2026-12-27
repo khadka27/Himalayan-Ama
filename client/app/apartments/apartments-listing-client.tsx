@@ -11,26 +11,18 @@ import { Reveal } from "@/components/ui/reveal"
 import { FlatCard, FlatGridSkeleton } from "@/components/flat-card"
 import { ApartmentBookingModal } from "@/components/apartment-booking-modal"
 import Hero from "@/components/hero"
-import { useApp } from "@/context/AppContext"
+import { useApp, type Flat } from "@/context/AppContext"
 
-interface Flat {
-  _id: string
-  flatName: string
-  location: string
-  price: number
-  isActive: boolean
-  imagesUri: string[]
-  createdAt?: string
-  updatedAt?: string
-}
-
-export default function ApartmentsPage() {
+export default function ApartmentsPage({ initialFlats }: { initialFlats: Flat[] }) {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedLocation, setSelectedLocation] = useState("all")
   const [isBookingOpen, setIsBookingOpen] = useState(false)
   const [selectedFlat, setSelectedFlat] = useState<Flat | null>(null)
 
-  const { flats, offers, isLoadingFlats } = useApp()
+  const { flats: loadedFlats, offers, isLoadingFlats: isFetchingFlats } = useApp()
+  // Show the server-rendered list until the browser has fetched its own.
+  const flats = loadedFlats.length > 0 ? loadedFlats : initialFlats
+  const isLoadingFlats = isFetchingFlats && flats.length === 0
   const router = useRouter()
   const params = useSearchParams()
   const stay = useMemo(() => parseStay(params), [params])

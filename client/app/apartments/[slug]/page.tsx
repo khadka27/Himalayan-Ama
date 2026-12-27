@@ -1,89 +1,52 @@
-import { Metadata, ResolvingMetadata } from 'next'
+import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import ApartmentDetailClient from './apartment-detail-client'
-import axiosInstance from '@/services/axios-instance'
 import JsonLd from '@/components/seo/json-ld'
-import { getApartmentSchema, getBreadcrumbSchema } from '@/lib/seo'
+import { getFlat } from '@/lib/api'
+import { getApartmentSchema, getBreadcrumbSchema, getOwnPhotos, SITE_NAME, toMetaDescription } from '@/lib/seo'
 
 type Props = {
     params: Promise<{ slug: string }>
+    searchParams: Promise<Record<string, string | string[] | undefined>>
 }
 
-export async function generateMetadata(
-    { params }: Props,
-    parent: ResolvingMetadata
-): Promise<Metadata> {
-    const slug = (await params).slug
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const { slug } = await params
+    const flat = await getFlat(slug)
+    if (!flat) notFound()
 
-    try {
-        const { data } = await axiosInstance.get(`/api/v1/flats/${slug}`)
-
-        if (data.success && data.flat) {
-            const flat = data.flat
-            const previousImages = (await parent).openGraph?.images || []
-            const BACKEND = process.env.NEXT_PUBLIC_BACKEND || "http://localhost:4000";
-
-            const flatImage = flat.imagesUri && flat.imagesUri.length > 0
-                ? (flat.imagesUri[0].startsWith("http") ? flat.imagesUri[0] : `${BACKEND}/images/${flat.imagesUri[0]}`)
-                : "https://himalayanaama.com/og-image.jpg";
-
-            return {
-                title: `${flat.flatName} | Luxury Apartment in Pokhara`,
-                description: flat.description || `Experience luxury living at ${flat.flatName} in ${flat.location}. Book your premium stay with Himalayan Ama.`,
-                alternates: {
-                    canonical: `https://himalayanaama.com/apartments/${slug}`,
-                },
-                openGraph: {
-                    title: `${flat.flatName} | Luxury Apartment in Pokhara`,
-                    description: flat.description,
-                    url: `https://himalayanaama.com/apartments/${slug}`,
-                    siteName: 'Himalayan Ama',
-                    images: [flatImage, ...previousImages],
-                    type: 'website',
-                },
-                twitter: {
-                    card: 'summary_large_image',
-                    title: flat.flatName,
-                    description: flat.description,
-                    images: [flatImage],
-                },
-            }
-        }
-    } catch (error) {
-        console.error('Error generating metadata for apartment:', error)
-    }
+    const title = `${flat.flatName} in Pokhara`
+    const description = toMetaDescription(`Stay at ${flat.flatName}, ${flat.location}. Self-catering, with a kitchen, free Wi-Fi and a BBQ yard, from NPR ${flat.price.toLocaleString("en-IN")} a night.`)
+    const url = `https://himalayanaama.com/apartments/${flat._id}`
+    const images = [getOwnPhotos(flat.imagesUri)[0] ?? '/og-image.jpg']
 
     return {
-        title: 'Luxury Apartment | Himalayan Ama',
+        title,
+        description,
+        alternates: { canonical: url },
+        openGraph: { title, description, url, siteName: SITE_NAME, images, type: 'website' },
+        twitter: { card: 'summary_large_image', title, description, images },
     }
 }
 
-export default async function Page({ params }: Props) {
-    const slug = (await params).slug
-    let flat = null
+export default async function Page({ params, searchParams }: Props) {
+    const [{ slug }] = await Promise.all([params, searchParams])
+    const flat = await getFlat(slug)
+    if (!flat) notFound()
 
-    try {
-        const { data } = await axiosInstance.get(`/api/v1/flats/${slug}`)
-        if (data.success && data.flat) {
-            flat = data.flat
-        }
-    } catch (error) {
-        console.error('Error fetching apartment for JSON-LD:', error)
-    }
-
-    const apartmentSchema = flat ? getApartmentSchema(flat) : null
     const breadcrumbSchema = getBreadcrumbSchema([
         { name: "Home", item: "/" },
         { name: "Apartments", item: "/apartments" },
-        { name: flat?.flatName || "Apartment Detail", item: `/apartments/${slug}` }
+        { name: flat.flatName, item: `/apartments/${flat._id}` }
     ])
 
     return (
         <>
-            {apartmentSchema && <JsonLd data={apartmentSchema} />}
+            <JsonLd data={getApartmentSchema(flat)} />
             <JsonLd data={breadcrumbSchema} />
             <Suspense>
-                <ApartmentDetailClient />
+                <ApartmentDetailClient key={flat._id} initialFlat={flat} />
             </Suspense>
         </>
     )

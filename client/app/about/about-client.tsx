@@ -50,6 +50,7 @@ export default function AboutPageClient() {
         title="About Himalayan Aama"
         description="A home away from home in Lakeside, Pokhara, since 2020."
         image="https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=2071&auto=format&fit=crop"
+        imageAlt="Snow peaks of the Himalaya above a hillside stupa"
       />
 
       {/* Intro */}

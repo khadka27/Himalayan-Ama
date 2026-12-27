@@ -57,9 +57,9 @@ export function Header({ overlay = false }: { overlay?: boolean }) {
       style={{ top: "var(--banner-height, 0px)" }}
     >
       <div className="container-page flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="flex items-baseline gap-2 shrink-0" aria-label="Himalayan Ama, home">
+        <Link href="/" className="flex items-baseline gap-2 shrink-0" aria-label="Himalayan Aama, home">
           <span className={cn("font-serif text-[1.35rem] font-medium leading-none tracking-[-0.02em] transition-colors", clear ? "text-white" : "text-ink")}>
-            Himalayan Ama
+            Himalayan Aama
           </span>
         </Link>
 

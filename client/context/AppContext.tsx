@@ -11,6 +11,7 @@ export interface Flat {
   price: number
   isActive: boolean
   imagesUri: string[]
+  description?: string
   createdAt?: string
   updatedAt?: string
 }

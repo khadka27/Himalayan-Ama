@@ -33,7 +33,7 @@ export function FloatingActions() {
 
     const openWhatsApp = () => {
         const phoneNumber = "9779816685279"
-        const message = "Hello, I'm interested in renting an apartment at Himalayan Ama. Could you please provide more information?"
+        const message = "Hello, I'm interested in renting an apartment at Himalayan Aama. Could you please provide more information?"
         const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
         window.open(url, "_blank")
     }

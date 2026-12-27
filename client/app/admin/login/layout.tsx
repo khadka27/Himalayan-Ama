@@ -2,8 +2,8 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Admin Login - Himalayan Ama",
-  description: "Admin login portal for Himalayan Ama apartment management",
+  title: "Admin Login",
+  description: "Admin login portal for Himalayan Aama apartment management",
 }
 
 export default function AdminLoginLayout({

@@ -140,7 +140,7 @@ async function seedAdmin() {
 async function seedBanner() {
     const banner = await Banner.findOne();
     // Only replace the auto-created default; never overwrite a banner edited in the admin panel.
-    const DEFAULT_TEXTS = ["Welcome to Himalayan Yogii!", "Welcome to Himalayan Ama"];
+    const DEFAULT_TEXTS = ["Welcome to Himalayan Yogii!", "Welcome to Himalayan Ama", "Welcome to Himalayan Aama"];
     if (banner && DEFAULT_TEXTS.includes(banner.bannerText)) {
         Object.assign(banner, bannerData);
         await banner.save();

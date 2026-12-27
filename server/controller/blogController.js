@@ -1,6 +1,4 @@
 const blogServices = require("../service/blogServices")
-const path = require('path');
-const { exec } = require('child_process');
 
 exports.getAllBlogs = async (req, res) => {
     try {
@@ -62,20 +60,6 @@ exports.addBlog = async (req, res) => {
         const result = await blogServices.addBlog(blogData, banner);
 
         if (result.success) {
-            // Trigger sitemap generation (assuming same script works or needs update - keeping it for now)
-            const scriptPath = path.join(__dirname, '../../client/scripts/generate-sitemap.js');
-            exec(`node "${scriptPath}"`, (error, stdout, stderr) => {
-                if (error) {
-                    console.error(`Error generating sitemap: ${error.message}`);
-                    return;
-                }
-                if (stderr) {
-                    console.error(`Sitemap generation stderr: ${stderr}`);
-                    return;
-                }
-                console.log(`Sitemap generated: ${stdout}`);
-            });
-
             return res.status(200).json(result || { success: true, message: "Blog added" })
         }
         return res.status(404).json(result || { success: false, message: "Blog not added" })

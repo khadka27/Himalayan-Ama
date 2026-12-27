@@ -1,5 +1,5 @@
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://himalayanaama.com";
-export const SITE_NAME = "Himalayan Ama";
+export const SITE_NAME = "Himalayan Aama";
 export const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND || "http://localhost:8000";
 
 export interface FlatItem {
@@ -26,16 +26,15 @@ export interface BlogItem {
     publishDate?: string;
     createdAt?: string;
     updatedAt?: string;
-    author?: {
-        authorName?: string;
-    };
+    author?: string | { authorName?: string };
 }
 
-export interface ReviewItem {
-    userName?: string;
-    review?: string;
-    rating?: number;
-    createdAt?: string;
+/** Shortens text to what search engines show for a description (160 characters), ending on a whole word. */
+export function toMetaDescription(text: string, max = 160): string {
+    const clean = text.replace(/\s+/g, " ").trim();
+    if (clean.length <= max) return clean;
+    const cut = clean.slice(0, max); // one more than fits, so a word ending exactly at the limit survives
+    return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:.\u2013\u2014-]+$/, "")}…`;
 }
 
 export function getImageUrl(path?: string): string {
@@ -44,33 +43,39 @@ export function getImageUrl(path?: string): string {
     return `${BACKEND_URL}/images/${path}`;
 }
 
+/** Photos of our own places only: stock pictures must not be presented to search engines as the apartment. */
+export function getOwnPhotos(paths?: string[]): string[] {
+    return (paths || []).map(getImageUrl).filter((url) => !url.startsWith("https://images.unsplash.com/"));
+}
+
 export function getLodgingBusinessSchema() {
     return {
         "@context": "https://schema.org",
         "@type": "LodgingBusiness",
         "@id": `${SITE_URL}/#lodging`,
         "name": SITE_NAME,
-        "alternateName": "Himalayan Ama Luxury Apartments",
-        "description": "Experience luxury living at Himalayan Ama. We offer premium apartment rentals in Pokhara Waterfall, providing comfort, style, and authentic Nepalese hospitality.",
+        "alternateName": ["Himalayan Aama Apartment", "Himalayan Ama"],
+        "description": "Experience luxury living at Himalayan Aama. We offer premium apartment rentals in Lakeside, Pokhara, providing comfort, style, and authentic Nepalese hospitality.",
         "url": SITE_URL,
         "telephone": "+977-9816685279",
         "email": "info@himalayanaama.com",
-        "logo": `${SITE_URL}/favicon-32x32.png`,
+        "logo": `${SITE_URL}/android-chrome-512x512.png`,
         "image": `${SITE_URL}/og-image.jpg`,
         "priceRange": "$$",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Pokhara Waterfall Area",
+            "streetAddress": "Street No. 16, Lakeside",
             "addressLocality": "Pokhara",
-            "addressRegion": "Kaski",
+            "addressRegion": "Gandaki Province",
             "postalCode": "33700",
             "addressCountry": "NP"
         },
         "geo": {
             "@type": "GeoCoordinates",
-            "latitude": "28.1923",
-            "longitude": "83.9745"
+            "latitude": 28.2297043,
+            "longitude": 83.9399961
         },
+        "hasMap": "https://www.google.com/maps?cid=17690292121393195745",
         "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": [
@@ -86,16 +91,11 @@ export function getLodgingBusinessSchema() {
             "closes": "23:59"
         },
         "amenityFeature": [
-            { "@type": "LocationFeatureSpecification", "name": "Free High-Speed Wi-Fi", "value": true },
-            { "@type": "LocationFeatureSpecification", "name": "Mountain Views", "value": true },
-            { "@type": "LocationFeatureSpecification", "name": "Fully Equipped Kitchen", "value": true },
-            { "@type": "LocationFeatureSpecification", "name": "24/7 Concierge Service", "value": true },
-            { "@type": "LocationFeatureSpecification", "name": "Private Balcony", "value": true },
-            { "@type": "LocationFeatureSpecification", "name": "Housekeeping", "value": true }
-        ],
-        "sameAs": [
-            "https://facebook.com/himalayanama",
-            "https://instagram.com/himalayanama"
+            { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Kitchen", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "BBQ yard", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Yoga hall access", "value": true },
+            { "@type": "LocationFeatureSpecification", "name": "Hot shower", "value": true }
         ]
     };
 }
@@ -113,7 +113,7 @@ export function getWebsiteSchema() {
             "name": SITE_NAME,
             "logo": {
                 "@type": "ImageObject",
-                "url": `${SITE_URL}/favicon-32x32.png`
+                "url": `${SITE_URL}/android-chrome-512x512.png`
             }
         }
     };
@@ -126,7 +126,7 @@ export function getOrganizationSchema() {
         "@id": `${SITE_URL}/#organization`,
         "name": SITE_NAME,
         "url": SITE_URL,
-        "logo": `${SITE_URL}/favicon-32x32.png`,
+        "logo": `${SITE_URL}/android-chrome-512x512.png`,
         "contactPoint": {
             "@type": "ContactPoint",
             "telephone": "+977-9816685279",
@@ -152,8 +152,8 @@ export function getBreadcrumbSchema(items: { name: string; item: string }[]) {
 
 export function getApartmentSchema(flat: FlatItem) {
     if (!flat) return null;
-    const images = (flat.imagesUri || []).map((img: string) => getImageUrl(img));
-    if (images.length === 0) images.push(`${SITE_URL}/og-image.jpg`);
+    const images = getOwnPhotos(flat.imagesUri);
+    const price = flat.price ?? flat.rate;
 
     return {
         "@context": "https://schema.org",
@@ -161,22 +161,23 @@ export function getApartmentSchema(flat: FlatItem) {
         "@id": `${SITE_URL}/apartments/${flat._id || flat.slug || ''}#apartment`,
         "name": flat.flatName || "Luxury Apartment",
         "description": flat.description || `Luxury apartment ${flat.flatName || ''} in Pokhara.`,
-        "image": images,
+        ...(images.length > 0 && { "image": images }),
         "url": `${SITE_URL}/apartments/${flat._id || flat.slug || ''}`,
         "address": {
             "@type": "PostalAddress",
-            "addressLocality": flat.location || "Pokhara",
-            "addressRegion": "Kaski",
+            "streetAddress": flat.location,
+            "addressLocality": "Pokhara",
+            "addressRegion": "Gandaki Province",
             "addressCountry": "NP"
         },
         "numberOfRooms": flat.bedrooms || flat.rooms || 1,
-        "offers": {
+        ...(price != null && { "offers": {
             "@type": "Offer",
-            "price": flat.price || flat.rate || "100",
+            "price": price,
             "priceCurrency": flat.currency || "NPR",
             "availability": "https://schema.org/InStock",
             "url": `${SITE_URL}/apartments/${flat._id || flat.slug || ''}`
-        }
+        } })
     };
 }
 
@@ -185,7 +186,7 @@ export function getApartmentsListSchema(flats: FlatItem[]) {
         "@context": "https://schema.org",
         "@type": "ItemList",
         "name": "Luxury Apartments Portfolio",
-        "description": "Collection of luxury residences and apartments in Pokhara Waterfall by Himalayan Ama.",
+        "description": "Collection of luxury residences and apartments in Lakeside, Pokhara by Himalayan Aama.",
         "itemListElement": (flats || []).map((flat, index) => ({
             "@type": "ListItem",
             "position": index + 1,
@@ -197,7 +198,7 @@ export function getApartmentsListSchema(flats: FlatItem[]) {
 
 export function getBlogPostingSchema(blog: BlogItem) {
     if (!blog) return null;
-    const bannerImage = getImageUrl(blog.bannerImageURI);
+    const images = blog.bannerImageURI ? getOwnPhotos([blog.bannerImageURI]) : [];
 
     return {
         "@context": "https://schema.org",
@@ -205,19 +206,19 @@ export function getBlogPostingSchema(blog: BlogItem) {
         "@id": `${SITE_URL}/blog/${blog.slug || ''}#article`,
         "headline": blog.title || "Article",
         "description": blog.shortDescription || blog.subtitle || blog.title,
-        "image": [bannerImage],
-        "datePublished": blog.publishDate || blog.createdAt || new Date().toISOString(),
-        "dateModified": blog.updatedAt || blog.publishDate || blog.createdAt || new Date().toISOString(),
+        ...(images.length > 0 && { "image": images }),
+        "datePublished": blog.publishDate || blog.createdAt,
+        "dateModified": blog.updatedAt || blog.publishDate || blog.createdAt,
         "author": {
             "@type": "Person",
-            "name": blog.author?.authorName || "Himalayan Ama Team"
+            "name": (typeof blog.author === "string" ? blog.author : blog.author?.authorName) || "Himalayan Aama Team"
         },
         "publisher": {
             "@type": "Organization",
             "name": SITE_NAME,
             "logo": {
                 "@type": "ImageObject",
-                "url": `${SITE_URL}/favicon-32x32.png`
+                "url": `${SITE_URL}/android-chrome-512x512.png`
             }
         },
         "mainEntityOfPage": {
@@ -231,7 +232,7 @@ export function getBlogListSchema(blogs: BlogItem[]) {
     return {
         "@context": "https://schema.org",
         "@type": "Blog",
-        "name": "Himalayan Ama Journal",
+        "name": "Himalayan Aama Journal",
         "description": "Travel guides, local stories, and insights into luxury living in Pokhara, Nepal.",
         "url": `${SITE_URL}/blog`,
         "blogPost": (blogs || []).map(blog => getBlogPostingSchema(blog))
@@ -248,41 +249,6 @@ export function getFAQSchema(faqs: { question: string; answer: string }[]) {
             "acceptedAnswer": {
                 "@type": "Answer",
                 "text": faq.answer
-            }
-        }))
-    };
-}
-
-export function getAggregateRatingSchema(reviews: ReviewItem[]) {
-    const total = reviews.length;
-    if (total === 0) return null;
-    const sum = reviews.reduce((acc, curr) => acc + (curr.rating || 5), 0);
-    const avg = (sum / total).toFixed(1);
-
-    return {
-        "@context": "https://schema.org",
-        "@type": "LodgingBusiness",
-        "name": SITE_NAME,
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": avg,
-            "reviewCount": total,
-            "bestRating": "5",
-            "worstRating": "1"
-        },
-        "review": reviews.map(rev => ({
-            "@type": "Review",
-            "author": {
-                "@type": "Person",
-                "name": rev.userName || "Guest"
-            },
-            "datePublished": rev.createdAt || new Date().toISOString(),
-            "reviewBody": rev.review || "",
-            "reviewRating": {
-                "@type": "Rating",
-                "ratingValue": rev.rating || 5,
-                "bestRating": "5",
-                "worstRating": "1"
             }
         }))
     };

@@ -12,12 +12,14 @@ export default function Hero({
   title,
   description,
   image,
+  imageAlt = "",
 }: {
   badge?: React.ReactNode
   title?: React.ReactNode
   description?: string
   isReview?: boolean
   image?: string
+  imageAlt?: string
 }) {
   return (
     <section className="border-b border-hairline bg-paper pt-24 sm:pt-28">
@@ -34,7 +36,7 @@ export default function Hero({
       {image && (
         <div className="container-page pb-10 sm:pb-14">
           <Reveal delay={0.15} className="frame relative aspect-[16/7] sm:aspect-[16/6]">
-            <Image src={image} alt="" fill priority sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
+            <Image src={image} alt={imageAlt} fill priority sizes="(min-width: 1152px) 1152px, 100vw" className="object-cover" />
           </Reveal>
         </div>
       )}

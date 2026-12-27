@@ -149,13 +149,13 @@ export function InquiriesSection() {
                     selected && (
                         <>
                             <a
-                                href={`mailto:${selected.email}?subject=${encodeURIComponent("Re: your message to Himalayan Ama")}&body=${encodeURIComponent(`Hi ${selected.name.split(" ")[0]},\n\n\n\n> ${selected.message.replace(/\n/g, "\n> ")}`)}`}
+                                href={`mailto:${selected.email}?subject=${encodeURIComponent("Re: your message to Himalayan Aama")}&body=${encodeURIComponent(`Hi ${selected.name.split(" ")[0]},\n\n\n\n> ${selected.message.replace(/\n/g, "\n> ")}`)}`}
                                 className="btn-primary"
                             >
                                 <Mail className="h-4 w-4" /> Reply by email
                             </a>
                             {whatsappHref(selected.phone) && (
-                                <a href={whatsappHref(selected.phone, `Hi ${selected.name.split(" ")[0]}, thanks for your message to Himalayan Ama.`)!} target="_blank" rel="noopener noreferrer" className="btn-quiet">
+                                <a href={whatsappHref(selected.phone, `Hi ${selected.name.split(" ")[0]}, thanks for your message to Himalayan Aama.`)!} target="_blank" rel="noopener noreferrer" className="btn-quiet">
                                     <MessageSquare className="h-4 w-4" /> WhatsApp
                                 </a>
                             )}

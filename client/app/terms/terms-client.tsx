@@ -15,7 +15,7 @@ export default function TermsPageClient() {
             {/* Hero */}
             <Hero
                 title="Terms of Use"
-                description="Please read these terms and conditions carefully before booking your stay with Himalayan Ama."
+                description="Please read these terms and conditions carefully before booking your stay with Himalayan Aama."
             />
 
             {/* Main Title Section (H1) */}
@@ -25,7 +25,7 @@ export default function TermsPageClient() {
             Before you book
                     </h2>
                     <p className="text-xl text-ink-2 leading-relaxed">
-                        Welcome to Himalayan Ama, a private self-catering 1BHK apartment in Lakeside Pokhara, designed for travelers seeking a peaceful, comfortable, and home-like stay near Phewa Lake. By using our website and submitting a booking request, you agree to the following terms and conditions.
+                        Welcome to Himalayan Aama, a private self-catering 1BHK apartment in Lakeside Pokhara, designed for travelers seeking a peaceful, comfortable, and home-like stay near Phewa Lake. By using our website and submitting a booking request, you agree to the following terms and conditions.
                     </p>
                 </div>
             </section>
@@ -41,7 +41,7 @@ export default function TermsPageClient() {
                         </div>
                         <div className="space-y-4 text-gray-600 text-lg leading-relaxed font-medium">
                             <p>
-                                Himalayan Ama provides a fully furnished apartment stay in Pokhara with kitchen facilities, BBQ space, and a private living environment suitable for couples, small families, and long stays.
+                                Himalayan Aama provides a fully furnished apartment stay in Pokhara with kitchen facilities, BBQ space, and a private living environment suitable for couples, small families, and long stays.
                             </p>
                             <p>
                                 Booking requests can be made through our website. All bookings are subject to availability and admin confirmation.
@@ -79,12 +79,12 @@ export default function TermsPageClient() {
                         <div className="space-y-4 bg-paper-2 p-6 rounded-md border border-hairline">
                             <h3 className="text-xl font-bold text-gray-900">Transfer to Another Guest</h3>
                             <p className="text-gray-600 leading-relaxed font-medium text-base">
-                                If a guest is unable to stay, they may transfer their booking to a friend, family member, or known person. The guest must inform Himalayan Ama in advance with the updated guest details. The new guest must follow all booking terms, house rules, and identification requirements. This option allows flexibility while maintaining the non-refundable booking policy.
+                                If a guest is unable to stay, they may transfer their booking to a friend, family member, or known person. The guest must inform Himalayan Aama in advance with the updated guest details. The new guest must follow all booking terms, house rules, and identification requirements. This option allows flexibility while maintaining the non-refundable booking policy.
                             </p>
                         </div>
 
                         <p className="text-gray-600 italic text-base font-medium">
-                            Himalayan Ama reserves the right to refuse or cancel bookings that violate policies or local regulations.
+                            Himalayan Aama reserves the right to refuse or cancel bookings that violate policies or local regulations.
                         </p>
                     </section>
 
@@ -128,7 +128,7 @@ export default function TermsPageClient() {
                             <h2 className="font-serif text-2xl font-medium sm:text-3xl">4. Limitation of Liability</h2>
                         </div>
                         <p className="text-lg text-gray-600 font-medium leading-relaxed">
-                            Himalayan Ama is not responsible for:
+                            Himalayan Aama is not responsible for:
                         </p>
                         <ul className="space-y-3 text-base text-gray-700 font-medium">
                             <li className="flex items-center gap-3">
@@ -154,7 +154,7 @@ export default function TermsPageClient() {
                         <section className="border-t border-hairline py-10 space-y-4">
                             <h2 className="font-serif text-2xl font-medium sm:text-3xl">5. Intellectual Property</h2>
                             <p className="text-gray-600 leading-relaxed font-medium text-base">
-                                All website content including images, text, and branding is the property of Himalayan Ama and is protected by copyright laws. Unauthorized use or reproduction is strictly prohibited.
+                                All website content including images, text, and branding is the property of Himalayan Aama and is protected by copyright laws. Unauthorized use or reproduction is strictly prohibited.
                             </p>
                         </section>
 
@@ -175,7 +175,7 @@ export default function TermsPageClient() {
                         <section className="border-t border-hairline py-10 space-y-4">
                             <h2 className="font-serif text-2xl font-medium sm:text-3xl">7. Changes to Terms</h2>
                             <p className="text-gray-600 leading-relaxed font-medium text-base">
-                                Himalayan Ama reserves the right to update or modify these terms at any time. Continued use of the website indicates acceptance of the updated terms.
+                                Himalayan Aama reserves the right to update or modify these terms at any time. Continued use of the website indicates acceptance of the updated terms.
                             </p>
                         </section>
 

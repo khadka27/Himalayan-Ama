@@ -21,7 +21,7 @@ import { ApartmentBookingModal } from "@/components/apartment-booking-modal"
 import { FlatCard, FlatGridSkeleton } from "@/components/flat-card"
 import { StaySearch } from "@/components/stay-search"
 import { Reveal } from "@/components/ui/reveal"
-import { useApp } from "@/context/AppContext"
+import { useApp, type Flat } from "@/context/AppContext"
 import { googleRating, googleReviews } from "@/lib/google-reviews"
 
 const u = (id: string, w = 2000) => `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`
@@ -50,8 +50,11 @@ function Stars({ className = "h-4 w-4" }: { className?: string }) {
   )
 }
 
-export default function HomePage() {
-  const { flats, offers, isLoadingFlats } = useApp()
+export default function HomePage({ initialFlats }: { initialFlats: Flat[] }) {
+  const { flats: loadedFlats, offers, isLoadingFlats: isFetchingFlats } = useApp()
+  // Show the server-rendered list until the browser has fetched its own.
+  const flats = loadedFlats.length > 0 ? loadedFlats : initialFlats
+  const isLoadingFlats = isFetchingFlats && flats.length === 0
   const [isBookingOpen, setIsBookingOpen] = useState(false)
   const [selectedFlat, setSelectedFlat] = useState<any | null>(null)
 
@@ -267,7 +270,7 @@ export default function HomePage() {
 
       {/* ---------- Closing CTA over photo ---------- */}
       <section className="relative overflow-hidden bg-night">
-        <Image src={u("photo-1560448204-e02f11c3d0e2", 2000)} alt="" fill sizes="100vw" className="object-cover opacity-35" loading="lazy" />
+        <Image src={u("photo-1560448204-e02f11c3d0e2", 2000)} alt="Apartment living room" fill sizes="100vw" className="object-cover opacity-35" loading="lazy" />
         <div className="container-page relative py-20 md:py-28">
           <h2 className="max-w-2xl font-serif text-4xl font-medium leading-[1.05] tracking-[-0.02em] !text-white sm:text-5xl">
             Pick your dates. We&apos;ll have the kettle on.

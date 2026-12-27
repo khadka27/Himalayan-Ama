@@ -1,88 +1,59 @@
-import { Metadata, ResolvingMetadata } from 'next'
+import { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import BlogDetailClient from './blog-detail-client'
-import axiosInstance from '@/services/axios-instance'
 import JsonLd from '@/components/seo/json-ld'
-import { getBlogPostingSchema, getBreadcrumbSchema } from '@/lib/seo'
+import { getBlog } from '@/lib/api'
+import { toBlog } from '@/lib/blog'
+import { getBlogPostingSchema, getBreadcrumbSchema, getImageUrl, SITE_NAME, toMetaDescription } from '@/lib/seo'
 
 type Props = {
     params: Promise<{ slug: string }>
 }
 
-export async function generateMetadata(
-    { params }: Props,
-    parent: ResolvingMetadata
-): Promise<Metadata> {
-    const slug = (await params).slug
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const raw = await getBlog((await params).slug)
+    if (!raw) notFound()
 
-    try {
-        const { data } = await axiosInstance.get(`/api/v1/blog/getBlog?slug=${slug}`)
-
-        if (data.success && data.blog) {
-            const blog = data.blog
-            const previousImages = (await parent).openGraph?.images || []
-            const BACKEND = process.env.NEXT_PUBLIC_BACKEND || "http://localhost:4000";
-            const blogImage = blog.bannerImageURI
-                ? (blog.bannerImageURI.startsWith("http") ? blog.bannerImageURI : `${BACKEND}/images/${blog.bannerImageURI}`)
-                : "https://himalayanaama.com/og-image.jpg";
-
-            return {
-                title: blog.title,
-                description: blog.shortDescription || blog.subtitle || "Read the latest from Himalayan Ama journal.",
-                alternates: {
-                    canonical: `https://himalayanaama.com/blog/${slug}`,
-                },
-                openGraph: {
-                    title: blog.title,
-                    description: blog.shortDescription || blog.subtitle,
-                    url: `https://himalayanaama.com/blog/${slug}`,
-                    siteName: 'Himalayan Ama',
-                    images: [blogImage, ...previousImages],
-                    type: 'article',
-                    publishedTime: blog.publishDate || blog.createdAt,
-                    authors: [blog.author?.authorName || 'Himalayan Ama'],
-                },
-                twitter: {
-                    card: 'summary_large_image',
-                    title: blog.title,
-                    description: blog.shortDescription || blog.subtitle,
-                    images: [blogImage],
-                },
-            }
-        }
-    } catch (error) {
-        console.error('Error generating metadata for blog:', error)
-    }
+    const blog = toBlog(raw)
+    const description = toMetaDescription(blog.excerpt || blog.subtitle || `Read the latest from the ${SITE_NAME} journal.`)
+    const url = `https://himalayanaama.com/blog/${blog.slug}`
+    const images = [blog.image_url ? getImageUrl(blog.image_url) : '/og-image.jpg']
+    // Leave the site name off when it would push the title past what search results show.
+    const fitsSiteName = `${blog.title} | ${SITE_NAME}`.length <= 60
 
     return {
-        title: 'Blog Post | Himalayan Ama',
+        title: fitsSiteName ? blog.title : { absolute: blog.title },
+        description,
+        alternates: { canonical: url },
+        openGraph: {
+            title: blog.title,
+            description,
+            url,
+            siteName: SITE_NAME,
+            images,
+            type: 'article',
+            publishedTime: blog.created_at,
+            authors: [blog.author],
+        },
+        twitter: { card: 'summary_large_image', title: blog.title, description, images },
     }
 }
 
 export default async function Page({ params }: Props) {
-    const slug = (await params).slug
-    let blog = null
+    const raw = await getBlog((await params).slug)
+    if (!raw) notFound()
 
-    try {
-        const { data } = await axiosInstance.get(`/api/v1/blog/getBlog?slug=${slug}`)
-        if (data.success && data.blog) {
-            blog = data.blog
-        }
-    } catch (error) {
-        console.error('Error fetching blog for JSON-LD:', error)
-    }
-
-    const blogSchema = blog ? getBlogPostingSchema(blog) : null
     const breadcrumbSchema = getBreadcrumbSchema([
         { name: "Home", item: "/" },
         { name: "Journal", item: "/blog" },
-        { name: blog?.title || "Article", item: `/blog/${slug}` }
+        { name: raw.title, item: `/blog/${raw.slug}` }
     ])
 
     return (
         <>
-            {blogSchema && <JsonLd data={blogSchema} />}
+            <JsonLd data={getBlogPostingSchema(raw)} />
             <JsonLd data={breadcrumbSchema} />
-            <BlogDetailClient />
+            <BlogDetailClient blog={toBlog(raw)} />
         </>
     )
 }

@@ -8,62 +8,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { BlogGridSkeleton } from "@/components/skeletons/blog-card-skeleton";
 import axiosInstance from "@/services/axios-instance";
+import { formatBlogDate, toBlogSummary, type BlogSummary } from "@/lib/blog";
 import { toast } from "sonner";
 import Hero from "@/components/hero";
 import { Reveal } from "@/components/ui/reveal";
 
-interface Blog {
-  image_url: any;
-  id: number;
-  title: string;
-  subtitle: string;
-  description: string;
-  excerpt: string;
-  author: string;
-  content: Array<{
-    heading: string;
-    paragraph: string;
-  }>;
-  conclusion: string;
-  is_active: boolean;
-  slug: string;
-  image?: string;
-  category?: string;
-  created_at?: string;
-  read_time?: string;
-}
-
-export default function BlogPage() {
+export default function BlogPage({ initialBlogs }: { initialBlogs: BlogSummary[] }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [blogs, setBlogs] = useState<Blog[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [blogs, setBlogs] = useState<BlogSummary[]>(initialBlogs);
+  const [isLoading, setIsLoading] = useState(initialBlogs.length === 0);
 
+  // Only needed when the server had no articles to render (e.g. the API was down).
   useEffect(() => {
+    if (initialBlogs.length > 0) return;
     const fetchBlogs = async () => {
       try {
         setIsLoading(true);
         const { data } = await axiosInstance.get("/api/v1/blog/getPublishedBlogs");
 
         if (typeof data === "object" && data !== null && data.success && Array.isArray(data.blogs)) {
-          console.log("Fetched blogs:", data.blogs);
-          const mappedBlogs = data.blogs.map((blog: any) => ({
-            id: blog._id,
-            title: blog.title,
-            excerpt: blog.shortDescription || blog.excerpt || "",
-            image_url: blog.bannerImageURI,
-            author: typeof blog.author === "string" ? blog.author : (blog.author?.authorName || "Himalayan Aama"),
-            category: blog.category,
-            slug: blog.slug,
-            created_at: blog.publishDate || blog.createdAt,
-            is_active: blog.isActive,
-            subtitle: blog.subtitle || "",
-            description: blog.description || "",
-            content: blog.content || [],
-            conclusion: blog.conclusion || "",
-            read_time: "5 Min Read"
-          }));
-          setBlogs(mappedBlogs);
+          setBlogs(data.blogs.map(toBlogSummary));
         } else {
           console.warn("Backend API returned non-JSON or invalid format.");
           setBlogs([]);
@@ -77,7 +42,7 @@ export default function BlogPage() {
     };
 
     fetchBlogs();
-  }, []);
+  }, [initialBlogs]);
 
   const filteredPosts = blogs.filter((post) => {
     const matchesSearch =
@@ -130,7 +95,7 @@ export default function BlogPage() {
                 <div className="frame relative aspect-[3/2]">
                   <Image
                     src={blogImage}
-                    alt=""
+                    alt={post.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
@@ -149,7 +114,7 @@ export default function BlogPage() {
                 <p className="mt-4 text-sm text-ink-3">
                   {post.author}
                   {post.created_at &&
-                    ` · ${new Date(post.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`}
+                    ` · ${formatBlogDate(post.created_at, "short")}`}
                 </p>
               </Link>
             </li>

@@ -30,7 +30,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           >
             <Menu className="h-5 w-5" />
           </button>
-          <span className="font-serif text-lg font-medium text-ink">Himalayan Ama</span>
+          <span className="font-serif text-lg font-medium text-ink">Himalayan Aama</span>
         </header>
 
         <main className="w-full flex-1">{children}</main>

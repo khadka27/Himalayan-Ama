@@ -4,8 +4,8 @@ import JsonLd from '@/components/seo/json-ld'
 import { getBreadcrumbSchema, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
-    title: "About Himalayan Aama | Self-Catering 1BHK Apartment in Lakeside Pokhara",
-    description: "Welcome to Himalayan Aama, a peaceful self-catering 1BHK apartment in Lakeside, Pokhara near Phewa Lake. Enjoy privacy, fully furnished kitchen, and outdoor BBQ area.",
+    title: "About Our Lakeside Pokhara Apartment",
+    description: "Himalayan Aama is a peaceful self-catering 1BHK apartment in Lakeside, Pokhara, near Phewa Lake, with a furnished kitchen and an outdoor BBQ area.",
     alternates: {
         canonical: "https://himalayanaama.com/about",
     },

@@ -29,7 +29,7 @@ export function Footer() {
       <div className="container-page py-14 md:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="font-serif text-3xl font-medium tracking-[-0.02em] text-white">Himalayan Ama</p>
+            <p className="font-serif text-3xl font-medium tracking-[-0.02em] text-white">Himalayan Aama</p>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/70">
               A self-catering one-bedroom apartment on Street No. 16, Lakeside, a short walk from Phewa Lake.
               Your own kitchen, an open yard and a BBQ grill.
@@ -78,7 +78,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex flex-col gap-4 border-t border-night-line pt-6 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Himalayan Ama, Pokhara</p>
+          <p>© {new Date().getFullYear()} Himalayan Aama, Pokhara</p>
           <ul className="flex gap-5">
             {social.map((s) => (
               <li key={s.label}>

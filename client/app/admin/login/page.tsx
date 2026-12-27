@@ -51,7 +51,7 @@ export default function AdminLogin() {
         </Link>
 
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
-          <p className="font-serif text-2xl font-medium text-ink">Himalayan Ama</p>
+          <p className="font-serif text-2xl font-medium text-ink">Himalayan Aama</p>
           <h1 className="mt-8 font-serif text-4xl font-medium tracking-[-0.02em] text-ink">Sign in</h1>
           <p className="mt-2 text-[15px] text-ink-2">Manage bookings, apartments and the website.</p>
 
