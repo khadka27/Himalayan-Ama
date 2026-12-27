@@ -10,6 +10,7 @@ import { toast } from "sonner"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { Label } from "@/components/ui/label"
 import { Header } from "@/components/layout/header"
+import { ListingScores } from "@/components/listing-scores"
 import Hero from "@/components/hero"
 import { Reveal } from "@/components/ui/reveal"
 import { useApp } from "@/context/AppContext"
@@ -172,6 +173,13 @@ export default function ReviewsPageClient() {
         description="What travelers say about their stay at Himalayan Aama: a comfortable, home-like apartment in Lakeside, Pokhara."
       />
 
+      {/* Scores on other sites */}
+      <section className="border-b border-hairline py-10" aria-label="Our scores on other sites">
+        <div className="container-page">
+          <ListingScores />
+        </div>
+      </section>
+
       {/* Filters */}
       <section className="border-b border-hairline">
         <div className="container-page flex flex-col gap-4 py-5 md:flex-row md:items-center md:justify-between">
@@ -205,7 +213,7 @@ export default function ReviewsPageClient() {
                 <div className="mt-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[15px]">
                   <p>
                     <span className="font-medium text-ink">{review.name}</span>
-                    <span className="text-ink-3"> · {review.dateText}</span>
+                    <span className="text-ink-3"> · Google review</span>
                   </p>
                   <a href={review.googleUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-sm text-ink-2 hover:text-accent-700">
                     Read on Google <ExternalLink className="h-3.5 w-3.5" />

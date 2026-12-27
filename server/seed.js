@@ -48,7 +48,7 @@ const daysFromNow = (n) => {
 const flatsData = [
     {
         flatName: "Aama 1BHK Apartment",
-        location: "Street No. 16, Lakeside, Pokhara",
+        location: "Street No. 10, Lakeside, Pokhara",
         price: 3500,
         isActive: true,
         imagesUri: [
@@ -60,7 +60,7 @@ const flatsData = [
     },
     {
         flatName: "Garden 1BHK with BBQ Yard",
-        location: "Street No. 16, Lakeside, Pokhara",
+        location: "Street No. 10, Lakeside, Pokhara",
         price: 3200,
         isActive: true,
         imagesUri: [
@@ -71,7 +71,7 @@ const flatsData = [
     },
     {
         flatName: "Upper Floor 1BHK",
-        location: "Street No. 16, Lakeside, Pokhara",
+        location: "Street No. 10, Lakeside, Pokhara",
         price: 3800,
         isActive: true,
         imagesUri: [

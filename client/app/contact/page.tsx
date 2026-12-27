@@ -5,7 +5,7 @@ import { getBreadcrumbSchema, SITE_URL } from '@/lib/seo'
 
 export const metadata: Metadata = {
     title: "Contact Us in Lakeside, Pokhara",
-    description: "Contact Himalayan Aama for booking inquiries, rates, and availability for our self-catering 1BHK apartment in Street No. 16, Lakeside, Pokhara near Phewa Lake.",
+    description: "Contact Himalayan Aama for booking inquiries, rates, and availability for our self-catering 1BHK apartment in Street No. 10, Lakeside, Pokhara near Phewa Lake.",
     alternates: {
         canonical: "https://himalayanaama.com/contact",
     },

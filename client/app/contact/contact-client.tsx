@@ -125,7 +125,7 @@ export default function ContactPage() {
               </div>
               <div>
                 <dt className="text-sm text-ink-3">Address</dt>
-                <dd className="mt-1 text-lg text-ink">Street No. 16, Lakeside, Pokhara, Nepal</dd>
+                <dd className="mt-1 text-lg text-ink">Street No. 10, Lakeside, Pokhara, Nepal</dd>
                 <dd className="mt-1 text-[15px] text-ink-2">Near Phewa Lake, easy to reach from anywhere in Pokhara.</dd>
               </div>
             </dl>

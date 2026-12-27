@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { listings } from "@/lib/listings"
 
 const explore = [
   { href: "/apartments", label: "Apartments" },
@@ -31,7 +32,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <p className="font-serif text-3xl font-medium tracking-[-0.02em] text-white">Himalayan Aama</p>
             <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/70">
-              A self-catering one-bedroom apartment on Street No. 16, Lakeside, a short walk from Phewa Lake.
+              A self-catering one-bedroom apartment on Street No. 10, Lakeside, a short walk from Phewa Lake.
               Your own kitchen, an open yard and a BBQ grill.
             </p>
             <div className="mt-8 space-y-1.5 text-[15px]">
@@ -46,7 +47,18 @@ export function Footer() {
               <a href="mailto:info@himalayanaama.com" className="block text-white hover:text-white/70">
                 info@himalayanaama.com
               </a>
-              <p className="text-white/70">Street No. 16, Lakeside, Pokhara, Nepal</p>
+              <p className="text-white/70">Street No. 10, Lakeside, Pokhara, Nepal</p>
+              <p className="pt-3 text-white/70">
+                Find us on{" "}
+                {listings.map((l, i) => (
+                  <span key={l.name}>
+                    {i > 0 && " and "}
+                    <a href={l.url} target="_blank" rel="noopener noreferrer" className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                      {l.name}
+                    </a>
+                  </span>
+                ))}
+              </p>
             </div>
           </div>
 

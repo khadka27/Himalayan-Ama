@@ -4,7 +4,7 @@ import { useMemo, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { formatStayRange, money, parseStay, stayNights } from "@/lib/stay"
 import { sharedAmenities } from "@/components/flat-card"
-import { googleRating } from "@/lib/google-reviews"
+import { bookingListing, googleListing } from "@/lib/listings"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
 import { ArrowLeft, Leaf, MapPin, Share2, ShowerHead, Soup, Star } from "lucide-react"
@@ -117,12 +117,17 @@ export default function ApartmentDetailPage({ initialFlat }: { initialFlat: Flat
                 {flat.location}
               </p>
               <h1 className="mt-3 font-serif text-4xl font-medium leading-[1.05] tracking-[-0.02em] sm:text-5xl">{flat.flatName}</h1>
-              <p className="mt-3 inline-flex items-center gap-1.5 text-[15px] text-ink-2">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden />
-                <span className="font-medium text-ink tabular">{googleRating.average.toFixed(1)}</span>
-                <Link href="/reviews" className="underline decoration-ink/20 underline-offset-4 hover:decoration-ink">
-                  {googleRating.count} Google reviews
-                </Link>
+              <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-[15px] text-ink-2">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <Star className="h-4 w-4 fill-amber-400 text-amber-400" aria-hidden />
+                  <span className="font-medium text-ink tabular">{googleListing.score}</span>
+                  <Link href="/reviews" className="underline decoration-ink/20 underline-offset-4 hover:decoration-ink">
+                    {googleListing.reviewCount} Google reviews
+                  </Link>
+                </span>
+                <span className="whitespace-nowrap">
+                  <span className="font-medium text-ink tabular">{bookingListing.score}/10</span> on Booking.com
+                </span>
               </p>
 
               <div className="mt-8 rounded-lg border border-hairline p-6 shadow-lg">

@@ -211,7 +211,7 @@ export default function TermsPageClient() {
                                 <MapPin className="h-6 w-6 text-ink-3 shrink-0" />
                                 <div>
                                     <span className="text-xs text-ink-3 block">Location</span>
-                                    <span className="font-medium text-ink text-base">Street No. 16, Lakeside, Pokhara, Nepal</span>
+                                    <span className="font-medium text-ink text-base">Street No. 10, Lakeside, Pokhara, Nepal</span>
                                 </div>
                             </div>
                         </div>

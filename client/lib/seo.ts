@@ -1,3 +1,5 @@
+import { listings } from "@/lib/listings";
+
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://himalayanaama.com";
 export const SITE_NAME = "Himalayan Aama";
 export const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND || "http://localhost:8000";
@@ -64,7 +66,7 @@ export function getLodgingBusinessSchema() {
         "priceRange": "$$",
         "address": {
             "@type": "PostalAddress",
-            "streetAddress": "Street No. 16, Lakeside",
+            "streetAddress": "Street No. 10, Lakeside",
             "addressLocality": "Pokhara",
             "addressRegion": "Gandaki Province",
             "postalCode": "33700",
@@ -76,6 +78,7 @@ export function getLodgingBusinessSchema() {
             "longitude": 83.9399961
         },
         "hasMap": "https://www.google.com/maps?cid=17690292121393195745",
+        "sameAs": listings.map((l) => l.url),
         "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": [

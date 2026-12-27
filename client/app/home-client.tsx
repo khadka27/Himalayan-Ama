@@ -22,7 +22,9 @@ import { FlatCard, FlatGridSkeleton } from "@/components/flat-card"
 import { StaySearch } from "@/components/stay-search"
 import { Reveal } from "@/components/ui/reveal"
 import { useApp, type Flat } from "@/context/AppContext"
-import { googleRating, googleReviews } from "@/lib/google-reviews"
+import { ListingScores } from "@/components/listing-scores"
+import { googleReviews } from "@/lib/google-reviews"
+import { bookingListing, googleListing } from "@/lib/listings"
 
 const u = (id: string, w = 2000) => `https://images.unsplash.com/${id}?q=80&w=${w}&auto=format&fit=crop`
 
@@ -76,10 +78,10 @@ export default function HomePage({ initialFlats }: { initialFlats: Flat[] }) {
 
           <div className="container-page relative flex h-full flex-col justify-end pb-24 sm:pb-24">
             <Reveal stagger className="max-w-3xl">
-              <Link href="/reviews" className="inline-flex items-center gap-2 text-sm font-medium text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.4)] hover:underline">
+              <Link href="/reviews" className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-white [text-shadow:0_1px_2px_rgb(0_0_0/0.4)] hover:underline">
                 <Stars className="h-3.5 w-3.5" />
-                <span className="tabular">
-                  {googleRating.average.toFixed(1)} · {googleRating.count} Google reviews
+                <span className="whitespace-nowrap tabular">
+                  {googleListing.score} on Google · {bookingListing.score}/10 on Booking.com
                 </span>
               </Link>
               <h1 className="mt-4 max-w-2xl font-serif text-[2.6rem] font-medium leading-[1.02] tracking-[-0.025em] !text-white [text-shadow:0_2px_24px_rgb(0_0_0/0.25)] sm:text-6xl lg:text-[4.25rem]">
@@ -191,13 +193,7 @@ export default function HomePage({ initialFlats }: { initialFlats: Flat[] }) {
                 &ldquo;A small paradise. We extended our stay.&rdquo;
               </h2>
             </div>
-            <div className="flex items-center gap-5 lg:col-span-5 lg:justify-end">
-              <p className="font-serif text-6xl leading-none tabular">{googleRating.average.toFixed(1)}</p>
-              <div>
-                <Stars />
-                <p className="mt-1.5 text-sm text-white/70">{googleRating.count} reviews on Google</p>
-              </div>
-            </div>
+            <ListingScores dark className="lg:col-span-5 lg:justify-self-end" />
           </div>
 
           <Reveal as="ul" stagger className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -207,7 +203,7 @@ export default function HomePage({ initialFlats }: { initialFlats: Flat[] }) {
                 <p className="mt-4 line-clamp-6 grow text-[15px] leading-relaxed text-white/85">{r.reviewText}</p>
                 <p className="mt-6 text-sm">
                   <span className="font-medium text-white">{r.name}</span>
-                  <span className="text-white/55"> · {r.dateText.replace("Google Review · ", "")}</span>
+                  <span className="text-white/55"> · Google review</span>
                 </p>
               </li>
             ))}
@@ -225,7 +221,7 @@ export default function HomePage({ initialFlats }: { initialFlats: Flat[] }) {
           <div className="lg:col-span-5">
             <h2 className="h-section">Where you&apos;ll be</h2>
             <p className="mt-4 text-lg leading-relaxed text-ink-2">
-              Street No. 16, Lakeside, Pokhara. Close to Phewa Lake, the cafés and the trails up to Sarangkot, yet quiet
+              Street No. 10, Lakeside, Pokhara. Close to Phewa Lake, the cafés and the trails up to Sarangkot, yet quiet
               enough to hear the birds.
             </p>
             <dl className="mt-8 divide-y divide-hairline border-y border-hairline">
