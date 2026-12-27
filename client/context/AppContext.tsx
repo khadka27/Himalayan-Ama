@@ -37,30 +37,17 @@ export interface Host {
   updatedAt?: string
 }
 
-interface Review {
-  id: string
-  name: string
-  review: string
-  rating: number
-  service_title?: string
-  created_at?: string
-  avatar_url?: string
-}
-
 interface AppContextType {
   flats: Flat[]
   offers: Offer[]
   hosts: Host[]
-  reviews: Review[]
   isLoadingFlats: boolean
   isLoadingOffers: boolean
   isLoadingHosts: boolean
-  isLoadingReviews: boolean
   isInitialLoading: boolean
   refetchFlats: () => Promise<void>
   refetchOffers: () => Promise<void>
   refetchHosts: () => Promise<void>
-  refetchReviews: () => Promise<void>
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined)
@@ -70,11 +57,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [flats, setFlats] = useState<Flat[]>([])
   const [offers, setOffers] = useState<Offer[]>([])
   const [hosts, setHosts] = useState<Host[]>([])
-  const [reviews, setReviews] = useState<Review[]>([])
   const [isLoadingFlats, setIsLoadingFlats] = useState(true)
   const [isLoadingOffers, setIsLoadingOffers] = useState(true)
   const [isLoadingHosts, setIsLoadingHosts] = useState(true)
-  const [isLoadingReviews, setIsLoadingReviews] = useState(true)
   const [isInitialLoading, setIsInitialLoading] = useState(true)
 
   const fetchFlats = async () => {
@@ -119,20 +104,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  const fetchReviews = async () => {
-    try {
-      setIsLoadingReviews(true)
-      const { data } = await axiosInstance.get("/api/reviews")
-      if (data?.status && data?.data) {
-        setReviews(data.data)
-      }
-    } catch (err) {
-      console.error("Error fetching reviews:", err)
-    } finally {
-      setIsLoadingReviews(false)
-    }
-  }
-
   useEffect(() => {
     const fetchAllData = async () => {
       // optimization: skip fetching heavy public data on admin pages
@@ -140,11 +111,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setIsInitialLoading(false)
         setIsLoadingFlats(false)
         setIsLoadingHosts(false)
-        setIsLoadingReviews(false)
         return
       }
 
-      await Promise.all([fetchFlats(), fetchOffers(), fetchHosts(), fetchReviews()])
+      await Promise.all([fetchFlats(), fetchOffers(), fetchHosts()])
       setIsInitialLoading(false)
     }
 
@@ -155,16 +125,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
     flats,
     offers,
     hosts,
-    reviews,
     isLoadingFlats,
     isLoadingOffers,
     isLoadingHosts,
-    isLoadingReviews,
     isInitialLoading,
     refetchFlats: fetchFlats,
     refetchOffers: fetchOffers,
     refetchHosts: fetchHosts,
-    refetchReviews: fetchReviews,
   }
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>

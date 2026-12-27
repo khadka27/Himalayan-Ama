@@ -1,7 +1,6 @@
 import type React from "react";
 import type { Metadata } from "next";
 import { Newsreader, Archivo } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Providers from "./provider";
 import { AppProvider } from "@/context/AppContext";
@@ -124,7 +123,6 @@ export default function RootLayout({
             </main>
           </AppProvider>
         </Providers>
-        <Analytics />
         <TrackingScripts />
       </body>
     </html>
